@@ -153,17 +153,24 @@ background:radial-gradient(ellipse 55% 109% at 68% 24%,#23473f,#0a221e 50%,#0109
 :root{--dock:16px}
 main{padding-bottom:calc(var(--dock) + 84px)}
 body:has(#tuner:not(.min)) .credit{visibility:hidden}
-#recipeSwitch{width:auto;max-width:45vw;min-height:40px;padding:6px 10px;background:#071a183d;border:1px solid #ffffff42;border-radius:8px;color:#effbf5;font-size:14px;cursor:pointer}
-#recipeSwitch option{color:#152721;background:#edf4f1}
-.habitat .bottles.archive{grid-template-columns:repeat(6,minmax(0,1fr))}
+header #recipeSwitch{width:40px;height:40px;padding:8px;color:#e4f4ef}
+header #recipeSwitch:hover{color:#a8f1d1}
+@media(max-width:360px){header>div{gap:4px}header #recipeSwitch{width:36px}}
+.habitat .bottles.ai-set{display:flex;flex-wrap:wrap;justify-content:center}
+.ai-set .bottle{width:20%}
+.ai-set.archive .bottle{width:calc(100% / 7)}
+@media(max-width:1050px){.ai-set.archive .bottle b{font-size:12px}}
+@media(max-width:660px){.ai-set.archive .bottle{width:25%}.ai-set.archive .bottle b{letter-spacing:0;font-size:12px}.ai-set.archive .role{letter-spacing:0;font-size:9px}}
+@media(max-width:440px){.ai-set:not(.archive) .bottle{width:33.333%}.ai-set .glass{height:90px}}
+
 .archive .bottle b{font-size:14px;letter-spacing:0}
 @media(max-width:890px){:root{--dock:calc(80px + env(safe-area-inset-bottom))}}
-@media(max-width:660px){.habitat .bottles.archive{grid-template-columns:repeat(3,minmax(0,1fr))}.archive .glass{height:92px}.credit{font-size:10px}.credit-item{gap:5px}}
+@media(max-width:660px){.archive .glass{height:92px}.credit{font-size:10px}.credit-item{gap:5px}}
 .credit:before{content:"";position:absolute;inset:-8px -62px -9px auto;width:100vw;background:var(--bg);z-index:-1}
 @media(max-width:890px){.work section:first-child{column-gap:22px}.work .volume{gap:4px}.work .dose b{white-space:nowrap;font-size:13px}#toast{bottom:144px}}
 @media(max-width:480px){.work section:first-child{grid-template-columns:1fr}.work .volume strong,.work .dose strong{font-size:14px}.work .dose b{font-size:16px}}
 </style>
-<header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="鱼缸设置" title="鱼缸设置" onclick="settings()"></button></div></div></header>
+<header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="鱼缸设置" title="鱼缸设置" onclick="settings()"></button></div></div></header>
 <main><div id="app"></div><footer><div>数据保存在本机，可通过设置同步至私有仓库</div></footer><div class="credit" id="credit" aria-live="polite"></div></main>
 <dialog id="box"></dialog><div id="toast" hidden role="status"></div>
 <script>
@@ -171,12 +178,12 @@ const raw={"litres":75,"ro":14,"tds":117,"base":{"name":"V5.1","note":"仓库试
 const icons={flask:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',drop:'M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13ZM8 15q0 3 3 3',cal:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',time:'M3 12a9 9 0 1 0 2-6L3 9M3 4v5h5M12 7v5l4 2',ai:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2v6m-3-3h6',gear:'M3 6v13h18V6M3 10.5q4.5-1.5 9 0t9 0M14.5 19v-5.5M14.5 16c-1.8-.4-2.8-1.4-3-2.8M14.5 15c1.7-.4 2.6-1.3 2.8-2.6',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',x:'M5 5l14 14M5 19L19 5'};
 const ic=(key,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
 const colors=['#71cda9','#8dc5df','#e7bc82','#b5afda','#abd4bd','#9ac6c6'];
-function glass(i,c,letter){
-const label=bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:current().b[i].items[0][0]);
+function glass(i,c,letter,fa){
+const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:current().b[i].items[0][0]);
 return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color:${c}"><defs>
 <linearGradient id="pe${i}"><stop stop-color="#a5a9a8"/><stop offset=".05" stop-color="#dadfdf"/><stop offset=".18" stop-color="#fcfdfd"/><stop offset=".36" stop-color="#f5f7f6"/><stop offset=".7" stop-color="#d7dcdb"/><stop offset=".92" stop-color="#bbc0c0"/><stop offset="1" stop-color="#edf0ef"/></linearGradient>
 <linearGradient id="top${i}" x2="0" y2="1"><stop stop-color="white"/><stop offset=".52" stop-color="#e6e9e8"/><stop offset="1" stop-color="#a7adac"/></linearGradient>
-<linearGradient id="fluid${i}" x2=".24" y2="1"><stop stop-color="${c}"/><stop offset=".035" stop-color="${c}" stop-opacity=".66"/><stop offset=".32" stop-color="${c}" stop-opacity=".84"/><stop offset=".75" stop-color="${c}" stop-opacity=".63"/><stop offset=".97" stop-color="${c}" stop-opacity=".86"/><stop offset="1" stop-color="${c}"/></linearGradient>
+<linearGradient id="fluid${i}" x2=".24" y2="1">${fa?'<stop stop-color="#d38a38"/><stop offset=".09" stop-color="#8b3d0b"/><stop offset=".55" stop-color="#652607"/><stop offset=".92" stop-color="#99410b"/><stop offset="1" stop-color="#df8826"/>':`<stop stop-color="${c}"/><stop offset=".035" stop-color="${c}" stop-opacity=".66"/><stop offset=".32" stop-color="${c}" stop-opacity=".84"/><stop offset=".75" stop-color="${c}" stop-opacity=".63"/><stop offset=".97" stop-color="${c}" stop-opacity=".86"/><stop offset="1" stop-color="${c}"/>`}</linearGradient>
 <linearGradient id="edge${i}"><stop stop-color="#0d322b" stop-opacity=".55"/><stop offset=".025" stop-color="white" stop-opacity=".89"/><stop offset=".055" stop-color="white" stop-opacity=".13"/><stop offset=".105" stop-color="white" stop-opacity=".45"/><stop offset=".18" stop-color="white" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset=".86" stop-color="#142d33" stop-opacity=".04"/><stop offset=".938" stop-color="#203237" stop-opacity=".25"/><stop offset=".965" stop-color="#fff" stop-opacity=".86"/><stop offset="1" stop-color="#17322f" stop-opacity=".52"/></linearGradient>
 <linearGradient id="reflect${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".27"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient><radialGradient id="sh${i}"><stop stop-color="#202e2c" stop-opacity=".46"/><stop offset="1" stop-color="#293134" stop-opacity="0"/></radialGradient>
 <pattern id="rib${i}" width="1.8" height="25" patternUnits="userSpaceOnUse"><path d="M0 0v25" stroke="#777" stroke-opacity=".28" stroke-width=".65"/></pattern></defs>
@@ -191,7 +198,7 @@ return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color
 <path id="tube${i}" d="M80 150Q79 252 48 317" fill="none" stroke="#234036" stroke-width="6" opacity=".16"/><use href="#tube${i}" transform="translate(1)" style="stroke:white"/><path d="M79 150Q78 252 47 317" fill="none" stroke="#fff" stroke-width="2" opacity=".46"/>
 <rect x="31" width="98" y="98" height="233" rx="5" fill="url(#edge${i})"/>
 <path d="M35 100H125M36 326Q80 317 124 326M38 329H121" stroke="white" stroke-width="2" opacity=".75" fill="none"/><path d="M37 330Q80 322 123 330" stroke="#1a3d38" opacity=".46" fill="none"/>
-<g text-anchor="middle" font-family="Arial" fill="#203631"><text x="80" y="178" font-size="10" font-weight="bold" letter-spacing="2.5">AQUA</text><text x="80" y="191" font-size="10" letter-spacing="1.6">ARTISAN</text><path stroke="#314844" d="M69 201h22"/><text x="80" y="217" font-size="8" font-weight="bold" letter-spacing=".5">${label}</text><text x="80" y="232" font-size="8" letter-spacing="1.2">SERIES ${letter}</text><text x="80" y="304" font-size="15" font-weight="bold">${letter}</text></g>
+<g text-anchor="middle" font-family="Arial" fill="${fa?'#fff7dd':'#203631'}"><text x="80" y="178" font-size="10" font-weight="bold" letter-spacing="2.5">AQUA</text><text x="80" y="191" font-size="10" letter-spacing="1.6">ARTISAN</text><path stroke="#314844" d="M69 201h22"/><text x="80" y="217" font-size="8" font-weight="bold" letter-spacing=".5">${label}</text><text x="80" y="232" font-size="8" letter-spacing="1.2">SERIES ${letter}</text><text x="80" y="304" font-size="15" font-weight="bold">${letter}</text></g>
 </svg>`}
 function bottleLabel(id){return ['POTASSIUM','BORON','MOLYBDENUM','PHOSPHATE','MINERAL','MANGANESE','ZINC','NITROGEN','MAGNESIUM','CALCIUM'][id]||'MINERAL'}
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=n=>+n.toFixed(5);
@@ -208,20 +215,32 @@ const pages=['配方','水质','日历','版本'];
 function go(n){page=n;render();scrollTo(0,0)}
 const selectedId=()=>state.archiveView?-1:state.active;
 const oldBottles=raw.archive.map((b,i)=>({...b,vol:b.volumeMl,role:b.code.split(' ')[1]+' / '+['N · K','P · K','K','Fe · Mn · Zn','Mg','Ca'][i]}));
-function recipeSwitch(){
-return `<select id="recipeSwitch" aria-label="切换配方" onchange="activate(+this.value)">${[...state.versions.map((v,i)=>[i,v.name]),[-1,'V4.1 · 只读']].map(([i,n])=>`<option value="${i}" ${i===selectedId()?'selected':''}>${esc(n)}</option>`).join('')}</select>`
+const fulvic={name:'生化黄腐酸',role:'BFA · 缸外',vol:100};
+function displayBottles(v){
+let list=v?v.b:oldBottles;
+return !v||v.name==='V5.1'?[...list,fulvic]:list
+}
+function switchAI(){
+let next=state.archiveView?state.versions.findIndex(v=>v.name==='V5.1'):-1;
+if(state.archiveView&&next<0)return toast('未找到 V5.1，请检查版本记录');
+page=0;activate(next);scrollTo(0,0)
 }
 function render(){
+let toggle=$('recipeSwitch');
+toggle.title=state.archiveView?'切换至 GPT · V5.1':'切换至 Gemini · V4.1';
+toggle.setAttribute('aria-label',toggle.title);
 $('ai').innerHTML=ic('ai');$('gear').innerHTML=ic('gear',21);
 $('nav').innerHTML=pages.map((p,i)=>i===2?'':`<button class="${i===page?'active':''}" onclick="go(${i})">${ic(['flask','drop','cal','time'][i])}${p}</button>`).join('');
-let old=page===0&&state.archiveView,t=old?{b:oldBottles}:current(),item=t.b[index],code=i=>old?t.b[i].code.split(' ')[1]:String.fromCharCode(65+i);
+let old=state.archiveView,t=current(),list=displayBottles(old?null:t),item=list[index],fa=item===fulvic;
+let code=i=>old?(list[i]===fulvic?'6':list[i].code.split(' ')[1]):String.fromCharCode(65+i);
+let color=i=>list[i]===fulvic?'#a54c12':colors[i%6];
 if(page!==3)updateCredit([selectedId()]);
-$('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${page?pages[page]:'液肥系列'}</h1></div><p>${state.litres} L · RO</p></div><div class="actions">${page===0?recipeSwitch():page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':`<button class="primary" onclick="edit(true)">${state.archiveView?"基于 "+esc(current().name)+" 新建":"新建版本"}</button>`}</div></div>`;
-if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div>${$('app').innerHTML}<div class="bottles ${old?'archive':t.b.length>4?'many':''}">${t.b.map((b,i)=>`<button aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${colors[i%6]}" onclick="index=${i};render()">${glass(i,colors[i%6],code(i))}<span><span class="role">${esc(b.role)}</span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
+$('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${page?pages[page]:'液肥系列'}</h1></div><p>${state.litres} L · RO</p></div><div class="actions">${page===0?'':page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':`<button class="primary" onclick="edit(true)">${state.archiveView?"基于 "+esc(current().name)+" 新建":"新建版本"}</button>`}</div></div>`;
+if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div>${$('app').innerHTML}<div class="bottles ${old?'archive ai-set':list.includes(fulvic)?'ai-set':list.length>4?'many':''}">${list.map((b,i)=>`<button aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" onclick="index=${i};render()">${glass(i,color(i),code(i),b===fulvic)}<span><span class="role">${esc(b.role)}</span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
 </div><div class="grid work"><section class="card"><h2>配制</h2>
 <div class="volume row"><strong>母液</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
-${old?`<div class="volume dose row"><strong>${index>=4?'每 25 L 新水':'单次参考'}</strong><b>${index>=4?archivePlan[index][0]:dose({d:archivePlan[index][0]})} mL</b></div>`:`<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>`}
-<div class="seg" id="sizes">${[...new Set([20,40,100,250,500])].map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></section><section class="card"><div class="row"><h2>${code(index)} 瓶 · ${esc(item.name)}</h2><div class="flex recipe-actions">${old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">说明</button><button class="tablink" onclick="edit()">编辑</button>'}</div></div><div id="weights" aria-live="polite"></div></section></div>`;scale()}
+${fa?'<div class="volume dose row"><strong>入缸投加</strong><b>0 mL · 停用</b></div>':old?`<div class="volume dose row"><strong>${index>=4?'每 25 L 新水':'单次参考'}</strong><b>${index>=4?archivePlan[index][0]:dose({d:archivePlan[index][0]})} mL</b></div>`:`<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>`}
+<div class="seg" id="sizes">${[...new Set([20,40,100,250,500])].map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></section><section class="card"><div class="row"><h2>${code(index)} 瓶 · ${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">说明</button><button class="tablink" onclick="edit()">编辑</button>'}</div></div><div id="weights" aria-live="polite"></div></section></div>`;scale()}
 if(page===1)$('app').innerHTML= $('app').innerHTML+`<div class="grid"><div>${waterCard(true)}<div class="card"><h2>检测记录</h2>${state.water.map((w,i)=>`<div class="list"><div class="row"><strong>${w.date}</strong><button class="link" onclick="record(${i})">修改</button></div>${Object.keys(units).filter(k=>w[k]!=null).map(k=>k+' '+w[k]+' '+units[k]).join('　')}</div>`).join('')||'<p class="sp muted">暂无记录</p>'}</div></div><aside class="card"><h2>RO 换水</h2><p class="sp">原水 TDS　${state.ro} ppm</p><p class="tip">按新水实测 GH 补矿，勿以 TDS 推算。</p><button class="link" onclick="mineral()">矿化计算 ${ic('right')}</button></aside></div>`;
 if(page===2)$('app').innerHTML+=`<div class="grid"><div class="card"><h2>本周计划</h2><p class="sub">${esc(t.name)}</p>${Array.from({length:7},(_,i)=>tasks(day(i-(new Date(today+'T12:00').getDay()+6)%7),true)).join('')}</div><aside>${waterCard()}</aside></div>`;
 if(page===3){$('app').innerHTML+=historyRows();selection()}
@@ -243,11 +262,16 @@ return `<tr><td>${names[i]}<small class="phone">${formulas[i]}</small></td><td>$
 $('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th>化学式</th><th>用量</th><th class="hide">取用</th></tr></thead><tbody>${rows}</tbody></table><p class="tip">RO 水定容至 ${v} mL${index===3?'，计量液已计入，勿重复称粉':''}。称量精度不足时请勿估量。</p>`
 }
 function scale(){
-let b=state.archiveView?oldBottles[index]:bottle(),v=$('volume').valueAsNumber,ok=v>=1&&v<=5000;
+let b=displayBottles(state.archiveView?null:current())[index],v=$('volume').valueAsNumber,ok=v>=1&&v<=5000;
 document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',+x.textContent===v));
 if($('doseNote'))$('doseNote').textContent=b.d?'按 '+state.litres+' L 折算':'按需备用';
 if(!ok){$('weights').innerHTML='<p class="sp err">请输入 1 至 5000 mL。</p>';return}
 b.vol=v;
+if(b===fulvic){
+$('doseNote').textContent='仅供缸外试样 · 白标原粉 1 mg/mL';
+$('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th>规格</th><th>用量</th><th class="hide">取用</th></tr></thead><tbody><tr><td>生化黄腐酸<small class="phone">白标原粉</small></td><td>白标原粉</td><td>${fmt(v)}<span class="unit">mg</span></td><td class="hide">${fmt(v/1000)} g</td></tr></tbody></table><p class="tip">缸外试样用 RO 水定容至 <b>${v} mL</b>，单独配制，勿与其他瓶混合。称量精度不足时请勿估量。</p><p class="sub">白标标注适合土培植物，未核实鱼虾缸用量。仅供观察溶解与色泽，请勿入缸。两版共用此试样，不计入施肥计划。</p>`;
+return
+}
 if(state.archiveView)return scaleArchive(b,v);
 let sum=0;
 let rows=b.items.map(([id,m])=>{let [name,f]=raw.salts[id],mg=m*v/100,stock=mg<100,rate=mg>v*.45?10:1,ml=mg/rate,dil=rate===10?'0.1g / 10mL':'0.1g / 100mL';if(stock)sum+=ml;
@@ -276,7 +300,7 @@ function historyRows(){
 const ids=state.versions.map((_,i)=>i).reverse().concat(-1);
 return `<section class="card"><div class="row pickbar"><div><h2>配方版本</h2><p class="sub">勾选两版以上对比，首选为基准</p></div><button id="compare" class="primary" onclick="compare()"></button></div>${ids.map(i=>{
 const t=state.versions[i],title=t?t.name:'V4.1',note=t?t.note:'方案 B · 只读参考';
-return `<div class="row list pickrow"><label><input type="checkbox" value="${i}" ${chosen.includes(i)?'checked':''} onchange="selectRecipe(this)"><span><b>${esc(title)}</b>${i===selectedId()?' <small class="accent">使用中</small>':''}<small class="desc">${esc(note)} · ${t?t.b.length:raw.archive.length} 瓶</small></span></label>${i<0?'<button class="link" onclick="archive()">原方与升级参考</button>':i===selectedId()?'':`<button class="link" onclick="activate(${i})">切换</button>`}</div>`}).join('')}</section>`
+return `<div class="row list pickrow"><label><input type="checkbox" value="${i}" ${chosen.includes(i)?'checked':''} onchange="selectRecipe(this)"><span><b>${esc(title)}</b>${i===selectedId()?' <small class="accent">使用中</small>':''}<small class="desc">${esc(note)} · ${displayBottles(t).length} 瓶</small></span></label>${i<0?'<button class="link" onclick="archive()">原方与升级参考</button>':i===selectedId()?'':`<button class="link" onclick="activate(${i})">切换</button>`}</div>`}).join('')}</section>`
 }
 function selectRecipe(el){
 onlyDiff=false;
@@ -290,7 +314,7 @@ $('compare').disabled=chosen.length<2;
 $('compare').textContent='对比（'+chosen.length+'）';
 document.querySelectorAll('.pickrow').forEach(row=>{const input=row.querySelector('input');row.classList.toggle('picked',input.checked);row.querySelector('b').classList.toggle('basis',chosen[0]===+input.value)})
 }
-function activate(i){state.archiveView=i<0;if(i>=0)state.active=i;index=0;save('已切换版本')}
+function activate(i){state.archiveView=i<0;if(i>=0)state.active=i;index=0;save(i<0?'已切换至 Gemini · V4.1':'已切换至 '+current().name)}
 // V4.1 default plan in recipes.json, per 75 L. Mineral doses are per 25 L of replacement water.
 const archivePlan=[[1.5,[1,3,5]],[1.5,[1,3,5]],[8,[1,3,5]],[1.5,[2,4,6]],[16,[0]],[16,[0]]];
 function compareData(i){
@@ -316,6 +340,7 @@ else r.name.split(' + ').forEach((n,k)=>{let part=r.amount.split(' + ')[k];let v
 });
 return {code,where,d,days:days.slice().sort((a,b)=>(a||7)-(b||7))}
 });
+if(displayBottles(v).includes(fulvic))add('生化黄腐酸 · 白标',100,'缸外试样 · 不入缸',0);
 return {name:v?v.name:'V4.1',salts,weekly:weekly.map(n=>+n.toPrecision(6)),plan}
 }
 function setBase(id){chosen=[id,...chosen.filter(i=>i!==id)];compare()}
@@ -365,7 +390,7 @@ function archive(){popup('V4.1 · 只读参考',raw.archive.map(b=>`<div class="
 function updateKcl(){let v=$('kclVolume').valueAsNumber,valid=$('kclVolume').checkValidity()&&v>=1&&v<=5000;if(!valid){$('kclAmounts').textContent='请输入 1 至 5000 mL。';return}$('kclAmounts').innerHTML=`硫酸钾 K₂SO₄：<b>${fmt(v*25/500)} g</b><br>氯化钾 KCl：<b>${fmt(v*35.8/500)} g</b><br>用 RO 水定容至 <b>${fmt(v)} mL</b>`}
 
 let draft,di;
-function edit(fresh=false){draft=structuredClone(current());di=state.archiveView?0:index;popup(fresh?'新建配方版本':'编辑配方',`<div class="form">${field('version','新版本号','V5.'+(state.versions.length+1),'text','required maxlength="14"')}${field('note','变更说明','','text','maxlength="60"')}</div><div class="row"><select aria-label="编辑分瓶" id="pick" onchange="di=+this.value;drawEditor()"></select><button type="button" onclick="addBottle()">＋ 分瓶</button></div><div id="editor"></div><p class="muted">以 100 mL 为配方基准。仅在本机另存新版本，入缸前需复核。</p>`,commit,'另存并使用新版本');drawEditor()}
+function edit(fresh=false){draft=structuredClone(current());di=state.archiveView||index>=draft.b.length?0:index;popup(fresh?'新建配方版本':'编辑配方',`<div class="form">${field('version','新版本号','V5.'+(state.versions.length+1),'text','required maxlength="14"')}${field('note','变更说明','','text','maxlength="60"')}</div><div class="row"><select aria-label="编辑分瓶" id="pick" onchange="di=+this.value;drawEditor()"></select><button type="button" onclick="addBottle()">＋ 分瓶</button></div><div id="editor"></div><p class="muted">以 100 mL 为配方基准。仅在本机另存新版本，入缸前需复核。</p>`,commit,'另存并使用新版本');drawEditor()}
 function addBottle(){if(draft.b.length>=8)return $('error').textContent='预览最多支持 8 瓶';di=draft.b.push({name:'新配方',role:'自定义',d:0,days:[],vol:100,items:[[0,100]]})-1;drawEditor()}
 function drawEditor(){let b=draft.b[di];$('pick').innerHTML=draft.b.map((x,i)=>`<option value="${i}" ${i===di?'selected':''}>${String.fromCharCode(65+i)} · ${esc(x.name)}</option>`).join('');
 $('editor').innerHTML=`<div class="form">${field('bn','瓶名',b.name,'text','maxlength="10" required') }${field('dd','每 75 L 单次剂量 (mL)',b.d)}</div>
@@ -409,7 +434,7 @@ async function syncNow(){if(syncBusy)return;if(!syncToken){syncDialog();return}s
  let payload={message:'sync: update aquarium data',content:btoa(binary),branch:'main'};if(sha)payload.sha=sha;
  let put=await fetch(syncURL,{method:'PUT',headers,body:JSON.stringify(payload)});if(put.status===409||put.status===422)throw Error('云端刚刚被其他设备修改，请重新同步');if(!put.ok)throw Error('上传失败（'+put.status+'），本机数据未覆盖');
  if(stateSnapshot!==JSON.stringify(state))throw Error('上传期间本机数据发生变化，请重新同步');
- localStorage.setItem('aqua-artisan-backup-'+Date.now(),JSON.stringify(state));localStorage.setItem(key,JSON.stringify(nextState));state=nextState;if(!state.archiveView)index=Math.min(index,current().b.length-1);localStorage.setItem(syncBaseKey,JSON.stringify(merged));render();toast('同步完成');
+ localStorage.setItem('aqua-artisan-backup-'+Date.now(),JSON.stringify(state));localStorage.setItem(key,JSON.stringify(nextState));state=nextState;if(!state.archiveView)index=Math.min(index,displayBottles(current()).length-1);localStorage.setItem(syncBaseKey,JSON.stringify(merged));render();toast('同步完成');
  }catch(e){alert('同步未完成：'+e.message)}finally{syncBusy=false}}
 function settings(){popup('鱼缸设置',`<div class="form">${field('lit','实际水体 (L)',state.litres,'number','step="0.1" min="1" max="96" required')}${field('ro','RO 原水 TDS (ppm)',state.ro)}</div><p class="tip">修改水体后，每次投加量按 75 L 的基准等比例调整。配方浓度保持不变。</p><button type="button" class="wide sp" onclick="box.close();syncDialog()">跨设备同步</button>`,()=>{state.litres=+$('lit').value;state.ro=+$('ro').value;save('设置已保存')})}
 function mineral(){popup('RO 矿化计算',`<div class="form">${field('lg','换水量 (L)',25)}${field('gh','新水需提高的 GH (°dGH)',1)}</div><div class="tip" id="calc"></div><p class="sub">按 V5.1 换水桶干粉法。先测 GH，分别溶解，勿混配浓缩液。</p>`);let update=()=>{let k=+$('lg').value*+$('gh').value/10;$('calc').innerHTML=$('lg').value>0&&$('gh').value>=0&&$('gh').value!==''?`二水氯化钙　${(.17*k).toFixed(3)} g<br>七水硫酸镁　${(.156*k).toFixed(3)} g`:'请检查输入'};$('gh').oninput=$('lg').oninput=update;update()}
