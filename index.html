@@ -168,7 +168,7 @@ const pages=['配方','水质','日历','版本'];
 function go(n){page=n;render();scrollTo(0,0)}
 function render(){
 $('ai').innerHTML=ic('ai');$('gear').innerHTML=ic('gear',21);
-$('nav').innerHTML=pages.map((p,i)=>`<button class="${i===page?'active':''}" onclick="go(${i})">${ic(['flask','drop','cal','time'][i])}${p}</button>`).join('');
+$('nav').innerHTML=pages.map((p,i)=>i===2?'':`<button class="${i===page?'active':''}" onclick="go(${i})">${ic(['flask','drop','cal','time'][i])}${p}</button>`).join('');
 let t=current();
 $('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${page?pages[page]:'液肥系列'}</h1></div><p>${state.litres} L · RO</p></div><div class="actions">${page===0?'':page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':'<button class="primary" onclick="edit(true)">新建版本</button>'}</div></div>`;
 if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div>${$('app').innerHTML}<div class="bottles ${t.b.length>4?'many':''}">${t.b.map((b,i)=>`<button aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${colors[i%6]}" onclick="index=${i};render()">${glass(i,colors[i%6],String.fromCharCode(65+i))}<span><span class="role">${esc(b.role)}</span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
