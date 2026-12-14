@@ -1,957 +1,341 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《水草液肥配方》· 60×40×40 RO 水草缸液肥数字杂志</title>
-  <style>
-    :root {
-      --bg: #f6f4ee;
-      --surface: #ffffff;
-      --surface-soft: #eef3ef;
-      --ink: #1b2420;
-      --ink-muted: #52615a;
-      --brand: #1b4332;
-      --brand-2: #2d6a4f;
-      --brand-accent: #40916c;
-      --border: #d8e2dc;
-      --amber-bg: #fff8e7;
-      --amber-border: #d97706;
-      --amber-ink: #78350f;
-      --danger-bg: #fef2f2;
-      --danger-border: #dc2626;
-      --danger-ink: #991b1b;
-      --shadow: 0 10px 30px rgba(20, 45, 34, 0.06);
-      --radius: 16px;
-      --serif: "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0f1613;
-      --surface: #16201b;
-      --surface-soft: #1d2b24;
-      --ink: #e8efe9;
-      --ink-muted: #9eb2a7;
-      --brand: #52b788;
-      --brand-2: #40916c;
-      --brand-accent: #74c69d;
-      --border: #2a3c33;
-      --amber-bg: #2a2112;
-      --amber-border: #f59e0b;
-      --amber-ink: #fcd34d;
-      --danger-bg: #2c1517;
-      --danger-border: #ef4444;
-      --danger-ink: #fca5a5;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Top Editorial Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand-mark {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-    .brand-mark strong {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      color: var(--brand);
-    }
-    .brand-mark span {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-muted);
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .segmented {
-      display: inline-flex;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-    .segmented button {
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .segmented button.active {
-      background: var(--brand);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.25);
-    }
-    [data-theme="dark"] .segmented button.active {
-      color: #0b1410;
-    }
-    .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s;
-    }
-    .icon-btn:hover {
-      border-color: var(--brand-accent);
-      transform: translateY(-1px);
-    }
-
-    /* Container & Magazine Hero */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-    .hero {
-      background: linear-gradient(135deg, #122d22 0%, #1e4d3a 60%, #2d6a4f 100%);
-      color: #f4f8f5;
-      border-radius: 22px;
-      padding: 34px 36px;
-      margin-bottom: 26px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(116,198,157,0.22) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-kicker {
-      font-size: 0.76rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #b7e4c7;
-      margin-bottom: 8px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .pill {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-    }
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(1.6rem, 3vw, 2.35rem);
-      margin: 0 0 10px;
-      line-height: 1.25;
-      font-weight: 700;
-    }
-    .hero p {
-      max-width: 780px;
-      margin: 0 0 20px;
-      color: #dcebe2;
-      font-size: 0.95rem;
-    }
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-    .kpi-card {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .kpi-card .label {
-      font-size: 0.74rem;
-      color: #b7e4c7;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .kpi-card .val {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-top: 2px;
-      font-family: var(--mono);
-    }
-
-    /* Section Layout */
-    .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 28px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
-    }
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-    }
-    .section-header h2 {
-      font-family: var(--serif);
-      font-size: 1.32rem;
-      margin: 0;
-      color: var(--brand);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-num {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      background: var(--surface-soft);
-      color: var(--brand);
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-    .section-sub {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-    }
-
-    /* Grid Helpers */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-    }
-    .bottle-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-    }
-    .bottle-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .bottle-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .bottle-code {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--brand);
-      color: #fff;
-    }
-    [data-theme="dark"] .bottle-code { color: #0c1712; }
-    .bottle-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 4px 0 0;
-    }
-    .bottle-role {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--brand-2);
-    }
-    .ing-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-    }
-    .ing-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 5px 0;
-      font-size: 0.88rem;
-      border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
-    }
-    .ing-list li:last-child { border-bottom: none; }
-    .ing-amt {
-      font-family: var(--mono);
-      font-weight: 700;
-      color: var(--brand);
-      white-space: nowrap;
-    }
-    .bottle-meta {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      background: var(--surface);
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    th {
-      background: var(--brand);
-      color: #fff;
-      text-align: left;
-      padding: 11px 13px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    [data-theme="dark"] th { color: #0c1712; }
-    td {
-      padding: 10px 13px;
-      border-top: 1px solid var(--border);
-      vertical-align: top;
-    }
-    tbody tr:nth-child(even) {
-      background: var(--surface-soft);
-    }
-
-    /* Callouts */
-    .callout {
-      border-left: 4px solid var(--amber-border);
-      background: var(--amber-bg);
-      color: var(--amber-ink);
-      padding: 14px 16px;
-      border-radius: 0 12px 12px 0;
-      font-size: 0.88rem;
-      margin-top: 14px;
-    }
-    .callout ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-    }
-
-    /* Interactive Calculators */
-    .calc-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    label.field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-    input[type="number"], select {
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-    }
-    .result-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .result-tile .k { font-size: 0.76rem; color: var(--ink-muted); }
-    .result-tile .v { font-family: var(--mono); font-size: 1.2rem; font-weight: 700; color: var(--brand); margin-top: 2px; }
-
-    /* Status Badge */
-    .status-banner {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.88rem;
-    }
-    .status-banner.normal { border-left: 5px solid #16a34a; }
-    .status-banner.warn { border-left: 5px solid #d97706; background: var(--amber-bg); color: var(--amber-ink); }
-    .status-banner.danger { border-left: 5px solid #dc2626; background: var(--danger-bg); color: var(--danger-ink); }
-    .status-banner.drop { border-left: 5px solid #2563eb; }
-
-    /* Schedule Checklist */
-    .tier-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tier-btn {
-      padding: 7px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tier-btn.active {
-      background: var(--brand);
-      color: #fff;
-      border-color: var(--brand);
-    }
-    [data-theme="dark"] .tier-btn.active { color: #0c1712; }
-    .checklist {
-      display: grid;
-      gap: 8px;
-    }
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
-    .check-item.done {
-      opacity: 0.58;
-      text-decoration: line-through;
-    }
-    .day-pill {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      min-width: 72px;
-      text-align: center;
-      padding: 3px 8px;
-      border-radius: 8px;
-      background: var(--surface-soft);
-      color: var(--brand);
-    }
-    .tag-macro { border-left: 4px solid #2d6a4f; }
-    .tag-micro { border-left: 4px solid #b45309; }
-    .tag-wc { border-left: 4px solid #0284c7; }
-    .tag-rest { border-left: 4px solid #9ca3af; }
-
-    /* Diagnostic Cards */
-    .diag-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .diag-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: var(--bg);
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-    .diag-card:hover, .diag-card.selected {
-      border-color: var(--brand);
-      transform: translateY(-2px);
-    }
-    .diag-detail {
-      margin-top: 14px;
-      padding: 16px 18px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--brand);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.25s ease;
-      pointer-events: none;
-      z-index: 99;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* Print Stylesheet -> Magazine PDF */
-    @media print {
-      .topbar, .no-print, .toast { display: none !important; }
-      body { background: #fff; color: #111; font-size: 11pt; }
-      .container { max-width: 100%; padding: 0; }
-      .section, .hero { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
-      .hero { background: #1b4332 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      th { background: #1b4332 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar no-print">
-    <div class="topbar-inner">
-      <div class="brand-mark">
-        <strong>《水草液肥配方》</strong>
-        <span>60×40×40 RO 慢生绿草缸</span>
-      </div>
-      <div class="controls">
-        <div class="segmented" role="tablist" aria-label="版本切换">
-          <button id="btn-v5_1" class="active" onclick="setMode('v5_1')">V5.1 试配版</button>
-          <button id="btn-v4_1" onclick="setMode('v4_1')">V4.1 方案 B</button>
-          <button id="btn-compare" onclick="setMode('compare')">双版对照</button>
-        </div>
-        <button class="icon-btn" onclick="copyAgentContext()" title="复制给 Codex / Gemini / Claude 的完整 JSON 上下文">🤖 复制 Agent 上下文</button>
-        <button class="icon-btn" onclick="window.print()" title="调用浏览器打印导出杂志级 PDF">🖨️ 导出 PDF</button>
-        <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙 深色</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container" id="app"></main>
-  <div id="toast" class="toast"></div>
-
-  <script>
-    const FALLBACK_DATA = {"schemaVersion": "1.0.0", "updatedAt": "2026-12-13", "activeDefaultVersion": "v5_1", "tankProfile": {"name": "60×40×40 RO 慢生绿草缸", "dimensionsCm": {"length": 60, "width": 40, "height": 40}, "grossVolumeL": 96, "netVolumeL": 75, "waterSource": "100% RO 纯水", "substrate": "水草泥（弱酸性 pH 5.8–6.6，具 CEC 阳离子交换能力）", "lighting": "中等光照", "co2": "稳定供应 CO₂", "flora": ["黑木蕨", "小水榕", "细叶皇冠", "牛毛", "南美叉柱花（重点修复）"], "fauna": ["黑壳虾", "宝莲灯"], "latestMeasurements": {"roTdsPpm": 14, "tankTdsPpm": 117, "note": "TDS 不能单独推算 GH、钙镁或硝酸盐。历史聊天记录中的 NO₃ 50 mg/L、PO₄ 0.5 mg/L、GH 7、pH 7、TDS 145–149 尚未核实测量日期，不代表当前水质。"}}, "safetyInvariants": ["严禁将钙盐（CaCl₂·2H₂O）与硫酸盐（MgSO₄·7H₂O / K₂SO₄）配入同一浓缩瓶，防止生成硫酸钙（CaSO₄）沉淀。", "瓶 5B（CaCl₂·2H₂O）严禁添加柠檬酸，防止生成难溶柠檬酸钙沉淀。", "磷肥严禁使用碱性磷酸氢二钾（K₂HPO₄），仅使用弱酸性磷酸二氢钾（KH₂PO₄）。", "微量元素（铁/锰/锌）与磷肥必须物理分瓶，建议错日投加，避免局部高浓度生成磷酸铁沉淀。", "观赏虾缸（黑壳虾）坚持无铜配方；微量盐（<0.1 g）严禁在 0.01 g 电子秤上直称，必须使用母液二次稀释法。", "蒸发补水一律使用 100% 纯 RO 水；仅在换水时按新水量矿化钙镁。"], "versions": {"v5_1": {"id": "v5_1", "badge": "V5.1 · 试配保守版", "title": "《水草液肥配方》V5.1（Codex 75 L 试配版）", "author": "Codex / GPT", "status": "小批量试配（100 mL 定容，无防腐剂，暂不常规加氮）", "bottleVolumeMl": 100, "preservative": "无（首次小批量试配，未验证保质期与微生物稳定性；C 瓶低温避光，出现浑浊/絮状/异味停用）", "summary": "基于可能存在历史硝酸盐累积的保守假设，常规仅投加钾+硼钼（A瓶）、磷（B瓶）与铁锰锌（C瓶），氮肥（D瓶）作检测后备用；采用四份 1 mg/mL 计量液解决 0.01 g 家用秤称量精度问题。", "bottles": [{"code": "A 瓶", "name": "钾肥（含硼、钼）", "role": "K / B / Mo", "volumeMl": 100, "storage": "洁净避光容器，室温保存", "ingredients": [{"name": "硫酸钾", "formula": "K₂SO₄", "amount": "5.00 g", "method": "温水溶解，冷却后定容"}, {"name": "速乐硼", "formula": "Solubor (~20.5% B)", "amount": "7.50 mg", "method": "取 1 mg/mL 计量液 7.50 mL"}, {"name": "二水钼酸钠", "formula": "Na₂MoO₄·2H₂O", "amount": "0.50 mg", "method": "取 1 mg/mL 计量液 0.50 mL"}], "notes": "计量液体积计入最终 100 mL 定容体积。"}, {"code": "B 瓶", "name": "磷肥", "role": "PO₄³⁻ / K", "volumeMl": 100, "storage": "洁净避光容器，室温保存", "ingredients": [{"name": "磷酸二氢钾", "formula": "KH₂PO₄", "amount": "0.32 g", "method": "RO 水溶解定容至 100 mL"}], "notes": "与 C 瓶错日投加，避免高浓度磷铁结合。"}, {"code": "C 瓶", "name": "无铜微肥", "role": "Fe / Mn / Zn", "volumeMl": 100, "storage": "低温避光保存（4°C 冷藏）", "ingredients": [{"name": "IDHA 螯合铁（Fe 8.5%）", "formula": "IDHA-Fe", "amount": "0.26 g", "method": "RO 水先溶主料"}, {"name": "一水硫酸锰", "formula": "MnSO₄·H₂O", "amount": "20.00 mg", "method": "取 1 mg/mL 计量液 20.00 mL"}, {"name": "七水硫酸锌", "formula": "ZnSO₄·7H₂O", "amount": "2.50 mg", "method": "取 1 mg/mL 计量液 2.50 mL"}], "notes": "无防腐剂版本，需密切观察是否出现絮状物或浑浊。"}, {"code": "D 瓶", "name": "备用氮肥（暂不常规投加）", "role": "NO₃⁻ / K", "volumeMl": 100, "storage": "测得低 NO₃ 后按需现配", "ingredients": [{"name": "硝酸钾", "formula": "KNO₃", "amount": "2.45 g", "method": "RO 水溶解定容至 100 mL"}], "notes": "每 5 mL 对 75 L 理论增 NO₃⁻ 约 1.00 mg/L、K 约 0.63 mg/L。先实测当前 NO₃ 再决定启用。"}], "stockSolutions": [{"name": "速乐硼计量液", "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）", "take": "7.50 mL", "target": "A 瓶"}, {"name": "二水钼酸钠计量液", "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）", "take": "0.50 mL", "target": "A 瓶"}, {"name": "一水硫酸锰计量液", "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）", "take": "20.00 mL", "target": "C 瓶"}, {"name": "七水硫酸锌计量液", "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）", "take": "2.50 mL", "target": "C 瓶"}], "tiers": [{"id": "v5_w12", "name": "前两周试配起步档", "desc": "低剂量安全试水，观察黑壳虾、宝莲灯与南美叉柱花新叶反应", "weeklyPpm": {"NO3": 0.0, "PO4": 0.3, "K": 6.11, "Fe": 0.029}, "schedule": [{"day": "周一", "task": "A 瓶 10 mL + B 瓶 5 mL", "type": "macro"}, {"day": "周二", "task": "C 瓶 5 mL", "type": "micro"}, {"day": "周三", "task": "停肥观察（监测 CO₂ 与虾状态）", "type": "rest"}, {"day": "周四", "task": "A 瓶 10 mL + B 瓶 5 mL", "type": "macro"}, {"day": "周五", "task": "C 瓶 5 mL", "type": "micro"}, {"day": "周六", "task": "停肥观察", "type": "rest"}, {"day": "周日", "task": "常规换水 + 按实测 GH 矿化新水", "type": "wc"}]}, {"id": "v5_ref", "name": "后续参考增量档", "desc": "仅在观察与水质测试确认需要提量后逐步切换", "weeklyPpm": {"NO3": 0.0, "PO4": 0.6, "K": 6.23, "Fe": 0.059, "Mn": 0.0173, "B": 0.0041, "Zn": 0.0015, "Mo": 0.00053}, "schedule": [{"day": "周一", "task": "A 瓶 10 mL + B 瓶 10 mL", "type": "macro"}, {"day": "周二", "task": "C 瓶 10 mL", "type": "micro"}, {"day": "周三", "task": "停肥观察（如测 NO₃ 偏低可评估 D 瓶）", "type": "rest"}, {"day": "周四", "task": "A 瓶 10 mL + B 瓶 10 mL", "type": "macro"}, {"day": "周五", "task": "C 瓶 10 mL", "type": "micro"}, {"day": "周六", "task": "停肥观察", "type": "rest"}, {"day": "周日", "task": "常规换水 + 按实测 GH 矿化新水", "type": "wc"}]}], "remineralization": {"method": "USGS 硬度折算（干粉直溶换水桶）", "caCl2_g_per_10L_per_dGH": 0.17, "mgSO4_g_per_10L_per_dGH": 0.156, "note": "基于新水接近 0 dGH；先测缸水与新水 GH/KH/NO₃/PO₄，不要仅凭 TDS 对整缸直接补钙镁。"}, "limits": ["母液长期稳定性、鱼虾耐受性与植物生长效果尚未实测，须从低剂量起步。", "未主动添加铜，不能保证极长期微量元素供应完全无缺口。", "未加防腐剂，剩余 1 mg/mL 计量液不建议长期留存。", "叶片症状不能单独作为某一元素缺乏的唯一证据，需结合测试剂确认。"]}, "v4_1": {"id": "v4_1", "badge": "V4.1 · 方案 B 正式版", "title": "《水草液肥配方》V4.1 正式版（方案 B 独立分瓶体系）", "author": "Gemini / Aqua Artisan", "status": "长期运行定稿（500 mL 定容，含山梨酸钾 pH 激活防腐 + 滴定泵兼容）", "bottleVolumeMl": 500, "preservative": "全系 0.4 g/L 山梨酸钾（0.20 g / 500 mL）配合柠檬酸控酸（瓶 4 终液控 pH 4.5–5.5，避开 4°C 冷藏析出白絮）", "summary": "N / P / K / 微肥四瓶完全解耦 + 独立 5A/5B 液态钙镁矿化，按「每 100 L 加 1 mL = 规整 ppm」标定；高钾保护南美叉柱花与阴性草老叶，内置 EC/TDS 漂移换水闭环与后期 4 头滴定泵无缝接入。", "bottles": [{"code": "瓶 1 (N-Pro)", "name": "纯氮主肥", "role": "NO₃⁻ +1.33 / K +0.84 ppm (per mL @75L)", "volumeMl": 500, "storage": "pH 3.5–4.5，室温避光（163 g/L，5°C 以上不结晶）", "ingredients": [{"name": "硝酸钾", "formula": "KNO₃", "amount": "81.50 g", "method": "RO 水定容 500 mL"}, {"name": "山梨酸钾", "formula": "E202", "amount": "0.20 g", "method": "先溶于 350 mL RO 水"}, {"name": "柠檬酸", "formula": "C₆H₈O₇", "amount": "0.15 g", "method": "激活山梨酸抑霉"}], "notes": "与瓶 2 等体积投加天然锁定 NO₃⁻ : PO₄³⁻ = 10 : 1。"}, {"code": "瓶 2 (P-Control)", "name": "独立磷肥", "role": "PO₄³⁻ +0.133 / K +0.055 ppm (per mL @75L)", "volumeMl": 500, "storage": "天然 pH 4.4–4.7，室温避光", "ingredients": [{"name": "磷酸二氢钾", "formula": "KH₂PO₄", "amount": "7.16 g", "method": "严禁用碱性 K₂HPO₄"}, {"name": "山梨酸钾", "formula": "E202", "amount": "0.20 g", "method": "若实测 pH >4.8 可补 0.05 g 柠檬酸"}], "notes": "专用于单独点射抑制绿斑藻（GSA）。"}, {"code": "瓶 3 (K-Boost)", "name": "纯钾主力", "role": "K +0.40 ppm (per mL @75L)", "volumeMl": 500, "storage": "45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）", "ingredients": [{"name": "硫酸钾", "formula": "K₂SO₄", "amount": "33.43 g", "method": "温水完全溶清后冷却定容"}, {"name": "山梨酸钾", "formula": "E202", "amount": "0.20 g", "method": "防腐"}, {"name": "柠檬酸", "formula": "C₆H₈O₇", "amount": "0.15 g", "method": "控酸激活防腐"}], "notes": "南美叉柱花与阴性草老叶护航核心瓶，独立补钾不连带增氮。"}, {"code": "瓶 4 (Trace-V4.1)", "name": "无铜护虾微肥", "role": "Fe +0.027 / Mn +0.0080 ppm (per mL @75L)", "volumeMl": 500, "storage": "实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完", "ingredients": [{"name": "IDHA 螯合铁（8.5%）", "formula": "IDHA-Fe", "amount": "11.76 g", "method": "单独溶于 200 mL 水作溶液 B"}, {"name": "一水硫酸锰", "formula": "MnSO₄·H₂O", "amount": "0.92 g", "method": "顺序溶于溶液 A"}, {"name": "速乐硼", "formula": "Solubor (~21% B)", "amount": "0.57 g", "method": "顺序溶于溶液 A"}, {"name": "七水硫酸锌", "formula": "ZnSO₄·7H₂O", "amount": "0.26 g", "method": "顺序溶于溶液 A"}, {"name": "二水钼酸钠", "formula": "Na₂MoO₄·2H₂O", "amount": "0.020 g", "method": "0.20 g/100 mL 母液吸取 10.0 mL"}, {"name": "山梨酸钾 + 柠檬酸", "formula": "E202 + C₆H₈O₇", "amount": "0.20 g + 0.15–0.25 g", "method": "合并定容后实测 pH 调至 4.5–5.5"}], "notes": "元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。"}, {"code": "瓶 5A (Mg-Only)", "name": "RO 镁矿化液", "role": "Mg +0.10 ppm / 100L (每 10 mL 升 0.23 dGH)", "volumeMl": 500, "storage": "室温避光", "ingredients": [{"name": "七水硫酸镁", "formula": "MgSO₄·7H₂O", "amount": "50.70 g", "method": "RO 水定容 500 mL"}, {"name": "山梨酸钾 + 柠檬酸", "formula": "E202 + C₆H₈O₇", "amount": "0.20 g + 0.15 g", "method": "常规防腐"}], "notes": "严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。"}, {"code": "瓶 5B (Ca-Only)", "name": "RO 钙矿化液", "role": "Ca +0.30 ppm / 100L (每 10 mL 升 0.42 dGH)", "volumeMl": 500, "storage": "常温纯水溶解（微放热），室温避光", "ingredients": [{"name": "二水氯化钙", "formula": "CaCl₂·2H₂O", "amount": "55.02 g", "method": "严禁加柠檬酸！"}], "notes": "与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。"}], "stockSolutions": [{"name": "二水钼酸钠母液（可用 10 瓶）", "prep": "0.20 g 定容至 100 mL RO 水（2 mg/mL）", "take": "10.0 mL", "target": "瓶 4 (Trace-V4.1)"}], "tiers": [{"id": "v4_lean", "name": "档位 1：瘦肥修复档（起步默认）", "desc": "水草泥仍有底肥 + 重点修复南美叉柱花与稳态抑藻", "weeklyPpm": {"NO3": 6.0, "PO4": 0.6, "K": 13.6, "Fe": 0.12}, "schedule": [{"day": "周一", "task": "瓶 1: 1.5 mL · 瓶 2: 1.5 mL · 瓶 3: 8.0 mL", "type": "macro"}, {"day": "周二", "task": "瓶 4 (微肥): 1.5 mL", "type": "micro"}, {"day": "周三", "task": "瓶 1: 1.5 mL · 瓶 2: 1.5 mL · 瓶 3: 8.0 mL", "type": "macro"}, {"day": "周四", "task": "瓶 4 (微肥): 1.5 mL", "type": "micro"}, {"day": "周五", "task": "瓶 1: 1.5 mL · 瓶 2: 1.5 mL · 瓶 3: 8.0 mL", "type": "macro"}, {"day": "周六", "task": "瓶 4 (微肥): 1.5 mL", "type": "micro"}, {"day": "周日", "task": "换水 1/3 (25 L) + 瓶 5A 16 mL & 瓶 5B 16 mL", "type": "wc"}]}, {"id": "v4_balanced", "name": "档位 2：均衡稳产档", "desc": "老泥肥力衰减或牛毛/南美叉柱花成片茂盛暴长期", "weeklyPpm": {"NO3": 10.0, "PO4": 1.0, "K": 16.3, "Fe": 0.16}, "schedule": [{"day": "周一", "task": "瓶 1: 2.5 mL · 瓶 2: 2.5 mL · 瓶 3: 8.0 mL", "type": "macro"}, {"day": "周二", "task": "瓶 4 (微肥): 2.0 mL", "type": "micro"}, {"day": "周三", "task": "瓶 1: 2.5 mL · 瓶 2: 2.5 mL · 瓶 3: 8.0 mL", "type": "macro"}, {"day": "周四", "task": "瓶 4 (微肥): 2.0 mL", "type": "micro"}, {"day": "周五", "task": "瓶 1: 2.5 mL · 瓶 2: 2.5 mL · 瓶 3: 8.0 mL", "type": "macro"}, {"day": "周六", "task": "瓶 4 (微肥): 2.0 mL", "type": "micro"}, {"day": "周日", "task": "换水 1/3 (25 L) + 瓶 5A 16 mL & 瓶 5B 16 mL", "type": "wc"}]}, {"id": "v4_doser", "name": "4 头滴定泵日滴定（档位 1 / 档位 2）", "desc": "开灯前 30 分钟滴大量元素；开灯后 2 小时错峰滴微肥", "weeklyPpm": {"NO3": 6.0, "PO4": 0.6, "K": 13.6, "Fe": 0.12}, "schedule": [{"day": "每日 (档位1)", "task": "开灯前: 瓶1 0.65 mL / 瓶2 0.65 mL / 瓶3 3.45 mL ｜ 开灯后2h: 瓶4 0.65 mL", "type": "macro"}, {"day": "每日 (档位2)", "task": "开灯前: 瓶1 1.10 mL / 瓶2 1.10 mL / 瓶3 3.45 mL ｜ 开灯后2h: 瓶4 0.85 mL", "type": "micro"}, {"day": "周日", "task": "换水 1/3 (25 L) + 瓶 5A 16 mL & 瓶 5B 16 mL + 复核 EC/TDS", "type": "wc"}]}], "remineralization": {"method": "Ca : Mg = 3 : 1 精准配比（目标 4.0–4.5 dGH）", "bottleMl_per_10L_per_dGH": 1.5385, "caCl2_g_per_10L_per_dGH": 0.1692, "mgSO4_g_per_10L_per_dGH": 0.1558, "note": "25 L 新水加瓶 5A 16.0 mL + 瓶 5B 16.0 mL ≈ 4.16 dGH（Ca 19.2 / Mg 6.4 ppm）。"}}}, "ecTdsRules": [{"level": "normal", "label": "正常吸收区", "ecRange": "+0 ~ +40 μS/cm", "tdsRange": "+0 ~ +20 ppm", "status": "养分吸收与投加动态平衡，无多余盐分堆积", "action": "维持当前档位，每周常规换水 1/3（25 L）并矿化。"}, {"level": "warn", "label": "轻度累积预警", "ecRange": "+40 ~ +80 μS/cm", "tdsRange": "+20 ~ +40 ppm", "status": "慢生阴性草吸收偏缓，或底床仍持续释肥", "action": "正常执行每周换水；观察绿尘/丝藻苗头，必要时下调 N/P 15%–20%。"}, {"level": "danger", "label": "强制换水红线", "ecRange": "> +100 μS/cm", "tdsRange": "> +50 ~ +60 ppm", "status": "游离无机盐显著过剩（核心换水阈值）", "action": "立即执行 40%–50%（30–37.5 L）换水重置并矿化；下周大量元素下调 20%–30%。"}, {"level": "drop", "label": "反向跌落异常", "ecRange": "< -30 μS/cm", "tdsRange": "< -15 ppm", "status": "水草泥 CEC 强力吸附钙镁，或误补纯 RO 未矿化", "action": "立即实测 GH；若 GH < 3.0，用钙镁盐/5A+5B 补回 4.0–4.5 dGH。"}], "diagnostics": [{"id": "k_def", "symptom": "老叶针孔穿孔、叶缘发黄破损脱落", "targetPlant": "南美叉柱花 / 黑木蕨 / 小水榕", "cause": "典型缺钾（K）——南美叉柱花高度嗜钾", "v5Action": "优先核查是否处于前两周低剂量期；确认 A 瓶正常投加（必要时评估每周额外补 K）。", "v4Action": "保持瓶 1/2/4 不变，单独将瓶 3 (K-Boost) 提至 10.0 mL/次（周总 K ~16.0 ppm），观察新叶 14 天。"}, {"id": "ca_mg_def", "symptom": "新叶卷曲、扭曲畸形、叶尖白化发脆", "targetPlant": "南美叉柱花 / 细叶皇冠", "cause": "RO 水钙镁矿化不足或水草泥 CEC 吸走二价离子", "v5Action": "立即测试缸水与新水 GH/KH，按 10 L 换水桶钙镁表逐步矿化新水，忌仅凭 TDS 盲补。", "v4Action": "实测缸内 GH，严格执行瓶 5A + 5B 等体积矿化，将缸水与新水稳在 4.0–4.5 dGH（Ca:Mg = 3:1）。"}, {"id": "gsa", "symptom": "缸壁或小水榕/细叶皇冠老叶长绿斑藻（GSA）", "targetPlant": "小水榕 / 细叶皇冠 / 缸壁", "cause": "磷（PO₄³⁻）相对不足，N:P 比例失衡", "v5Action": "结合 PO₄ 实测结果，从前两周 B 瓶 5 mL 过渡至后续参考量 10 mL。", "v4Action": "其他瓶不变，每周额外用瓶 2 (P-Control) 点射 2.5–3.5 mL（+0.33–0.47 ppm PO₄³⁻），连用 2 周。"}, {"id": "leggy", "symptom": "茎节瘦长徒长、下部掉叶仅剩顶芽", "targetPlant": "南美叉柱花", "cause": "底层照度被遮挡或底部水流死角导致 CO₂ 供给不足", "v5Action": "优先排查非营养因素：修剪遮光老叶，改善前景水流与 CO₂ 扩散，打顶重插健康顶芽。", "v4Action": "疏剪遮光黑木蕨/皇冠老叶，调整出水口轻扫前景；剪取健康顶芽重插至亮处。"}, {"id": "fe_def", "symptom": "顶芽发黄脉绿（缺铁失绿）或整株停滞", "targetPlant": "南美叉柱花 / 牛毛", "cause": "微肥不足、pH 偏高影响 IDHA-Fe 活性，或底床板结", "v5Action": "核查 pH（IDHA-Fe 偏好弱酸），按观察逐步将 C 瓶从 5 mL 过渡到 10 mL，并检查根系。", "v4Action": "确认缸水 pH ≤ 6.6，将瓶 4 调至 2.0 mL/次；若无起色拔株检查根系是否发黑腐烂。"}], "upgradeRoadmap": [{"module": "瓶 4 铁源升级 A（主流首选）", "current": "IDHA-Fe (8.5%) 11.76 g（稳态上限 pH ~6.5）", "upgrade": "DTPA-Fe (11%) 9.09 g（其余微肥与防腐不变）", "benefit": "有效 pH 窗口扩至 7.5，兼容老泥失效或弱 CO₂，不黄水", "dosingImpact": "含铁量完全一致（+0.027 ppm/mL），原施肥表零改动"}, {"module": "瓶 4 铁源升级 B（高 pH 复配）", "current": "IDHA-Fe (8.5%) 11.76 g", "upgrade": "DTPA-Fe (11%) 7.73 g + EDDHA-Fe (6%) 2.50 g", "benefit": "85%+15% 复配，EDDHA 稳定至 pH 9.0+，根治中性水体缺铁", "dosingImpact": "投加量零改动；EDDHA 略带琥珀/粉橙色但不影响草态"}, {"module": "瓶 4 铁源升级 C（速效+长效）", "current": "IDHA-Fe (8.5%) 11.76 g", "upgrade": "DTPA-Fe (11%) 6.36 g + 二水葡糖酸亚铁 2.61 g", "benefit": "二价铁（Fe²⁺）免还原酶极速吸收 + DTPA 缓释", "dosingImpact": "投加量零改动；须避光冷藏并在 1–2 个月内用完"}, {"module": "瓶 3 钾源升级（2 倍浓缩高溶）", "current": "纯 K₂SO₄ 33.43 g（+0.40 ppm K / mL）", "upgrade": "K₂SO₄ 25.00 g + 氯化钾 KCl 35.81 g（+0.80 ppm K / mL）", "benefit": "2 倍浓缩，冬季绝不结晶，周氯离子负荷仅 ~5.5 ppm", "dosingImpact": "瓶 3 用量直接减半（8.0 mL → 4.0 mL/次；滴定泵 1.7 mL/日）"}, {"module": "瓶 3 纯 KCl 极速版", "current": "纯 K₂SO₄ 33.43 g", "upgrade": "纯氯化钾 KCl 57.20 g（+0.80 ppm K / mL）", "benefit": "冷水即溶、成本极低；换水镁盐已提供充足硫酸根", "dosingImpact": "用量直接减半（4.0 mL/次）；周带入 ~8.7 ppm Cl⁻，保持常规换水"}]};
-
-    let DATA = FALLBACK_DATA;
-    let currentMode = localStorage.getItem('aa_mode') || 'v5_1';
-    let selectedTier = { v5_1: 'v5_w12', v4_1: 'v4_lean' };
-    let selectedDiag = 'k_def';
-
-    async function init() {
-      try {
-        const res = await fetch('./data/recipes.json', { cache: 'no-store' });
-        if (res.ok) {
-          DATA = await res.json();
-        }
-      } catch (e) {
-        // Running via file:// — gracefully use embedded FALLBACK_DATA
-      }
-      const savedTheme = localStorage.getItem('aa_theme');
-      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
-      updateThemeBtn();
-      render();
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2400);
-    }
-
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', cur);
-      localStorage.setItem('aa_theme', cur);
-      updateThemeBtn();
-    }
-
-    function updateThemeBtn() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      document.getElementById('theme-btn').textContent = isDark ? '☀️ 浅色' : '🌙 深色';
-    }
-
-    function setMode(mode) {
-      currentMode = mode;
-      localStorage.setItem('aa_mode', mode);
-      document.querySelectorAll('.segmented button').forEach(b => b.classList.remove('active'));
-      const btn = document.getElementById('btn-' + mode);
-      if (btn) btn.classList.add('active');
-      render();
-    }
-
-    function copyAgentContext() {
-      const payload = {
-        source: "《水草液肥配方》GitHub SSOT (data/recipes.json)",
-        activeMode: currentMode,
-        data: DATA
-      };
-      navigator.clipboard.writeText(JSON.stringify(payload, null, 2))
-        .then(() => showToast('已复制完整 JSON 配方上下文，可直接粘贴给任意 Agent'))
-        .catch(() => showToast('复制失败，请检查浏览器剪贴板权限'));
-    }
-
-    function toggleCheck(key) {
-      const checks = JSON.parse(localStorage.getItem('aa_checks') || '{}');
-      checks[key] = !checks[key];
-      localStorage.setItem('aa_checks', JSON.stringify(checks));
-      render();
-    }
-
-    function resetWeekChecks() {
-      localStorage.removeItem('aa_checks');
-      showToast('本周打卡记录已重置');
-      render();
-    }
-
-    function selectTier(verId, tierId) {
-      selectedTier[verId] = tierId;
-      render();
-    }
-
-    function selectDiag(diagId) {
-      selectedDiag = diagId;
-      render();
-    }
-
-    function updateRoCalc() {
-      const vol = parseFloat(document.getElementById('wc-vol')?.value || 25);
-      const dgh = parseFloat(document.getElementById('wc-dgh')?.value || 4);
-      const v5 = DATA.versions.v5_1.remineralization;
-      const v4 = DATA.versions.v4_1.remineralization;
-
-      const factor = (vol / 10) * dgh;
-      const v5Ca = (v5.caCl2_g_per_10L_per_dGH * factor).toFixed(2);
-      const v5Mg = (v5.mgSO4_g_per_10L_per_dGH * factor).toFixed(2);
-      const v4Ml = (v4.bottleMl_per_10L_per_dGH * factor).toFixed(1);
-      const v4Ca = (v4.caCl2_g_per_10L_per_dGH * factor).toFixed(2);
-      const v4Mg = (v4.mgSO4_g_per_10L_per_dGH * factor).toFixed(2);
-
-      const el = document.getElementById('ro-calc-out');
-      if (!el) return;
-      el.innerHTML = `
-        <div class="result-tile"><div class="k">V5.1 干粉 · CaCl₂·2H₂O</div><div class="v">${v5Ca} g</div></div>
-        <div class="result-tile"><div class="k">V5.1 干粉 · MgSO₄·7H₂O</div><div class="v">${v5Mg} g</div></div>
-        <div class="result-tile"><div class="k">V4.1 液态 · 瓶 5A & 5B 各加</div><div class="v">${v4Ml} mL</div></div>
-        <div class="result-tile"><div class="k">V4.1 干粉 (3:1) Ca / Mg</div><div class="v">${v4Ca} / ${v4Mg} g</div></div>
-      `;
-    }
-
-    function updateEcCalc() {
-      const baseTds = parseFloat(document.getElementById('base-tds')?.value || 100);
-      const curTds = parseFloat(document.getElementById('cur-tds')?.value || 117);
-      const dTds = curTds - baseTds;
-      const dEc = Math.round(dTds * 2);
-
-      let rule = DATA.ecTdsRules[0];
-      if (dEc < -30) rule = DATA.ecTdsRules[3];
-      else if (dEc > 100) rule = DATA.ecTdsRules[2];
-      else if (dEc > 40) rule = DATA.ecTdsRules[1];
-
-      const el = document.getElementById('ec-calc-out');
-      if (!el) return;
-      const sign = dTds >= 0 ? '+' : '';
-      el.innerHTML = `
-        <div class="status-banner ${rule.level}">
-          <strong>${rule.label}</strong> ｜ 推算 ΔTDS = <code>${sign}${dTds.toFixed(0)} ppm</code>（约 ΔEC <code>${sign}${dEc} μS/cm</code>）<br/>
-          <span>判定：${rule.status}</span><br/>
-          <strong>动作：${rule.action}</strong>
-        </div>
-      `;
-    }
-
-    function renderCompareView() {
-      const v5 = DATA.versions.v5_1;
-      const v4 = DATA.versions.v4_1;
-      return `
-        <section class="hero">
-          <div class="hero-kicker"><span class="pill">SIDE-BY-SIDE AUDIT</span><span>AI 原生双版本架构对照</span></div>
-          <h1>V5.1 试配版 vs. V4.1 方案 B 正式版</h1>
-          <p>两套方案共享同一 <code>data/recipes.json</code> 数据源。V5.1 偏重「极低剂量保守试水 + 停氮验证 + 100 mL 无防腐小批试配」；V4.1 偏重「500 mL 长效防腐 + 规整 ppm 标尺 + 高钾保南美叉柱花 + 4 头滴定泵无缝升级」。</p>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <h2><span class="section-num">01</span>核心设计维度对照</h2>
-            <span class="section-sub">便于跨 Agent 评审与阶段切换</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>比较维度</th><th>V5.1（Codex 试配版）</th><th>V4.1（方案 B 正式版）</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>单瓶定容体积</strong></td><td>100 mL（小批量试配）</td><td>500 mL（长效运行 / 滴定泵兼容）</td></tr>
-                <tr><td><strong>分瓶逻辑</strong></td><td>A(K+B+Mo) / B(P) / C(Fe+Mn+Zn) / D(备用N)</td><td>瓶1(N) / 瓶2(P) / 瓶3(K) / 瓶4(全微肥) / 5A(Mg) / 5B(Ca)</td></tr>
-                <tr><td><strong>氮肥策略</strong></td><td>因历史记录曾见高 NO₃，常规不加，先测后用 D 瓶</td><td>瘦肥低氮（周 6.0 ppm）与磷瓶等体积 10:1 联动</td></tr>
-                <tr><td><strong>周钾（K）投入</strong></td><td>前两周 6.11 ppm / 后续 6.23 ppm</td><td>档位 1: 13.6 ppm / 档位 2: 16.3 ppm（强化南美叉柱花）</td></tr>
-                <tr><td><strong>周铁（Fe）投入</strong></td><td>前两周 0.029 ppm / 后续 0.059 ppm</td><td>档位 1: 0.12 ppm / 档位 2: 0.16 ppm</td></tr>
-                <tr><td><strong>防腐体系</strong></td><td>无防腐剂（C 瓶冷藏，需密切观察稳定性）</td><td>全系 0.4 g/L 山梨酸钾 + 柠檬酸控酸（瓶 4 调 pH 4.5–5.5 冷藏）</td></tr>
-                <tr><td><strong>微量称量方案</strong></td><td>4 份 1 mg/mL 计量液（B/Mo/Mn/Zn）</td><td>仅钼酸钠二次稀释母液（0.20 g / 100 mL 取 10 mL）</td></tr>
-                <tr><td><strong>最佳适用阶段</strong></td><td><strong>当前前 2–4 周摸底期</strong>（测实水 NO₃/PO₄/GH，稳妥试水）</td><td><strong>摸清底数后的长期稳态运行 / 上 4 头滴定泵阶段</strong></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      `;
-    }
-
-    function renderVersionView(ver) {
-      const tp = DATA.tankProfile;
-      const tierId = selectedTier[ver.id] || ver.tiers[0].id;
-      const tier = ver.tiers.find(t => t.id === tierId) || ver.tiers[0];
-      const checks = JSON.parse(localStorage.getItem('aa_checks') || '{}');
-      const diag = DATA.diagnostics.find(d => d.id === selectedDiag) || DATA.diagnostics[0];
-
-      const bottlesHtml = ver.bottles.map(b => `
-        <article class="bottle-card">
-          <div class="bottle-top">
-            <div>
-              <span class="bottle-code">${b.code}</span>
-              <div class="bottle-name">${b.name}</div>
-              <div class="bottle-role">${b.role}</div>
-            </div>
-            <span style="font-family:var(--mono);font-size:0.78rem;color:var(--ink-muted)">定容 ${b.volumeMl} mL</span>
-          </div>
-          <ul class="ing-list">
-            ${b.ingredients.map(i => `
-              <li>
-                <span><strong>${i.name}</strong> <code style="font-size:0.78rem;color:var(--ink-muted)">${i.formula}</code><br/><small style="color:var(--ink-muted)">${i.method}</small></span>
-                <span class="ing-amt">${i.amount}</span>
-              </li>
-            `).join('')}
-          </ul>
-          <div class="bottle-meta"><strong>保存与备注：</strong>${b.storage}。${b.notes}</div>
-        </article>
-      `).join('');
-
-      const ppmBadges = Object.entries(tier.weeklyPpm).map(([k, v]) => `
-        <div class="result-tile"><div class="k">周理论增量 · ${k}</div><div class="v">${v} <small style="font-size:0.7rem">mg/L</small></div></div>
-      `).join('');
-
-      return `
-        <section class="hero">
-          <div class="hero-kicker">
-            <span class="pill">${ver.badge}</span>
-            <span>${tp.name} · 实际水体 ${tp.netVolumeL} L</span>
-            <span>数据更新：${DATA.updatedAt}</span>
-          </div>
-          <h1>${ver.title}</h1>
-          <p>${ver.summary}</p>
-          <div class="kpi-strip">
-            <div class="kpi-card"><div class="label">缸体 / 实水</div><div class="val">60×40×40 / 75 L</div></div>
-            <div class="kpi-card"><div class="label">水源 / 底床</div><div class="val">100% RO · 水草泥</div></div>
-            <div class="kpi-card"><div class="label">最近 TDS 读数</div><div class="val">RO ${tp.latestMeasurements.roTdsPpm} · 缸 ${tp.latestMeasurements.tankTdsPpm}</div></div>
-            <div class="kpi-card"><div class="label">生物保护</div><div class="val">无铜护虾（黑壳/宝莲灯）</div></div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <h2><span class="section-num">01</span>配液总表与单瓶卡片（定容 ${ver.bottleVolumeMl} mL RO 水）</h2>
-            <span class="section-sub">${ver.status}</span>
-          </div>
-          <div class="bottle-grid">${bottlesHtml}</div>
-
-          <h3 style="margin:22px 0 10px;font-size:1rem;color:var(--brand)">二次稀释计量液 / 母液（消除 0.01 g 电子秤称量误差）</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>计量液名称</th><th>配制方法</th><th>每批精准取用</th><th>加入目标瓶</th></tr></thead>
-              <tbody>
-                ${ver.stockSolutions.map(s => `
-                  <tr><td><strong>${s.name}</strong></td><td>${s.prep}</td><td><code><strong>${s.take}</strong></code></td><td>${s.target}</td></tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout">
-            <strong>防腐与化学安全铁律：</strong> ${ver.preservative}
-            <ul>${DATA.safetyInvariants.map(s => `<li>${s}</li>`).join('')}</ul>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <h2><span class="section-num">02</span>75 L 实水周施肥执行与互动打卡</h2>
-            <button class="icon-btn no-print" onclick="resetWeekChecks()">↺ 重置本周打卡</button>
-          </div>
-          <div class="tier-tabs no-print">
-            ${ver.tiers.map(t => `
-              <button class="tier-btn ${t.id === tier.id ? 'active' : ''}" onclick="selectTier('${ver.id}','${t.id}')">${t.name}</button>
-            `).join('')}
-          </div>
-          <p style="margin-top:0;color:var(--ink-muted);font-size:0.9rem">${tier.desc}</p>
-          <div class="result-grid" style="margin-bottom:16px">${ppmBadges}</div>
-          <div class="checklist">
-            ${tier.schedule.map((item, idx) => {
-              const key = ver.id + '_' + tier.id + '_' + idx;
-              const isDone = !!checks[key];
-              return `
-                <div class="check-item tag-${item.type} ${isDone ? 'done' : ''}" onclick="toggleCheck('${key}')">
-                  <input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation();toggleCheck('${key}')" />
-                  <span class="day-pill">${item.day}</span>
-                  <span>${item.task}</span>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <h2><span class="section-num">03</span>RO 换水矿化计算器 & EC/TDS 漂移监控</h2>
-            <span class="section-sub">实时联动换算</span>
-          </div>
-          <div class="grid-2">
-            <div class="calc-box">
-              <h3 style="margin:0 0 10px;font-size:1rem;color:var(--brand)">💧 RO 新水钙镁矿化实时计算器</h3>
-              <div class="form-row">
-                <label class="field">本次新加 RO 水量 (L)
-                  <input type="number" id="wc-vol" value="25" min="1" max="100" step="1" oninput="updateRoCalc()" />
-                </label>
-                <label class="field">目标硬度增量 (°dGH)
-                  <input type="number" id="wc-dgh" value="4" min="0.5" max="8" step="0.5" oninput="updateRoCalc()" />
-                </label>
-              </div>
-              <div class="result-grid" id="ro-calc-out"></div>
-              <p style="font-size:0.8rem;color:var(--ink-muted);margin:10px 0 0">${ver.remineralization.note}</p>
-            </div>
-
-            <div class="calc-box">
-              <h3 style="margin:0 0 10px;font-size:1rem;color:var(--brand)">📈 EC / TDS 漂移换水报警器</h3>
-              <div class="form-row">
-                <label class="field">换水后 2h 基准 TDS (ppm)
-                  <input type="number" id="base-tds" value="100" min="0" max="500" step="1" oninput="updateEcCalc()" />
-                </label>
-                <label class="field">当前缸水实测 TDS (ppm)
-                  <input type="number" id="cur-tds" value="117" min="0" max="500" step="1" oninput="updateEcCalc()" />
-                </label>
-              </div>
-              <div id="ec-calc-out"></div>
-              <p style="font-size:0.8rem;color:var(--ink-muted);margin:10px 0 0">提示：测值前须用纯 RO 水补齐蒸发水位；RO 底数极净时，ΔEC > +100 μS/cm（ΔTDS > +50~60 ppm）即触发换水重置。</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <h2><span class="section-num">04</span>南美叉柱花与阴性草交互排障矩阵</h2>
-            <span class="section-sub">点击对应症状查看双版本精准处置</span>
-          </div>
-          <div class="diag-grid">
-            ${DATA.diagnostics.map(d => `
-              <div class="diag-card ${d.id === diag.id ? 'selected' : ''}" onclick="selectDiag('${d.id}')">
-                <div style="font-size:0.75rem;color:var(--brand-2);font-weight:700">${d.targetPlant}</div>
-                <div style="font-weight:700;margin-top:4px">${d.symptom}</div>
-              </div>
-            `).join('')}
-          </div>
-          <div class="diag-detail">
-            <div><strong>可能病因：</strong>${diag.cause}</div>
-            <div style="margin-top:8px"><strong>V5.1 试配版建议：</strong>${diag.v5Action}</div>
-            <div style="margin-top:6px"><strong>V4.1 方案 B 纠偏：</strong>${diag.v4Action}</div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <h2><span class="section-num">05</span>后续换购原料升级对照表（DTPA-Fe / KCl）</h2>
-            <span class="section-sub">现有原料用完后原地平滑替换（按 500 mL 瓶标定）</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>升级模块</th><th>现役原料</th><th>换购替代克数</th><th>核心收益</th><th>投加量变化</th></tr></thead>
-              <tbody>
-                ${DATA.upgradeRoadmap.map(u => `
-                  <tr>
-                    <td><strong>${u.module}</strong></td>
-                    <td>${u.current}</td>
-                    <td><strong>${u.upgrade}</strong></td>
-                    <td>${u.benefit}</td>
-                    <td>${u.dosingImpact}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      `;
-    }
-
-    function render() {
-      document.querySelectorAll('.segmented button').forEach(b => b.classList.remove('active'));
-      const activeBtn = document.getElementById('btn-' + currentMode);
-      if (activeBtn) activeBtn.classList.add('active');
-
-      const app = document.getElementById('app');
-      if (currentMode === 'compare') {
-        app.innerHTML = renderCompareView();
-      } else {
-        app.innerHTML = renderVersionView(DATA.versions[currentMode] || DATA.versions.v5_1);
-        updateRoCalc();
-        updateEcCalc();
-      }
-    }
-
-    init();
-  </script>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aqua Artisan · 配方图录预览</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0c0e13;--card:#181b23;--line:#2a2e38;--dim:#a2abbc;--green:#62e4bc;--blue:#85b8ff}
+body{margin:0;background:radial-gradient(ellipse at 45% -40%,#1b2631,transparent 60%),var(--bg);color:#eef1f6;min-height:100vh;font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;background:#272b35;border:1px solid transparent;border-radius:12px;padding:10px 15px;min-height:44px;max-width:100%;min-width:0}
+input,select{background:#101319;border-color:#383d49;width:100%}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:550;transition:background .18s,filter .18s;white-space:nowrap}
+button:hover{filter:brightness(1.18)}button:active{filter:brightness(.85)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg{vertical-align:middle;flex-shrink:0}header{background:#101218ef;border-bottom:1px solid #ffffff10}header>div,main{width:min(1216px,92%);margin:auto}
+.flex,header>div,nav,.row,.actions,.brand,.seg,.tag{display:flex;align-items:center;gap:12px}.row,header>div{justify-content:space-between}header>div{height:76px}.brand{font:bold 20px Arial;letter-spacing:-.7px;gap:9px}
+nav{gap:6px}nav button,.bare{background:none;color:var(--dim);font-size:14px;padding:9px 14px}nav button.active{background:#ffffff0e;color:#fff}nav button.active svg{color:var(--green)}.ai{color:#c6beff;background:#242137;border:1px solid #393450}
+main{padding:36px 0 42px}.title{margin-bottom:25px}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1px;font-weight:650}h2{font-size:20px;font-weight:620}h3{font-size:16px}small,.muted,label,footer{font-size:13px;color:var(--dim)}.title p{margin-top:6px;font-size:14px;color:var(--dim)}
+.accent{color:var(--green)}.primary{background:var(--green);color:#0e2821}.tag{font-size:13px;color:var(--green);background:#17342e;padding:3px 10px;border-radius:8px;font-weight:600;min-height:28px;gap:4px}
+.bottles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.bottle{position:relative;overflow:hidden;text-align:left;justify-content:flex-start;padding:14px 10px 14px 6%;gap:7%;height:147px;border:1px solid #ffffff0d;border-radius:21px;background:radial-gradient(ellipse at 16% 80%,color-mix(in srgb,var(--c) 13%,transparent),transparent 62%),#191c24}
+.bottle.sel{background:radial-gradient(ellipse at 14% 80%,#20564e,transparent 68%),#172c2c;border-color:var(--c);box-shadow:inset 0 0 0 .5px var(--c)}
+.bottle.sel:after{content:"✓";position:absolute;right:13px;top:13px;width:19px;height:19px;line-height:19px;background:var(--c);text-align:center;border-radius:50%;color:#142128;font-size:13px}
+.glass{width:30%;max-width:76px;height:auto;overflow:visible}.bottle b{display:block;font-size:19px;margin:4px 0 8px}.bottle small{font-weight:500}.bottle .role{font-size:13px;letter-spacing:1px;color:var(--c);font-weight:600}.bottle span{min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(340px,1fr);gap:21px;align-items:start}
+.card,dialog{border-radius:22px;background:var(--card);border:1px solid #ffffff0b;padding:25px;min-width:0}.card+.card{margin-top:20px}.sub{font-size:13px;color:var(--dim);margin-top:5px}.volume{padding:22px 0 16px}.volume input{width:100px;font-size:26px;padding:3px 8px;font-weight:600;text-align:right;background:transparent;color:var(--green);border-color:transparent;border-bottom-color:#48565b;border-radius:5px}
+input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+.seg{padding:4px;background:#101319;border-radius:13px;gap:3px}.seg button{flex:1;background:none;color:var(--dim);font-size:14px;padding:6px 10px;min-height:38px}.seg button.on{background:#303641;color:white;border-radius:10px}.seg button:hover,.bare:hover,nav button:hover{background:#ffffff0a}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}th{font-size:13px;font-weight:450;color:var(--dim)}td,th{border-bottom:1px solid var(--line);padding:18px 0}td:last-child,th:last-child,.ingredients td:nth-child(3),.ingredients th:nth-child(3){text-align:right}.ingredients{margin:13px 0 20px}.ingredients td{height:74px}.ingredients td:nth-child(2){color:#c5cedd;font:16px "Segoe UI",sans-serif;white-space:nowrap}.ingredients td:last-child{white-space:nowrap;font-size:19px;font-weight:600}.unit{color:var(--dim);display:inline-block;font-size:14px;font-weight:400;margin-left:4px}
+.tip{background:#ffffff06;border-radius:14px;padding:15px 17px;color:#b9c3d0;font-size:14px;line-height:1.75}.link{color:var(--blue);padding:4px 0;background:none;font-size:14px}
+.chart{width:100%;display:block;margin:10px 0 2px;overflow:visible}.big{font-size:34px;letter-spacing:-1px;font-weight:600}.dots{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+.task{display:flex;width:100%;justify-content:space-between;background:none;padding:14px 0;border-radius:0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.circle{border:1.5px solid #687282;border-radius:50%;width:23px;height:23px;display:inline-grid;place-items:center}.done .circle{background:var(--green);color:#111;border:0}.done{color:var(--dim)}
+footer{margin-top:26px;text-align:center}dialog{width:min(580px,94%);max-height:88dvh;color:inherit;box-shadow:0 32px 110px #0009}dialog::backdrop{background:#030508aa;backdrop-filter:blur(8px)}.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}label{display:block}label input,label select{display:block;margin-top:5px;font-size:16px}.sp{margin:18px 0}.wide{width:100%}.wrap{flex-wrap:wrap}.list{padding:15px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.list:last-child{border:0}.editline{display:grid;grid-template-columns:1.7fr 1fr 44px;align-items:end;gap:9px;margin:14px 0}.err{color:#ffad95}.check{margin:10px 0}#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#d5f9ee;color:#123528;padding:12px 20px;border-radius:18px;z-index:10;white-space:nowrap}
+@media(max-width:1050px){.grid{grid-template-columns:minmax(0,1.65fr) minmax(305px,1fr)}.bottles{gap:10px}.bottle{height:126px}.card{padding:19px}.brand{font-size:17px}nav button{padding:9px}.bottle b{font-size:17px}.bottle small{font-size:12px}}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.bottles{grid-template-columns:1fr 1fr}.bottle{padding:8px 6%;height:114px}.glass{width:58px}nav{position:fixed;bottom:0;left:0;width:100%;padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:4;background:#161920f5;border-top:1px solid var(--line);backdrop-filter:blur(16px)}nav button{flex:1;flex-direction:column;gap:3px;font-size:12px;padding:7px 0}nav button.active{background:none;color:var(--green)}main{padding:22px 0 114px}header>div{height:62px}.title{margin-bottom:18px}h1{font-size:27px}.chart{max-height:180px}.actions{gap:6px}}
+@media(max-width:600px){.bottle{height:104px;gap:6%;padding:7px 5%;border-radius:16px}.glass{width:34%}.bottle b{font-size:16px;margin:2px 0}.bottle .role,.bottle small{font-size:11px}.bottle.sel:after{top:7px;right:7px;width:15px;height:15px;line-height:15px;font-size:10px}.bottles{margin-bottom:14px}.card,dialog{padding:16px;border-radius:18px}.ingredients td:nth-child(2),.ingredients th:nth-child(2),.hide{display:none}.ingredients td{height:67px;padding:12px 0}.ingredients td:last-child{font-size:17px}.ingredients small{display:block}.volume{padding:12px 0}.volume input{font-size:23px}.seg button{padding:4px;font-size:13px;min-height:44px}.actions button,.ai{padding:8px 10px;font-size:13px}.flex{gap:7px}h1{font-size:24px}h2{font-size:18px}.title p{font-size:12px}.title .row{gap:6px}.grid{gap:14px}.editline{gap:5px}.editline select,.editline input{padding:6px 3px;font-size:14px}th,td{font-size:13px}.title>.actions{align-self:flex-start}.brand{font-size:16px}}
+@media(min-width:601px){.phone{display:none!important}}@media(max-width:375px){.bottle small{font-size:10px}.bottle b{font-size:14px}.brand{font-size:14px}.actions button{padding:6px}.seg button{font-size:12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ingredients td:nth-child(3){font-size:19px;font-weight:600}.ingredients td:nth-child(4){font-size:15px;font-weight:450;color:#c2cbd9}.ingredients td:nth-child(3),.ingredients th:nth-child(3){padding-right:28px}.ingredients td:first-child{font-weight:550}.ingredients td:nth-child(2){font-family:"Cambria Math","Segoe UI",sans-serif;font-size:17px}.ingredients td{overflow-wrap:anywhere}.ingredients td:nth-child(3){white-space:nowrap}
+@media(max-width:600px){.ingredients td:nth-child(3),.ingredients th:nth-child(3){padding:0}.ingredients td:nth-child(3){font-size:18px}.ingredients small{font-family:"Cambria Math","Segoe UI",sans-serif;font-size:14px;margin-top:2px}.editline select{width:100%}}
+@media(min-width:891px) and (max-width:1050px){.ingredients td:nth-child(2){font-size:14px}.ingredients td:nth-child(3){font-size:16px}.ingredients td:nth-child(4){font-size:13px}}
+/* Product catalogue */
+:root{color-scheme:light;--bg:#f2f3f1;--card:#f2f3f1;--line:#d1d6d3;--dim:#5b6563;--green:#146653;--blue:#285e6e}
+body{color:#17201f;background:var(--bg);font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:#090b0b;color:#f5f6f6;border:0}header>div,main{width:min(1140px,90%)}header>div{height:119px;justify-content:center;position:relative;align-items:start}
+.brand{flex-direction:column;gap:3px;padding-top:17px;font:10px Arial;letter-spacing:3.2px;text-transform:uppercase}
+header .actions{position:absolute;right:0;top:14px;gap:4px}header .bare,.ai{color:#d0d6d4;border:none;background:none;font-weight:400;font-size:13px}
+button,select,input,.tip,.tag,.seg,.seg button.on{border-radius:3px}button{background:#e3e7e4;color:#202b27;font-weight:400}button:hover{filter:none;background:#d8e0dc}button:active{opacity:.76}
+input,select{background:#fafbf9;border-color:#c6ceca}dialog{background:#f4f6f3;border-radius:7px}dialog::backdrop{background:#0d161480}.err{color:#9c372b}
+.primary{background:#18211f;color:#fff}.primary:hover{background:#315044}.link{color:#24634f}.link:hover{background:none;text-decoration:underline}.ai:hover,header .bare:hover{background:#ffffff14}
+nav button,nav button.active{background:none;font-weight:400;color:#b6bcba;letter-spacing:1.3px}nav button.active{color:white}nav button.active svg{color:white}
+@media(min-width:891px){nav{position:absolute;bottom:0;gap:44px;height:46px}nav button{padding:0 4px;height:46px;min-height:0;font-size:13px;border:0;border-radius:0;border-bottom:2px solid transparent}nav button svg{display:none}nav button.active{border-color:#f7f7f7}nav button:hover{color:#fff;background:#1a1e1d}header{background:linear-gradient(#080909 73px,#252727 73px 74px,#080909 74px)}}
+main{padding-top:0;max-width:100%}.title{padding:23px 0;margin:0}.title>div:first-child{display:flex;align-items:center;gap:24px}.title p{font-size:13px;letter-spacing:.25px;margin:0;border-left:1px solid var(--line);padding-left:22px}
+.title .tag{background:none;color:#465851;font-size:14px;padding-left:0;min-height:40px}.title .actions button{font-size:14px;padding:8px 16px}.title .actions button:not(.primary){background:none}
+h1{font-size:22px;font-weight:500;letter-spacing:1.2px}h2{font-weight:500;font-size:21px;letter-spacing:.6px}h3,strong{font-weight:500}
+.bottles{position:relative;isolation:isolate;gap:0;margin:0 0 37px;padding:0 2%;border:0}
+.bottles:before{content:'';position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(180deg,#e4e8e6,#d5ddda 58%,#e3e8e5 74%,#e9ece9 100%);border-block:1px solid #0000000b}
+html{overflow-x:clip;container-type:inline-size}.bottles:before{inset-inline:calc(50% - 50cqw)}body{overflow-x:clip}
+.bottle,.bottle.sel{box-shadow:none;overflow:visible;background:none;border:0;border-radius:0;flex-direction:column;height:auto;gap:0;padding:22px 0 24px;text-align:center;align-items:center;color:#19201e}
+.bottle.sel:after{content:'';top:auto;bottom:0;right:21%;width:58%;height:3px;border-radius:0;background:#152e26}
+.bottle:hover,.bottle.sel:hover{background:linear-gradient(transparent,#ffffff46)}.glass{width:auto;height:clamp(190px,min(19vw,26vh),288px);max-width:none;transition:transform .3s ease;filter:drop-shadow(4px 7px 5px #1636240e)}
+.bottle:hover .glass{transform:translateY(-4px)}
+.bottle b{font-size:18px;letter-spacing:1px;font-weight:500;margin:4px 0}.bottle.sel b{font-weight:650}.bottle small{font-size:13px;color:#52605c}.bottle .role{font-size:11px;letter-spacing:1.7px;font-family:Arial;color:#40574f;font-weight:500}
+.card{border:0;border-top:1px solid #74817b;padding:18px 0;border-radius:0;background:none}.grid{gap:5%}.card+.card{margin-top:15px}.volume{padding:20px 0 13px}.volume input{font-size:25px;border-color:transparent;border-bottom-color:#929d98}
+.seg{background:#e3e7e4;padding:3px}.seg button.on{background:#24332e;color:white}.seg button:hover:not(.on){background:#d1d9d4}
+.ingredients td:nth-child(2),.ingredients td:nth-child(4){color:#45534e}.ingredients td:nth-child(3){font-weight:500}.ingredients td{height:62px;padding-block:13px}.ingredients th{padding:12px 0}
+.tip{color:#43504c;background:#e5e9e6;border-left:2px solid #9cafa4}.big{font-weight:400}.task,.task:hover{background:none}.task:hover{color:var(--green)}.done .circle{color:white}
+.chart{filter:saturate(.55) brightness(.68)}.circle{border-color:#86928c}.bare:hover{background:#dbe1de}.link,.tag{font-weight:400}
+@media(min-width:891px) and (max-height:860px){header>div{height:104px}.brand{padding-top:10px}header{background:#080909}.title{padding:12px 0}.bottle,.bottle.sel{padding:12px 0}.bottles{margin-bottom:21px}.card{padding-top:10px}.volume{padding:6px 0 9px}.ingredients{margin-top:5px}.ingredients td{height:52px;padding-block:9px}}
+@media(max-width:890px){header>div{height:74px}nav{background:#0b0e0efa;border:0}nav button{letter-spacing:0}nav button.active{background:#ffffff0c}.title>div:first-child{display:block}.title p{border:0;padding:0;margin-top:2px}.title{padding:13px 0}.bottles{grid-template-columns:repeat(4,1fr);margin-bottom:24px;padding:0}.grid{gap:14px}.glass{height:24vw}.bottle b{font-size:16px}.bottle .role{font-size:10px;letter-spacing:.8px}.bottle{white-space:normal}}
+@media(max-width:600px){header>div,main{width:92%}header>div{height:68px}.brand{font-size:8px;letter-spacing:2px;padding-top:14px}.brand svg{width:52px;height:25px}.ai{font-size:0;gap:0}header .actions{right:-6px;top:12px}.title h1{font-size:19px}.title p{font-size:11px}.title .tag{font-size:12px;padding:0}.title .actions button{font-size:13px;padding:5px!important}.bottle,.bottle.sel{padding:17px 0 16px}.glass{height:37vw;width:100%}.bottle b{font-size:14px;letter-spacing:0}.bottle .role{font-size:10px;letter-spacing:0}.bottle small{font-size:11px}.bottle.sel:after{right:12%;width:76%}.ingredients td:nth-child(3){font-size:17px}h2{font-size:18px}.card{padding-top:10px}.volume{padding:7px 0 14px}.volume input{font-size:22px}.ingredients{margin-top:8px}.ingredients td{height:60px}.ingredients small{font-size:14px}.link{font-size:13px}.bottles.many{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.bottle:hover .glass{transform:none}}
+em{font:normal 14px Arial;letter-spacing:1px;color:#367664;margin-right:14px;vertical-align:3px}
+.work{grid-template-columns:minmax(280px,31%) minmax(0,1fr);gap:6%}.recipe-actions{justify-content:flex-end;gap:18px;flex-wrap:wrap}.recipe-actions button{white-space:nowrap}.tablink{background:none;border:0;border-radius:0;padding:4px 0 6px;min-height:32px;font-size:13px;letter-spacing:.8px;color:#475651;border-bottom:1.5px solid #c3cdc8;transition:color .18s,border-color .18s}.tablink:hover{background:none;color:#146653;border-bottom-color:#23614f}.work .card+.card{margin:0}.work .volume{padding:19px 0 14px}.work .volume input{font-size:32px;width:135px;border:0;font-weight:500}.volume .flex{border-bottom:1px solid #508378}.work .seg{background:transparent;padding:0;gap:0;border-block:1px solid var(--line);border-radius:0}.work .seg button{border-radius:0;color:#41534d;min-height:44px}.work .seg button.on{color:#144f3e;background:#d7e7df;box-shadow:inset 0 -2px #23614f;font-weight:bold}.work .sub{margin-top:16px;line-height:1.8}.work .ingredients{margin:2px 0 14px}.work .tip{background:transparent;border:0;padding:0 0 6px;font-size:13px}.work h2{line-height:44px}.title .tag{border:0;color:#65716d;padding:0;font-weight:400}.title .actions button:not(.primary){padding-right:0;color:#475651}.bottle.sel:after{background:#246651}.bottle.sel b{color:#105b46}.work .ingredients td:nth-child(3){font-weight:600}
+@media(max-width:890px){.work{grid-template-columns:1fr;gap:12px}.work section:first-child{display:grid;grid-template-columns:1fr 1fr;align-items:center}.work section:first-child h2{grid-column:1/-1}.work .volume{padding:0 0 10px;justify-content:space-between}.work .volume strong,.work .sub{display:block}.work .dose{justify-content:space-between;padding-top:0}.work .dose strong{font-size:12px;white-space:nowrap}.work .dose .flex{gap:2px;white-space:nowrap}.work .dose .flex input{width:56px;font-size:16px;padding-inline:2px}.work .seg,.work .sub{grid-column:1/-1}.work .volume input{font-size:24px;width:86px}.work section:first-child h2{padding-bottom:10px}.title>div:first-child{display:flex;gap:12px}.title p{border-left:1px solid var(--line);padding-left:12px}.work .card{padding-bottom:8px}}
+@media(max-width:600px){.recipe-actions{gap:12px}.recipe-actions button{padding:4px 0 6px}.title p{display:none}em{font-size:12px;margin-right:9px;vertical-align:2px}.work h2{font-size:16px}.work .link{gap:0;font-size:12px}.work .ingredients td{padding:9px 0}.work .card{padding-top:6px}.work .volume input{border:none}.work .tip{font-size:13px}.bottles{margin-bottom:14px}.title{padding:7px 0}.title h1{font-size:17px}.work .seg{margin:0}.work .volume .flex{gap:1px}.work .card:first-child{border:0}}
+@media(max-width:365px){.work h2{font-size:14px}.work .link svg{display:none}}
+.stockrate{display:block;font-size:12px}.work .ingredients td{padding-block:10px}.work .ingredients small.measure{color:#325d52;font:400 12px/1.4 Arial,sans-serif;white-space:normal}.work .tip b{white-space:nowrap}.work .ingredients td:nth-child(3){font-size:18px}.bottle .role{white-space:nowrap}
+@media(max-width:600px){.bottle.sel:after{width:65%;right:17.5%}.work .ingredients td:nth-child(3){font-size:17px}}
+.pickrow{padding:0 15px;min-height:86px}.pickrow label,.comparetools label{display:flex;align-items:center;gap:14px;cursor:pointer;color:#22342e;min-height:48px}.pickrow label{flex:1;padding:14px 0}.pickrow b{font-size:17px}.pickrow .desc,.matrix small{display:block;margin-top:4px}.pickrow.picked,.matrix .changed{background:#e5eee9}.basis:after{content:'基准';margin-left:8px;font-size:12px;color:#276957;font-weight:400}.pickrow input,.comparetools input{margin:0;width:19px;height:19px;min-height:0;flex:none;accent-color:#185a47;cursor:pointer}.pickbar{border-bottom:1px solid var(--line);padding-bottom:18px}.pickbar button:disabled{background:#dfe3df;color:#626c68;cursor:default}.comparetools select{width:auto;max-width:180px;margin:0}.comparetools{flex-wrap:wrap;padding-bottom:8px}.matrix{overflow:auto;max-height:68dvh;margin:16px 0;overscroll-behavior-x:contain}.matrix table{border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:calc(184px + var(--cols)*195px)}.matrix th,.matrix td{padding:14px;text-align:left;overflow-wrap:anywhere;vertical-align:top}.matrix th{font-size:15px;color:#1f3530;background:#f2f3f1}.matrix th:first-child:not([colspan]){position:sticky;left:0;width:184px;z-index:1}.matrix thead th{position:sticky;top:0;background:#233832;color:white;z-index:2}.matrix thead th:first-child:not([colspan]){z-index:3}.matrix thead small{display:inline;color:#bce5d5;margin-left:8px}.matrix .group th{padding:9px 0;background:#d9dfdc;color:#384c44;font-size:13px}.group span{position:sticky;left:12px}.delta{color:#17634d;font-weight:600}.matrix b{font-size:16px;font-weight:500}.gauge{height:4px;margin-top:8px;background:#cdd8d3}.gauge i{display:block;background:#348269;height:100%}.matrix td:nth-child(2) .gauge i{background:#748b84}
+@media(max-width:890px){.matrix{max-height:59dvh}.matrix table{min-width:calc(98px + var(--cols)*109px)}.matrix th:first-child:not([colspan]){width:98px}.matrix td,.matrix th{font-size:13px;padding:11px 7px}.matrix small{font-size:12px}.pickrow{padding:0 6px}.comparetools label{gap:6px}.comparetools select{max-width:110px;padding:4px}.pickbar .sub{font-size:12px}.matrix thead small{display:block;margin:2px 0 0}.pickrow label{gap:9px}}
+/* 替换下方 --tank-photo 即可更换水景照片 */
+:root{--bg:#edf2ef;--depth:#071d1c;--head:56px;--tank-photo:url("https://m.media-amazon.com/images/I/81SG2Q4VDcL._SL1500_.jpg");--px:0%;--py:56%;--ps:212cqh;--pw:38%;--pf:84%}
+header{position:relative;z-index:2;color:#fff;background:#000;border-bottom:0}
+header>div{position:relative;height:var(--head);align-items:center;justify-content:space-between}
+header .brand{padding:0;gap:3px;font-size:9px;line-height:1.1;letter-spacing:2.6px;font-weight:600}
+header .brand svg{height:18px;width:auto}
+header .actions{position:static;gap:4px}
+header .actions button{color:#f3fbf8;padding:6px 8px;min-height:36px}
+@media(min-width:891px){nav{bottom:0;height:100%;left:50%;transform:translateX(-50%);gap:35px}nav button{height:100%;color:#cfdfda}nav button.active{border-color:#aee4ca;background:none}nav button:hover{background:#ffffff09}}
+.habitat{isolation:isolate;position:relative;padding-left:32%;margin-bottom:24px;color:#f2faf7}
+.water{position:absolute;z-index:-1;inset:0 calc(50% - 50cqw) 0;overflow:hidden;container-type:size;pointer-events:none;
+background:radial-gradient(ellipse 55% 109% at 68% 24%,#23473f,#0a221e 50%,#010908 86%,#000)}
+.water:before,.water:after{content:"";position:absolute;inset:0}
+.water:before{right:auto;top:0;height:100%;width:var(--pw);background:var(--tank-photo) var(--px) var(--py) / auto var(--ps) no-repeat;mix-blend-mode:screen;filter:saturate(1.08) brightness(1.06);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 var(--pf),transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 var(--pf),transparent 100%)}
+.water:after{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.42) 12%,transparent 30%,transparent 88%,rgba(0,0,0,.22) 100%)}
+.habitat .title{margin:0;padding:12px 0 3px;border:0}
+.habitat em,.habitat .title .tag,.habitat .title p,.habitat .title .actions button:not(.primary){color:#d2e5df}
+.habitat .title p{border-color:#ffffff36}
+.habitat .title .actions button:hover{color:white;text-decoration:underline}
+.habitat .bottles{padding:0;margin:0 -2%;isolation:auto}
+.habitat .bottles:before{display:none}
+.habitat .bottle{color:#edf6f2;background:none;padding:5px 0 17px}
+.habitat .bottle small,.habitat .bottle .role{color:#bdd4cd}
+.habitat .bottle.sel b,.habitat .bottle.sel .role{color:#a8f1d1}
+.habitat .bottle.sel:after{background:#9ff0ca}
+.habitat .bottle:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 54%,color-mix(in srgb,var(--c) 19%,transparent),transparent 67%);opacity:0;transition:opacity .2s}
+.habitat .bottle:is(.sel,:hover):before{opacity:1}
+.habitat .glass{filter:drop-shadow(2px 6px 8px #001c1799);height:clamp(136px,18vh,180px);margin-bottom:4px}
+.habitat .bottle span{position:relative}
+.habitat .bottle .role{font-size:12px;letter-spacing:1px}
+.habitat .bottle b{font-size:16px;margin:3px 0}
+@media(min-width:891px) and (max-height:820px){:root{--head:52px}.habitat .title{padding:6px 0 0}.habitat .bottle{padding:2px 0 12px}.habitat .glass{height:clamp(116px,17.5vh,144px)}.habitat{margin-bottom:17px}}
+@media(min-width:891px) and (max-width:1120px){.water:before{width:28%;background-size:auto 187cqh}.habitat{padding-left:27%}.habitat .title>div:first-child{gap:12px}.habitat .title p{padding-left:12px}.habitat .bottle .role{font-size:11px}}
+@media(max-width:890px){:root{--head:54px}.habitat{padding:0;margin-bottom:18px}.water:before{width:36%;height:52%;background-size:auto 85cqh;background-position:right 58%}.water:after{background:linear-gradient(#0002,#00141188 27%,transparent 61%,#0004)}
+.habitat .title{padding:13px 0 6px}.habitat .glass{height:clamp(130px,20vw,162px)}.habitat .bottles{margin:0}.habitat .bottle{padding:0 0 17px}.habitat .bottle .role{font-size:10px;letter-spacing:0}.habitat .bottle b{font-size:15px}}
+@media(max-width:600px){:root{--head:50px}header>div{justify-content:space-between;gap:10px}header .brand{font-size:8px;letter-spacing:2px}header .ai{font-size:0;gap:0;width:36px}header .bare{padding:8px}header .actions{gap:0}
+.water:before{width:52%;height:38%;background-size:100% auto;background-position:right 53%}.water:after{background:linear-gradient(#0001 12%,#04161399 35%,transparent 62%,#0004)}
+.habitat .title{padding:4px 0 8px}.habitat .bottle b{font-size:14px}.habitat .bottle .role{font-size:9px}.habitat .glass{height:clamp(98px,29vw,128px);margin-bottom:2px}.habitat .bottle{padding-bottom:11px}.habitat{margin-bottom:12px}body:not(:has(.habitat)) header>div{justify-content:space-between;height:62px}}
+/* [PHOTO-TUNER] 水景照片微调小控件（默认收起，点击展开） */
+#tuner{position:fixed;right:16px;bottom:16px;z-index:20;width:248px;background:#0e1715eb;color:#e6f2ee;border:1px solid #ffffff22;border-radius:8px;padding:12px 14px;font-size:12px;box-shadow:0 12px 32px #0006;backdrop-filter:blur(8px);transition:opacity .2s}
+#tuner.min{width:auto;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+#tuner.min .thead span,#tuner.min .tbody{display:none}
+#tuner.min #tMin{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:#0e1715b8;border:1px solid #ffffff24;color:#cde4dc;opacity:.55}
+#tuner.min #tMin:hover{opacity:1;background:#142824;color:#fff}
+#tuner .thead{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+#tuner .thead button,#tuner .tacts button{min-height:26px;padding:3px 9px;font-size:12px;background:#ffffff14;color:#d9eee7;border-radius:4px}
+#tuner .tbody{margin-top:10px;display:grid;gap:8px}
+#tuner .trow{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:8px}
+#tuner input[type=range]{width:100%;min-height:0;padding:0;margin:0;accent-color:#62e4bc;background:none;border:0}
+#tuner .trow span:last-child{text-align:right;color:#9fd8c4;font-variant-numeric:tabular-nums}
+#tuner .tacts{display:flex;gap:8px;margin-top:4px}#tuner .tacts button{flex:1}#tuner .tacts .ok{background:#246651;color:#fff}
+</style>
+<header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="鱼缸设置" title="鱼缸设置" onclick="settings()"></button></div></div></header>
+<main><div id="app"></div><footer>本地预览 · 数据仅存本机</footer></main>
+<dialog id="box"></dialog><div id="toast" hidden role="status"></div>
+<script>
+const raw={"litres":75,"ro":14,"tds":117,"base":{"name":"V5.1","note":"仓库试配版","b":[{"name":"钾肥","role":"K · B · Mo","d":10,"days":[1,4],"vol":40,"items":[[0,5000],[1,7.5],[2,0.5]]},{"name":"磷肥","role":"P · K","d":5,"days":[1,4],"vol":20,"items":[[3,320]]},{"name":"微量元素","role":"Fe · Mn · Zn","d":5,"days":[2,5],"vol":20,"items":[[4,260],[5,20],[6,2.5]]},{"name":"备用氮肥","role":"N · K","d":0,"days":[],"vol":100,"items":[[7,2450]]}]},"salts":[["硫酸钾","K₂SO₄","K"],["速乐硼","B 20.5%","B"],["二水钼酸钠","Na₂MoO₄·2H₂O","Mo"],["磷酸二氢钾","KH₂PO₄","P"],["IDHA 螯合铁","IDHA-Fe 8.5%","Fe"],["一水硫酸锰","MnSO₄·H₂O","Mn"],["七水硫酸锌","ZnSO₄·7H₂O","Zn"],["硝酸钾","KNO₃","N"],["七水硫酸镁","MgSO₄·7H₂O","Mg"],["二水氯化钙","CaCl₂·2H₂O","Ca"]],"archive":[{"code":"瓶 1 (N-Pro)","name":"纯氮主肥","role":"NO₃⁻ +1.33 / K +0.84 ppm (per mL @75L)","volumeMl":500,"storage":"pH 3.5–4.5，室温避光（163 g/L，5°C 以上不结晶）","ingredients":[{"name":"硝酸钾","formula":"KNO₃","amount":"81.50 g","method":"RO 水定容 500 mL"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"先溶于 350 mL RO 水"},{"name":"柠檬酸","formula":"C₆H₈O₇","amount":"0.15 g","method":"激活山梨酸抑霉"}],"notes":"与瓶 2 等体积投加天然锁定 NO₃⁻ : PO₄³⁻ = 10 : 1。"},{"code":"瓶 2 (P-Control)","name":"独立磷肥","role":"PO₄³⁻ +0.133 / K +0.055 ppm (per mL @75L)","volumeMl":500,"storage":"天然 pH 4.4–4.7，室温避光","ingredients":[{"name":"磷酸二氢钾","formula":"KH₂PO₄","amount":"7.16 g","method":"严禁用碱性 K₂HPO₄"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"若实测 pH >4.8 可补 0.05 g 柠檬酸"}],"notes":"专用于单独点射抑制绿斑藻（GSA）。"},{"code":"瓶 3 (K-Boost)","name":"纯钾主力","role":"K +0.40 ppm (per mL @75L)","volumeMl":500,"storage":"45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）","ingredients":[{"name":"硫酸钾","formula":"K₂SO₄","amount":"33.43 g","method":"温水完全溶清后冷却定容"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"防腐"},{"name":"柠檬酸","formula":"C₆H₈O₇","amount":"0.15 g","method":"控酸激活防腐"}],"notes":"南美叉柱花与阴性草老叶护航核心瓶，独立补钾不连带增氮。"},{"code":"瓶 4 (Trace-V4.1)","name":"无铜护虾微肥","role":"Fe +0.027 / Mn +0.0080 ppm (per mL @75L)","volumeMl":500,"storage":"实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完","ingredients":[{"name":"IDHA 螯合铁（8.5%）","formula":"IDHA-Fe","amount":"11.76 g","method":"单独溶于 200 mL 水作溶液 B"},{"name":"一水硫酸锰","formula":"MnSO₄·H₂O","amount":"0.92 g","method":"顺序溶于溶液 A"},{"name":"速乐硼","formula":"Solubor (~21% B)","amount":"0.57 g","method":"顺序溶于溶液 A"},{"name":"七水硫酸锌","formula":"ZnSO₄·7H₂O","amount":"0.26 g","method":"顺序溶于溶液 A"},{"name":"二水钼酸钠","formula":"Na₂MoO₄·2H₂O","amount":"0.020 g","method":"0.20 g/100 mL 母液吸取 10.0 mL"},{"name":"山梨酸钾 + 柠檬酸","formula":"E202 + C₆H₈O₇","amount":"0.20 g + 0.15–0.25 g","method":"合并定容后实测 pH 调至 4.5–5.5"}],"notes":"元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。"},{"code":"瓶 5A (Mg-Only)","name":"RO 镁矿化液","role":"Mg +0.10 ppm / 100L (每 10 mL 升 0.23 dGH)","volumeMl":500,"storage":"室温避光","ingredients":[{"name":"七水硫酸镁","formula":"MgSO₄·7H₂O","amount":"50.70 g","method":"RO 水定容 500 mL"},{"name":"山梨酸钾 + 柠檬酸","formula":"E202 + C₆H₈O₇","amount":"0.20 g + 0.15 g","method":"常规防腐"}],"notes":"严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。"},{"code":"瓶 5B (Ca-Only)","name":"RO 钙矿化液","role":"Ca +0.30 ppm / 100L (每 10 mL 升 0.42 dGH)","volumeMl":500,"storage":"常温纯水溶解（微放热），室温避光","ingredients":[{"name":"二水氯化钙","formula":"CaCl₂·2H₂O","amount":"55.02 g","method":"严禁加柠檬酸！"}],"notes":"与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。"}]};
+const icons={flask:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',drop:'M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13ZM8 15q0 3 3 3',cal:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',time:'M3 12a9 9 0 1 0 2-6L3 9M3 4v5h5M12 7v5l4 2',ai:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2v6m-3-3h6',gear:'M3 6v13h18V6M3 10.5q4.5-1.5 9 0t9 0M14.5 19v-5.5M14.5 16c-1.8-.4-2.8-1.4-3-2.8M14.5 15c1.7-.4 2.6-1.3 2.8-2.6',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',x:'M5 5l14 14M5 19L19 5'};
+const ic=(key,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
+const colors=['#71cda9','#8dc5df','#e7bc82','#b5afda','#abd4bd','#9ac6c6'];
+function glass(i,c,letter){
+const label=bottleLabel(current().b[i].items[0][0]);
+return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color:${c}"><defs>
+<linearGradient id="pe${i}"><stop stop-color="#a5a9a8"/><stop offset=".05" stop-color="#dadfdf"/><stop offset=".18" stop-color="#fcfdfd"/><stop offset=".36" stop-color="#f5f7f6"/><stop offset=".7" stop-color="#d7dcdb"/><stop offset=".92" stop-color="#bbc0c0"/><stop offset="1" stop-color="#edf0ef"/></linearGradient>
+<linearGradient id="top${i}" x2="0" y2="1"><stop stop-color="white"/><stop offset=".52" stop-color="#e6e9e8"/><stop offset="1" stop-color="#a7adac"/></linearGradient>
+<linearGradient id="fluid${i}" x2=".24" y2="1"><stop stop-color="${c}"/><stop offset=".035" stop-color="${c}" stop-opacity=".66"/><stop offset=".32" stop-color="${c}" stop-opacity=".84"/><stop offset=".75" stop-color="${c}" stop-opacity=".63"/><stop offset=".97" stop-color="${c}" stop-opacity=".86"/><stop offset="1" stop-color="${c}"/></linearGradient>
+<linearGradient id="edge${i}"><stop stop-color="#0d322b" stop-opacity=".55"/><stop offset=".025" stop-color="white" stop-opacity=".89"/><stop offset=".055" stop-color="white" stop-opacity=".13"/><stop offset=".105" stop-color="white" stop-opacity=".45"/><stop offset=".18" stop-color="white" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset=".86" stop-color="#142d33" stop-opacity=".04"/><stop offset=".938" stop-color="#203237" stop-opacity=".25"/><stop offset=".965" stop-color="#fff" stop-opacity=".86"/><stop offset="1" stop-color="#17322f" stop-opacity=".52"/></linearGradient>
+<linearGradient id="reflect${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".27"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient><radialGradient id="sh${i}"><stop stop-color="#202e2c" stop-opacity=".46"/><stop offset="1" stop-color="#293134" stop-opacity="0"/></radialGradient>
+<pattern id="rib${i}" width="1.8" height="25" patternUnits="userSpaceOnUse"><path d="M0 0v25" stroke="#777" stroke-opacity=".28" stroke-width=".65"/></pattern></defs>
+<path d="M32 331h96l3 35H29Z" fill="url(#reflect${i})"/><ellipse fill="url(#sh${i})" cx="80" cy="332" rx="80" ry="9"/><ellipse fill="url(#sh${i})" cx="80" cy="331" rx="54" ry="3"/>
+<rect x="70" y="33" width="20" height="32" fill="url(#pe${i})"/><path d="M67 11Q72 8 89 10L129 16Q135 17 135 22V28H126V24L94 23V40H65V16Q65 12 67 11" fill="url(#top${i})" stroke="#8e9695" stroke-opacity=".6"/>
+<rect x="64" y="12" width="31" height="30" rx="4" fill="url(#pe${i})"/><ellipse cx="80" cy="12" rx="15" ry="2.4" fill="#fafafa"/>
+<rect x="61" y="58" width="38" height="12" rx="4" fill="url(#pe${i})"/>
+<rect x="53" y="63" width="54" height="36" rx="5" fill="url(#pe${i})" stroke="#969e9c" stroke-width=".5"/><rect x="54" y="67" width="52" height="26" fill="url(#rib${i})"/><path stroke="#a5acaa" d="M54 94h52"/>
+<rect x="32" width="96" y="99" height="230" rx="4" fill="#e8fff7" opacity=".38"/><rect x="31" width="98" y="98" height="233" rx="5" fill="url(#fluid${i})" stroke="#485854" stroke-opacity=".42"/>
+<path d="M33 101Q77 106 127 101M36 103V323Q81 317 124 323V103" stroke="#2c534f" fill="none" opacity=".3"/>
+<path d="M66 100H94V127L86 139V154H74V139L66 127Z" fill="#294b47" opacity=".24"/><path d="M70 104v22l8 11v15" stroke="#fff" stroke-width="3" opacity=".38" fill="none"/>
+<path id="tube${i}" d="M80 150Q79 252 48 317" fill="none" stroke="#234036" stroke-width="6" opacity=".16"/><use href="#tube${i}" transform="translate(1)" style="stroke:white"/><path d="M79 150Q78 252 47 317" fill="none" stroke="#fff" stroke-width="2" opacity=".46"/>
+<rect x="31" width="98" y="98" height="233" rx="5" fill="url(#edge${i})"/>
+<path d="M35 100H125M36 326Q80 317 124 326M38 329H121" stroke="white" stroke-width="2" opacity=".75" fill="none"/><path d="M37 330Q80 322 123 330" stroke="#1a3d38" opacity=".46" fill="none"/>
+<g text-anchor="middle" font-family="Arial" fill="#203631"><text x="80" y="178" font-size="10" font-weight="bold" letter-spacing="2.5">AQUA</text><text x="80" y="191" font-size="10" letter-spacing="1.6">ARTISAN</text><path stroke="#314844" d="M69 201h22"/><text x="80" y="217" font-size="8" font-weight="bold" letter-spacing=".5">${label}</text><text x="80" y="232" font-size="8" letter-spacing="1.2">SERIES ${letter}</text><text x="80" y="304" font-size="15" font-weight="bold">${letter}</text></g>
+</svg>`}
+function bottleLabel(id){return ['POTASSIUM','BORON','MOLYBDENUM','PHOSPHATE','MINERAL','MANGANESE','ZINC','NITROGEN','MAGNESIUM','CALCIUM'][id]||'MINERAL'}
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=n=>+n.toFixed(5);
+const key='aqua-artisan-preview-1214',today=new Date().toLocaleDateString('sv-SE'),day=n=>{let d=new Date(today+'T12:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('sv-SE')};
+let state={litres:raw.litres,ro:raw.ro,versions:[raw.base],active:0,water:[],checks:{}},page=0,index=0,metric='TDS',timer;
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+const current=()=>state.versions[state.active],bottle=()=>current().b[index],dose=b=>num(b.d*state.litres/raw.litres);
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3000)}
+function save(msg){try{localStorage.setItem(key,JSON.stringify(state));toast(msg)}catch{toast('浏览器限制存储，仅本次有效')}box.close();render()}
+function popup(title,html,submit,action='保存'){box.innerHTML=`<div class="row"><h2>${title}</h2><button class="bare" aria-label="关闭" onclick="box.close()">${ic('x')}</button></div><form>${html}<p class="err" role="alert" id="error"></p>${submit?`<button class="primary wide" style="margin-top:14px">${action}</button>`:''}</form>`;box.querySelector('form').onsubmit=e=>{e.preventDefault();submit?.()};box.showModal()}
+function field(id,name,v='',type='number',attr='min="0" max="99999" step="any" required'){return `<label>${name}<input id="${id}" type="${type}" value="${esc(v)}" ${attr}></label>`}
+const pages=['配方','水质','日历','版本'];
+function go(n){page=n;render();scrollTo(0,0)}
+function render(){
+$('ai').innerHTML=ic('ai');$('gear').innerHTML=ic('gear',21);
+$('nav').innerHTML=pages.map((p,i)=>`<button class="${i===page?'active':''}" onclick="go(${i})">${ic(['flask','drop','cal','time'][i])}${p}</button>`).join('');
+let t=current();
+$('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${page?pages[page]:'液肥系列'}</h1></div><p>${state.litres} L · RO</p></div><div class="actions">${page===0?'':page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':'<button class="primary" onclick="edit(true)">新建版本</button>'}</div></div>`;
+if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div>${$('app').innerHTML}<div class="bottles ${t.b.length>4?'many':''}">${t.b.map((b,i)=>`<button aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${colors[i%6]}" onclick="index=${i};render()">${glass(i,colors[i%6],String.fromCharCode(65+i))}<span><span class="role">${esc(b.role)}</span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
+</div><div class="grid work"><section class="card"><h2>配制</h2>
+<div class="volume row"><strong>母液</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${bottle().vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
+<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>
+<div class="seg" id="sizes">${[...new Set([20,40,100,250,500])].map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></section><section class="card"><div class="row"><h2>${String.fromCharCode(65+index)} 瓶 · ${esc(bottle().name)}</h2><div class="flex recipe-actions"><button class="tablink" onclick="guide()">说明</button><button class="tablink" onclick="edit()">编辑</button></div></div><div id="weights" aria-live="polite"></div></section></div>`;scale()}
+if(page===1)$('app').innerHTML= $('app').innerHTML+`<div class="grid"><div>${waterCard(true)}<div class="card"><h2>检测记录</h2>${state.water.map((w,i)=>`<div class="list"><div class="row"><strong>${w.date}</strong><button class="link" onclick="record(${i})">修改</button></div>${Object.keys(units).filter(k=>w[k]!=null).map(k=>k+' '+w[k]+' '+units[k]).join('　')}</div>`).join('')||'<p class="sp muted">暂无记录</p>'}</div></div><aside class="card"><h2>RO 换水</h2><p class="sp">原水 TDS　${state.ro} ppm</p><p class="tip">按新水实测 GH 补矿，勿以 TDS 推算。</p><button class="link" onclick="mineral()">矿化计算 ${ic('right')}</button></aside></div>`;
+if(page===2)$('app').innerHTML+=`<div class="grid"><div class="card"><h2>本周计划</h2><p class="sub">${esc(t.name)}</p>${Array.from({length:7},(_,i)=>tasks(day(i-(new Date(today+'T12:00').getDay()+6)%7),true)).join('')}</div><aside>${waterCard()}</aside></div>`;
+if(page===3){$('app').innerHTML+=historyRows();selection()}
+}
+function keepVolume(){if(!$('volume').value||!$('volume').checkValidity())return;try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('仅本次有效')}}
+function changeDose(value){let n=Number(value);if(!Number.isFinite(n)||n<0)return;bottle().d=num(n*raw.litres/state.litres);scale()}
+function keepDose(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('仅本次有效')}}
+function scale(){
+let b=bottle(),v=$('volume').valueAsNumber,ok=v>=1&&v<=5000;
+document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',+x.textContent===v));
+if($('doseNote'))$('doseNote').textContent=b.d?'按 '+state.litres+' L 折算':'按需备用';
+if(!ok){$('weights').innerHTML='<p class="sp err">请输入 1 至 5000 mL。</p>';return}
+b.vol=v;let sum=0;
+let rows=b.items.map(([id,m])=>{let [name,f]=raw.salts[id],mg=m*v/100,stock=mg<100,rate=mg>v*.45?10:1,ml=mg/rate,dil=rate===10?'0.1g / 10mL':'0.1g / 100mL';if(stock)sum+=ml;
+let fmt=n=>n>=0.1?n.toFixed(1):Number(n.toPrecision(2));
+return `<tr><td>${name}<small class="phone">${f}</small></td><td>${f}</td><td>${stock?fmt(mg):fmt(mg/1000)}<span class="unit">${stock?'mg':'g'}</span>${stock?'<small class="phone measure">抽液 '+fmt(ml)+' mL · '+dil+' 稀释液</small>':''}</td><td class="hide">${stock?'抽液 '+fmt(ml)+' mL<small class="stockrate">'+dil+' 稀释液</small>':'称粉'}</td></tr>`}).join('');
+$('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th>化学式</th><th>用量</th><th class="hide">取用</th></tr></thead><tbody>${rows}</tbody></table><div class="row tip"><span>${sum>=v?'<span class="err">稀释液体积超限，请调整配方。</span>':`RO 水定容至 <b class="accent">${v} mL</b>${sum?'（含稀释液）':''}`}</span><small>${b.d?'约 '+num(Math.floor(v/dose(b)))+' 次':'按需使用'}</small></div>`
+}
+function guide(){popup('配制说明',`<p class="sp">${esc(bottle().name)} · ${bottle().vol} mL</p><p class="tip">低于 0.10 g 的原料使用计量液。每种分别称取 0.10 g，定容至 100 mL 得 1 mg/mL，或定容至 10 mL 得 10 mg/mL。按表中标注的浓度取液，原料重量与计量液只选一种计入。量具精度不足时请勿估滴。</p><p class="sp">先溶解主料，冷却后加入计量液，再补 RO 水至目标体积。避免量具接触缸水，避光密封，含铁液分装冷藏。两周为试配周期，保质期未验证。</p><p class="muted">本预览仅按比例换算，编辑后的溶解度、成分相容性和入缸剂量需复核。</p>`)}
+const units={TDS:'ppm',pH:'',GH:'°dGH',KH:'°dKH','NO₃':'mg/L','PO₄':'mg/L',EC:'µS/cm',水温:'°C','NO₂':'mg/L','NH₃/NH₄':'mg/L',Fe:'mg/L',K:'mg/L','CO₂':'mg/L'};
+function waterCard(full=false){
+let points=state.water.filter(w=>w[metric]!=null).slice(0,7).reverse(),sample=!points.length&&metric==='TDS',vs=sample?[109,114,112,119,115,116,raw.tds]:points.map(w=>w[metric]),lo=Math.min(...vs)-1,hi=Math.max(...vs)+1;
+let pts=vs.map((v,i)=>[vs.length===1?155:i*310/(vs.length-1),75-(v-lo)/(hi-lo)*69]);
+let path=pts.map(([x,y],i)=>{if(!i)return 'M0 '+y;let [a,b]=pts[i-1],mid=(a+x)/2;return `C${mid} ${b} ${mid} ${y} ${x} ${y}`}).join(' ');
+return `<section class="card"><div class="row"><h2>水质趋势</h2>${full?'':'<button class="link" onclick="record()">记录水质</button>'}</div>${full?`<select aria-label="水质指标" class="sp" onchange="metric=this.value;render()">${Object.keys(units).map(k=>`<option ${k===metric?'selected':''}>${k}</option>`).join('')}</select>`:''}
+<div class="row"><div><small>${metric}</small>　<span class="big">${vs.at(-1)??'—'}</span> <small>${units[metric]}</small></div><small>${sample?'示例曲线':points.at(-1)?.date||'等待记录'}</small></div>
+${vs.length>1?`<svg class="chart" viewBox="-5 0 320 84" role="img" aria-label="${metric} 趋势 ${vs.join('、')}"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#60a5ff" stop-opacity=".32"/><stop offset="1" stop-color="#60a5ff" stop-opacity="0"/></linearGradient></defs><path stroke="#243b3026" stroke-dasharray="4 4" d="M0 14H310M0 42H310M0 70H310"/><path fill="url(#fade)" d="${path}V84H0Z"/><path stroke="#76b2ff" fill="none" stroke-width="2.7" d="${path}"/>${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===pts.length-1?4:2.4}" fill="#92c1ff"><title>${vs[i]}</title></circle>`).join('')}</svg><div class="dots">${vs.map((v,i)=>'<span>'+(sample?day(i-6):points[i].date).slice(5).replace('-','/')+'</span>').join('')}</div>`:'<p class="muted sp">录入两条后显示曲线</p>'}</section>`}
+function record(i=-1){let w=state.water[i]||{};popup('记录水质',`<div class="form">${field('date','检测日期',w.date||today,'date','required max="'+today+'"')}${Object.keys(units).map((k,j)=>field('m'+j,k+' '+units[k],w[k]??'','number','step="any" min="0" max="'+(k==='pH'?14:99999)+'"')).join('')}</div>`,()=>{let x={date:$('date').value};Object.keys(units).forEach((k,j)=>{if($('m'+j).value)x[k]=+$('m'+j).value});if(Object.keys(x).length<2)return $('error').textContent='至少填写一项指标';if(state.water.some((v,j)=>v.date===x.date&&i!==j))return $('error').textContent='当天已有记录，请在水质记录页修改';if(i<0)state.water.push(x);else state.water[i]=x;metric=Object.keys(x)[1];state.water.sort((a,b)=>b.date.localeCompare(a.date));save('已保存到本机预览')})}
+function tasks(date,full=false){
+let week=new Date(date+'T12:00').getDay(),b=current().b,arr=b.filter(x=>x.days.includes(week)&&x.d).map(x=>[x.name,dose(x)+' mL']);if(!week)arr.push(['换水维护','按实测 GH']);let count=0;
+let list=arr.map(([name,val],i)=>{let id=[state.active,date,i].join('-'),done=state.checks[id];if(done)count++;return `<button class="task ${done?'done':''}" aria-pressed="${!!done}" onclick="state.checks['${id}']=!state.checks['${id}'];save('记录已更新')"><span class="flex"><span class="circle">${done?'✓':''}</span>${esc(name)}</span><span>${val}</span></button>`}).join('');
+return `<section class="${full?'list':'card'}"><div class="row"><h3>${full?date.slice(5)+'　周'+'日一二三四五六'[week]:'今日施肥'}</h3><small class="accent">${count} / ${arr.length} 完成</small></div>${list||'<p class="muted sp">今日无投加</p>'}</section>`}
+let chosen=[],onlyDiff=false;
+function historyRows(){
+const ids=state.versions.map((_,i)=>i).reverse().concat(-1);
+return `<section class="card"><div class="row pickbar"><div><h2>配方版本</h2><p class="sub">勾选两版以上对比，首选为基准</p></div><button id="compare" class="primary" onclick="compare()"></button></div>${ids.map(i=>{
+const t=state.versions[i],title=t?t.name:'V4.1',note=t?t.note:'方案 B · 只读参考';
+return `<div class="row list pickrow"><label><input type="checkbox" value="${i}" ${chosen.includes(i)?'checked':''} onchange="selectRecipe(this)"><span><b>${esc(title)}</b>${i===state.active?' <small class="accent">使用中</small>':''}<small class="desc">${esc(note)} · ${t?t.b.length:raw.archive.length} 瓶</small></span></label>${i<0?'<button class="link" onclick="archive()">查看原方</button>':i===state.active?'':`<button class="link" onclick="activate(${i})">切换</button>`}</div>`}).join('')}</section>`
+}
+function selectRecipe(el){
+onlyDiff=false;
+const id=+el.value;
+if(el.checked)chosen.push(id);else chosen=chosen.filter(i=>i!==id);
+selection()
+}
+function selection(){
+$('compare').disabled=chosen.length<2;
+$('compare').textContent='对比（'+chosen.length+'）';
+document.querySelectorAll('.pickrow').forEach(row=>{const input=row.querySelector('input');row.classList.toggle('picked',input.checked);row.querySelector('b').classList.toggle('basis',chosen[0]===+input.value)})
+}
+function activate(i){state.active=i;index=0;save('已切换版本')}
+// V4.1 default plan in recipes.json, per 75 L. Mineral doses are per 25 L of replacement water.
+const archivePlan=[[1.5,[1,3,5]],[1.5,[1,3,5]],[8,[1,3,5]],[1.5,[2,4,6]],[16,[0]],[16,[0]]];
+function compareData(i){
+let v=state.versions[i],salts=new Map(),weekly=[0,0,0,0];
+function add(id,m,where,amount){
+if(!salts.has(id))salts.set(id,[]);
+salts.get(id).push({m,where});
+if(typeof id!=='number')return;
+const g=m*amount/100/75;
+if(id===7)weekly[0]+=g*62.004/101.1023;
+if(id===3)weekly[1]+=g*94.97/136.086;
+weekly[2]+=g*({0:78.1966/174.26,3:39.0983/136.086,7:39.0983/101.1023}[id]||0);
+if(id===4)weekly[3]+=g*.085
+}
+let bottles=v?v.b:raw.archive;
+let plan=bottles.map((b,j)=>{
+let [d,days]=v?[b.d,b.days]:archivePlan[j],code=v?String.fromCharCode(65+j):b.code.split(' ')[1],where=code+' · '+b.name;
+if(v)b.items.forEach(([id,m])=>add(id,m,where,d*days.length));
+else b.ingredients.forEach(r=>{
+let id=raw.salts.findIndex(([n])=>r.name.split('（')[0]===n);
+if(id>=0)add(id,num(parseFloat(r.amount)*1000*100/b.volumeMl),where,d*days.length);
+else r.name.split(' + ').forEach((n,k)=>{let part=r.amount.split(' + ')[k];let val=part.replace(' g','').split('–').map(q=>num(+q*1000*100/b.volumeMl));add(n,val.length===1?val[0]:val.join('–'),where,0)})
+});
+return {code,where,d,days:days.slice().sort((a,b)=>(a||7)-(b||7))}
+});
+return {name:v?v.name:'V4.1',salts,weekly:weekly.map(n=>+n.toPrecision(6)),plan}
+}
+function setBase(id){chosen=[id,...chosen.filter(i=>i!==id)];compare()}
+function compare(){
+if(chosen.length<2)return;
+$('toast').hidden=true;
+const list=chosen.map(compareData),ids=[...new Set(list.flatMap(v=>Array.from(v.salts.keys())))].sort((a,b)=>Number(typeof a!=='number')-Number(typeof b!=='number')),hasOld=chosen.includes(-1);
+let groups=[],count=0;
+function group(title){groups.push({title,rows:[]})}
+function row(title,values){
+if(values.every(v=>v==null))return;let diff=values.some(v=>JSON.stringify(v)!==JSON.stringify(values[0]));
+if(diff)count++;if(!diff&&onlyDiff)return;
+let base=values[0]?.n;
+groups.at(-1).rows.push(`<tr><th scope="row">${title}</th>${values.map((v,i)=>{
+let changed=i&&JSON.stringify(v)!==JSON.stringify(values[0]),delta='';
+if(changed){
+if(!v)delta='未使用';else if(!values[0])delta='新增';
+else if(typeof v.n==='number'&&typeof base==='number'&&base!==v.n){const n=+(v.n-base).toPrecision(4);delta=(n>0?'↑ +':'↓ ')+n}
+else delta='配置不同'
+}
+return `<td class="${changed?'changed':''}">${v?.html??'—'}${delta?`<small class="delta">${delta}</small>`:''}</td>`}).join('')}</tr>`)
+}
+group('每周营养增量 · mg/L');
+['硝酸根 NO₃','磷酸根 PO₄','钾 K','铁 Fe'].forEach((label,j)=>row(label,list.map(v=>{let n=v.weekly[j];let top=Math.max(...list.map(x=>x.weekly[j]));return {n,html:`<b>${+n.toPrecision(4)}</b><div class="gauge"><i style="width:${top?n/top*100:0}%"></i></div>`}})));
+group('原料配比 · mg / 100 mL 母液');
+for(let id of ids){
+let salt=raw.salts[id];
+row(salt?esc(salt[0])+'<small>'+esc(salt[1])+'</small>':esc(id),list.map(v=>{
+let items=v.salts.get(id);if(!items)return null;
+return {n:items.length===1?items[0].m:null,html:items.map(x=>`<b>${x.m}</b><small>${esc(x.where)}</small>`).join('')}
+}))
+}
+group('投加计划 · 每次 mL');
+for(let day of [1,2,3,4,5,6,0]){
+row('周'+'日一二三四五六'[day],list.map(v=>{
+let bs=v.plan.filter(b=>b.days.includes(day)&&b.d);
+return bs.length?{html:bs.map(b=>esc(b.where)+'　<b>'+b.d+'</b>').join('<br>')}:null
+}))
+}
+$('app').innerHTML=`<div class="row title"><h1>版本对比</h1><button class="link" onclick="render()">返回选择</button></div>
+<div class="row comparetools"><label>基准版本<select onchange="setBase(+this.value)">${list.map((v,i)=>`<option value="${chosen[i]}">${esc(v.name)}</option>`).join('')}</select></label><label><input type="checkbox" ${onlyDiff?'checked':''} onchange="onlyDiff=this.checked;compare()">只看差异（${count}）</label></div>
+<p class="sub"><span class="phone">左右滑动查看。 </span>按 75 L 折算，相对基准增减；钾仅计营养盐。${hasOld?'V4.1 采用起步档，5A、5B 按换水 25 L 列示。':''}</p>
+<div class="matrix" tabindex="0" role="region" aria-label="版本差异，可横向滚动"><table style="--cols:${list.length}"><thead><tr><th>对比项</th>${list.map((v,i)=>`<th scope="col">${esc(v.name)}${i?'':'<small>基准</small>'}</th>`).join('')}</tr></thead><tbody>${groups.filter(g=>g.rows.length).map(g=>`<tr class="group"><th colspan="${list.length+1}"><span>${g.title}</span></th></tr>${g.rows.join('')}`).join('')||`<tr><td colspan="${list.length+1}">所选配方的原料与计划一致</td></tr>`}</tbody></table></div><p class="sub">— 表示未包含；多瓶按瓶分别列出，对比不改变当前版本。</p>`;
+scrollTo(0,0)
+}
+function archive(){popup('V4.1 · 只读参考',raw.archive.map(b=>`<div class="list"><b>${b.name} · ${b.volumeMl} mL</b>${b.ingredients.map(r=>`<div class="row"><small>${r.name}</small>${r.amount}</div>`).join('')}</div>`).join(''))}
+let draft,di;
+function edit(fresh=false){draft=structuredClone(current());di=index;popup(fresh?'新建配方版本':'编辑配方',`<div class="form">${field('version','新版本号','V5.'+(state.versions.length+1),'text','required maxlength="14"')}${field('note','变更说明','','text','maxlength="60"')}</div><div class="row"><select aria-label="编辑分瓶" id="pick" onchange="di=+this.value;drawEditor()"></select><button type="button" onclick="addBottle()">＋ 分瓶</button></div><div id="editor"></div><p class="muted">以 100 mL 为配方基准。仅在本机另存新版本，入缸前需复核。</p>`,commit,'另存并使用新版本');drawEditor()}
+function addBottle(){if(draft.b.length>=8)return $('error').textContent='预览最多支持 8 瓶';di=draft.b.push({name:'新配方',role:'自定义',d:0,days:[],vol:100,items:[[0,100]]})-1;drawEditor()}
+function drawEditor(){let b=draft.b[di];$('pick').innerHTML=draft.b.map((x,i)=>`<option value="${i}" ${i===di?'selected':''}>${String.fromCharCode(65+i)} · ${esc(x.name)}</option>`).join('');
+$('editor').innerHTML=`<div class="form">${field('bn','瓶名',b.name,'text','maxlength="10" required') }${field('dd','每 75 L 单次剂量 (mL)',b.d)}</div>
+<small>投加日 · 可多选</small><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px">${[1,2,3,4,5,6,0].map(d=>`<button type="button" style="padding:8px 0" aria-pressed="${b.days.includes(d)}" class="${b.days.includes(d)?'primary':''}" onclick="toggleDay(${d})">${'日一二三四五六'[d]}</button>`).join('')}</div>
+${b.items.map(([id,m],i)=>`<div class="editline"><label>原料<select onchange="draft.b[di].items[${i}][0]=+this.value">${raw.salts.map(([n],j)=>`<option value="${j}" ${j===id?'selected':''}>${n}</option>`).join('')}</select></label>${field('mass'+i,'mg / 100 mL',m,'number',`required min="0.0001" max="100000" step="any" oninput="draft.b[di].items[${i}][1]=this.valueAsNumber"`)}<button aria-label="移除原料" type="button" onclick="draft.b[di].items.splice(${i},1);drawEditor()">−</button></div>`).join('')}
+<div class="row"><button type="button" class="link" onclick="draft.b[di].items.push([0,100]);drawEditor()">＋ 添加原料</button>${draft.b.length>1?'<button type="button" class="bare" onclick="draft.b.splice(di,1);di=0;drawEditor()">移除此瓶</button>':''}</div>`;
+$('bn').oninput=e=>b.name=e.target.value;$('dd').oninput=e=>b.d=e.target.valueAsNumber}
+function toggleDay(d){let b=draft.b[di];b.days=b.days.includes(d)?b.days.filter(x=>x!==d):[...b.days,d];drawEditor()}
+function commit(){let name=$('version').value.trim(),err=t=>$('error').textContent=t;
+if(!name||name.toUpperCase()==="V4.1"||state.versions.some(v=>v.name===name))return err('请填写未使用的版本号');
+for(let [i,b] of draft.b.entries()){let ids=b.items.map(x=>x[0]);if(!b.name.trim()||!ids.length||!Number.isFinite(b.d)||b.d<0||b.items.some(x=>!(x[1]>0&&x[1]<=100000))||new Set(ids).size!==ids.length){di=i;drawEditor();return err('请检查瓶名、剂量和原料，原料不可重复')}
+let roles=ids.map(id=>raw.salts[id][2]);if(roles.includes('P')&&roles.some(x=>['Fe','Mn','Zn','Ca'].includes(x))||roles.includes('Ca')&&ids.some(id=>raw.salts[id][1].includes('SO₄')))return err(esc(b.name)+' 原料不相容，请分瓶');
+b.role=roles.join(' · ')}
+draft.name=name;draft.note=$('note').value||'由 '+current().name+' 创建';state.active=state.versions.push(draft)-1;index=di;save('已保存新版本')}
+function settings(){popup('鱼缸设置',`<div class="form">${field('lit','实际水体 (L)',state.litres,'number','step="0.1" min="1" max="96" required')}${field('ro','RO 原水 TDS (ppm)',state.ro)}</div><p class="tip">修改水体后，每次投加量按 75 L 的基准等比例调整。配方浓度保持不变。</p>`,()=>{state.litres=+$('lit').value;state.ro=+$('ro').value;save('设置已保存')})}
+function mineral(){popup('RO 矿化计算',`<div class="form">${field('lg','换水量 (L)',25)}${field('gh','新水需提高的 GH (°dGH)',1)}</div><div class="tip" id="calc"></div><p class="sub">按 V5.1 换水桶干粉法。先测 GH，分别溶解，勿混配浓缩液。</p>`);let update=()=>{let k=+$('lg').value*+$('gh').value/10;$('calc').innerHTML=$('lg').value>0&&$('gh').value>=0&&$('gh').value!==''?`二水氯化钙　${(.17*k).toFixed(3)} g<br>七水硫酸镁　${(.156*k).toFixed(3)} g`:'请检查输入'};$('gh').oninput=$('lg').oninput=update;update()}
+function assist(){popup('AI 助手 · 预览',`<p class="sp">配方审阅</p><div class="tip">${esc(current().name)}　·　${state.litres} L　·　${state.water.length} 条本机记录<br>${['GH','KH','NO₃','PO₄'].map(k=>k+' '+(state.water.find(w=>w[k]!=null)?.[k]??'待测')).join('　')}</div><p class="sp">正式版会让你先核对配方、实测数据和投加记录，再交给 AI 分析。建议另存为草稿，经你确认后启用。</p><small>当前未调用模型，也未上传任何记录。</small><button type="button" class="wide sp" onclick="box.close();go(1)">查看水质记录</button>`)}
+render()
+/* [PHOTO-TUNER] 水景照片微调小控件（默认收起 + 自动本机保存） */
+;(function(){
+const pkey='aqua-artisan-photo-tuner',def={ps:212,px:0,py:56,pw:38,pf:84};
+let cfg={...def};try{cfg={...def,...(JSON.parse(localStorage.getItem(pkey))||{})}}catch{}
+const R=document.documentElement.style,icon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-4-4 4-2-2-5 5"/></svg>';
+const box=document.createElement('div');box.id='tuner';box.className='min';
+box.innerHTML=`<div class="thead"><span>照片微调</span><button type="button" id="tMin" aria-label="照片微调" title="照片微调">${icon}</button></div><div class="tbody">
+<div class="trow"><span>缩放</span><input type="range" id="r_ps" min="90" max="320" value="${cfg.ps}"><span id="v_ps">${cfg.ps}%</span></div>
+<div class="trow"><span>左右</span><input type="range" id="r_px" min="-40" max="140" value="${cfg.px}"><span id="v_px">${cfg.px}%</span></div>
+<div class="trow"><span>上下</span><input type="range" id="r_py" min="0" max="100" value="${cfg.py}"><span id="v_py">${cfg.py}%</span></div>
+<div class="trow"><span>宽度</span><input type="range" id="r_pw" min="20" max="60" value="${cfg.pw}"><span id="v_pw">${cfg.pw}%</span></div>
+<div class="trow"><span>羽化</span><input type="range" id="r_pf" min="40" max="100" value="${cfg.pf}"><span id="v_pf">${cfg.pf}%</span></div>
+<div class="tacts"><button type="button" id="tReset">重置</button><button type="button" class="ok" id="tCopy">复制参数</button></div></div>`;
+document.body.appendChild(box);
+function apply(persist){R.setProperty('--ps',cfg.ps+'cqh');R.setProperty('--px',cfg.px+'%');R.setProperty('--py',cfg.py+'%');R.setProperty('--pw',cfg.pw+'%');R.setProperty('--pf',cfg.pf+'%');for(let k in cfg){$('r_'+k).value=cfg[k];$('v_'+k).textContent=cfg[k]+'%'}if(persist)try{localStorage.setItem(pkey,JSON.stringify(cfg))}catch{}}
+for(let k in cfg)$('r_'+k).oninput=e=>{cfg[k]=+e.target.value;apply(true)};
+$('tReset').onclick=()=>{Object.assign(cfg,def);apply(true);toast('已恢复默认构图')};
+$('tMin').onclick=()=>{const m=box.classList.toggle('min');$('tMin').innerHTML=m?icon:'收起'};
+$('tCopy').onclick=()=>{const txt=`缩放:${cfg.ps}cqh, 左右:${cfg.px}%, 上下:${cfg.py}%, 宽度:${cfg.pw}%, 羽化:${cfg.pf}%`;navigator.clipboard?.writeText(txt).then(()=>toast('已复制：'+txt)).catch(()=>prompt('复制以下参数发给我：',txt))};
+apply(false)
+})();
+</script></html>
