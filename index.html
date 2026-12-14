@@ -219,7 +219,7 @@ if($('doseNote'))$('doseNote').textContent=b.d?'按 '+state.litres+' L 折算':'
 if(!ok){$('weights').innerHTML='<p class="sp err">请输入 1 至 5000 mL。</p>';return}
 b.vol=v;let sum=0;
 let rows=b.items.map(([id,m])=>{let [name,f]=raw.salts[id],mg=m*v/100,stock=mg<100,rate=mg>v*.45?10:1,ml=mg/rate,dil=rate===10?'0.1g / 10mL':'0.1g / 100mL';if(stock)sum+=ml;
-let fmt=n=>n>=0.1?n.toFixed(1):Number(n.toPrecision(2));
+let fmt=n=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:8,useGrouping:false}).format(n);
 return `<tr><td>${name}<small class="phone">${f}</small></td><td>${f}</td><td>${stock?fmt(mg):fmt(mg/1000)}<span class="unit">${stock?'mg':'g'}</span>${stock?'<small class="phone measure">抽液 '+fmt(ml)+' mL · '+dil+' 稀释液</small>':''}</td><td class="hide">${stock?'抽液 '+fmt(ml)+' mL<small class="stockrate">'+dil+' 稀释液</small>':'称粉'}</td></tr>`}).join('');
 $('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th>化学式</th><th>用量</th><th class="hide">取用</th></tr></thead><tbody>${rows}</tbody></table><div class="row tip"><span>${sum>=v?'<span class="err">稀释液体积超限，请调整配方。</span>':`RO 水定容至 <b class="accent">${v} mL</b>${sum?'（含稀释液）':''}`}</span><small>${b.d?'约 '+num(Math.floor(v/dose(b)))+' 次':'按需使用'}</small></div>`
 }
@@ -244,7 +244,7 @@ function historyRows(){
 const ids=state.versions.map((_,i)=>i).reverse().concat(-1);
 return `<section class="card"><div class="row pickbar"><div><h2>配方版本</h2><p class="sub">勾选两版以上对比，首选为基准</p></div><button id="compare" class="primary" onclick="compare()"></button></div>${ids.map(i=>{
 const t=state.versions[i],title=t?t.name:'V4.1',note=t?t.note:'方案 B · 只读参考';
-return `<div class="row list pickrow"><label><input type="checkbox" value="${i}" ${chosen.includes(i)?'checked':''} onchange="selectRecipe(this)"><span><b>${esc(title)}</b>${i===state.active?' <small class="accent">使用中</small>':''}<small class="desc">${esc(note)} · ${t?t.b.length:raw.archive.length} 瓶</small></span></label>${i<0?'<button class="link" onclick="archive()">查看原方</button>':i===state.active?'':`<button class="link" onclick="activate(${i})">切换</button>`}</div>`}).join('')}</section>`
+return `<div class="row list pickrow"><label><input type="checkbox" value="${i}" ${chosen.includes(i)?'checked':''} onchange="selectRecipe(this)"><span><b>${esc(title)}</b>${i===state.active?' <small class="accent">使用中</small>':''}<small class="desc">${esc(note)} · ${t?t.b.length:raw.archive.length} 瓶</small></span></label>${i<0?'<button class="link" onclick="archive()">原方与升级参考</button>':i===state.active?'':`<button class="link" onclick="activate(${i})">切换</button>`}</div>`}).join('')}</section>`
 }
 function selectRecipe(el){
 onlyDiff=false;
@@ -329,7 +329,9 @@ $('app').innerHTML=`<div class="row title"><h1>版本对比</h1><button class="l
 <div class="matrix" tabindex="0" role="region" aria-label="版本差异，可横向滚动"><table style="--cols:${list.length}"><thead><tr><th>对比项</th>${list.map((v,i)=>`<th scope="col">${esc(v.name)}${i?'':'<small>基准</small>'}</th>`).join('')}</tr></thead><tbody>${groups.filter(g=>g.rows.length).map(g=>`<tr class="group"><th colspan="${list.length+1}"><span>${g.title}</span></th></tr>${g.rows.join('')}`).join('')||`<tr><td colspan="${list.length+1}">所选配方的原料与计划一致</td></tr>`}</tbody></table></div><p class="sub">— 表示未包含；多瓶按瓶分别列出，对比不改变当前版本。</p>`;
 scrollTo(0,0)
 }
-function archive(){popup('V4.1 · 只读参考',raw.archive.map(b=>`<div class="list"><b>${b.name} · ${b.volumeMl} mL</b>${b.ingredients.map(r=>`<div class="row"><small>${r.name}</small>${r.amount}</div>`).join('')}</div>`).join(''))}
+function archive(){popup('V4.1 · 只读参考',raw.archive.map(b=>`<div class="list"><b>${b.name} · ${b.volumeMl} mL</b>${b.ingredients.map(r=>`<div class="row"><small>${r.name}</small>${r.amount}</div>`).join('')}</div>`).join('')+`<div class="list"><h3>瓶 3 · 氯化钾升级候选</h3><p class="sub">独立参考，不改变当前配方。按原文 500 mL 方案等比例换算。</p><label class="sp">最终母液体积（mL）<input id="kclVolume" type="number" min="1" max="5000" step="any" value="500"></label><div id="kclAmounts" class="tip" aria-live="polite"></div><p class="sub">按 75 L 水体，每次 4 mL 理论增加 K 约 3.20 mg/L、Cl⁻ 约 1.82 mg/L。原瓶 3 每次 8 mL 理论增加 K 约 3.20 mg/L。</p><p class="sub">仅核算元素投加量；混盐低温溶解与贮存稳定性、鱼虾耐受性尚未验证。防腐方案需另行验证。</p></div>`);$('kclVolume').oninput=updateKcl;updateKcl()}
+function updateKcl(){let v=$('kclVolume').valueAsNumber,valid=$('kclVolume').checkValidity()&&v>=1&&v<=5000;if(!valid){$('kclAmounts').textContent='请输入 1 至 5000 mL。';return}let fmt=n=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:8,useGrouping:false}).format(n);$('kclAmounts').innerHTML=`硫酸钾 K₂SO₄：<b>${fmt(v*25/500)} g</b><br>氯化钾 KCl：<b>${fmt(v*35.8/500)} g</b><br>用 RO 水定容至 <b>${fmt(v)} mL</b>`}
+
 let draft,di;
 function edit(fresh=false){draft=structuredClone(current());di=index;popup(fresh?'新建配方版本':'编辑配方',`<div class="form">${field('version','新版本号','V5.'+(state.versions.length+1),'text','required maxlength="14"')}${field('note','变更说明','','text','maxlength="60"')}</div><div class="row"><select aria-label="编辑分瓶" id="pick" onchange="di=+this.value;drawEditor()"></select><button type="button" onclick="addBottle()">＋ 分瓶</button></div><div id="editor"></div><p class="muted">以 100 mL 为配方基准。仅在本机另存新版本，入缸前需复核。</p>`,commit,'另存并使用新版本');drawEditor()}
 function addBottle(){if(draft.b.length>=8)return $('error').textContent='预览最多支持 8 瓶';di=draft.b.push({name:'新配方',role:'自定义',d:0,days:[],vol:100,items:[[0,100]]})-1;drawEditor()}
