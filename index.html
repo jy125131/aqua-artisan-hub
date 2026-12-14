@@ -215,7 +215,10 @@ const pages=['配方','水质','日历','版本'];
 function go(n){page=n;render();scrollTo(0,0)}
 const selectedId=()=>state.archiveView?-1:state.active;
 const oldBottles=raw.archive.map((b,i)=>({...b,vol:b.volumeMl,role:b.code.split(' ')[1]+' / '+['N · K','P · K','K','Fe · Mn · Zn','Mg','Ca'][i]}));
-const fulvic={name:'生化黄腐酸',role:'BFA · 缸外',vol:100};
+const fulvic={name:'生物调理液',role:'BFA · 缸外',vol:1000,ingredients:[
+{name:'生化黄腐酸',spec:'95% 白标原粉',mgPerMl:25},
+{name:'山梨酸钾',spec:'C₆H₇KO₂',mgPerMl:1}
+]};
 function displayBottles(v){
 let list=v?v.b:oldBottles;
 return !v||v.name==='V5.1'?[...list,fulvic]:list
@@ -240,7 +243,7 @@ if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hi
 </div><div class="grid work"><section class="card"><h2>配制</h2>
 <div class="volume row"><strong>母液</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
 ${fa?'<div class="volume dose row"><strong>入缸投加</strong><b>0 mL · 停用</b></div>':old?`<div class="volume dose row"><strong>${index>=4?'每 25 L 新水':'单次参考'}</strong><b>${index>=4?archivePlan[index][0]:dose({d:archivePlan[index][0]})} mL</b></div>`:`<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>`}
-<div class="seg" id="sizes">${[...new Set([20,40,100,250,500])].map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></section><section class="card"><div class="row"><h2>${code(index)} 瓶 · ${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">说明</button><button class="tablink" onclick="edit()">编辑</button>'}</div></div><div id="weights" aria-live="polite"></div></section></div>`;scale()}
+<div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></section><section class="card"><div class="row"><h2>${code(index)} 瓶 · ${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">说明</button><button class="tablink" onclick="edit()">编辑</button>'}</div></div><div id="weights" aria-live="polite"></div></section></div>`;scale()}
 if(page===1)$('app').innerHTML= $('app').innerHTML+`<div class="grid"><div>${waterCard(true)}<div class="card"><h2>检测记录</h2>${state.water.map((w,i)=>`<div class="list"><div class="row"><strong>${w.date}</strong><button class="link" onclick="record(${i})">修改</button></div>${Object.keys(units).filter(k=>w[k]!=null).map(k=>k+' '+w[k]+' '+units[k]).join('　')}</div>`).join('')||'<p class="sp muted">暂无记录</p>'}</div></div><aside class="card"><h2>RO 换水</h2><p class="sp">原水 TDS　${state.ro} ppm</p><p class="tip">按新水实测 GH 补矿，勿以 TDS 推算。</p><button class="link" onclick="mineral()">矿化计算 ${ic('right')}</button></aside></div>`;
 if(page===2)$('app').innerHTML+=`<div class="grid"><div class="card"><h2>本周计划</h2><p class="sub">${esc(t.name)}</p>${Array.from({length:7},(_,i)=>tasks(day(i-(new Date(today+'T12:00').getDay()+6)%7),true)).join('')}</div><aside>${waterCard()}</aside></div>`;
 if(page===3){$('app').innerHTML+=historyRows();selection()}
@@ -264,12 +267,15 @@ $('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th
 function scale(){
 let b=displayBottles(state.archiveView?null:current())[index],v=$('volume').valueAsNumber,ok=v>=1&&v<=5000;
 document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',+x.textContent===v));
-if($('doseNote'))$('doseNote').textContent=b.d?'按 '+state.litres+' L 折算':'按需备用';
+$('doseNote').textContent=b===fulvic?'Bio-Conditioner · 缸外试配':b.d?'按 '+state.litres+' L 折算':'按需备用';
 if(!ok){$('weights').innerHTML='<p class="sp err">请输入 1 至 5000 mL。</p>';return}
 b.vol=v;
 if(b===fulvic){
-$('doseNote').textContent='仅供缸外试样 · 白标原粉 1 mg/mL';
-$('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th>规格</th><th>用量</th><th class="hide">取用</th></tr></thead><tbody><tr><td>生化黄腐酸<small class="phone">白标原粉</small></td><td>白标原粉</td><td>${fmt(v)}<span class="unit">mg</span></td><td class="hide">${fmt(v/1000)} g</td></tr></tbody></table><p class="tip">缸外试样用 RO 水定容至 <b>${v} mL</b>，单独配制，勿与其他瓶混合。称量精度不足时请勿估量。</p><p class="sub">白标标注适合土培植物，未核实鱼虾缸用量。仅供观察溶解与色泽，请勿入缸。两版共用此试样，不计入施肥计划。</p>`;
+let rows=b.ingredients.map(r=>{
+let g=r.mgPerMl*v/1000;
+return `<tr><td>${r.name}<small class="phone">${r.spec}</small></td><td>${r.spec}</td><td>${Number.isInteger(g)?g.toFixed(1):fmt(g)} g</td><td class="hide">称粉</td></tr>`
+}).join('');
+$('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th>规格</th><th>用量</th><th class="hide">取用</th></tr></thead><tbody>${rows}</tbody></table><p class="tip">用 RO 水定容至 <b>${v} mL</b>。按原粉重量称取，单独配制。</p><p class="sub">设计用途为辅助发根、缓冲火山石底床的养分变化，效果与保存期限未验证。白标标注适合土培，鱼虾缸用量未确认，请勿入缸。</p>`;
 return
 }
 if(state.archiveView)return scaleArchive(b,v);
@@ -340,7 +346,7 @@ else r.name.split(' + ').forEach((n,k)=>{let part=r.amount.split(' + ')[k];let v
 });
 return {code,where,d,days:days.slice().sort((a,b)=>(a||7)-(b||7))}
 });
-if(displayBottles(v).includes(fulvic))add('生化黄腐酸 · 白标',100,'缸外试样 · 不入缸',0);
+if(displayBottles(v).includes(fulvic))for(let r of fulvic.ingredients)add(r.name,r.mgPerMl*100,'生物调理液 · 缸外',0);
 return {name:v?v.name:'V4.1',salts,weekly:weekly.map(n=>+n.toPrecision(6)),plan}
 }
 function setBase(id){chosen=[id,...chosen.filter(i=>i!==id)];compare()}
