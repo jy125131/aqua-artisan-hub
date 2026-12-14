@@ -229,7 +229,7 @@ return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color
 <g class="wide-print">${lines.map((line,j)=>`<text x="80" y="${228+(j-(lines.length-1)/2)*19}" ${line.length>=11?'textLength="74" lengthAdjust="spacingAndGlyphs"':''}>${esc(line)}</text>`).join('')}</g>
 <g class="compact-print">${(parts.length<=3?parts:lines).map((part,j,arr)=>`<text x="80" y="${228+(j-(arr.length-1)/2)*19}" ${part.length>=11?'textLength="74" lengthAdjust="spacingAndGlyphs"':''}>${esc(part)}</text>`).join('')}</g>
 </g>
-<text x="80" y="294" font-size="9" font-weight="bold" letter-spacing=".6">${label}</text>${fa?'<text x="80" y="264" font-size="15">缸外</text>':''}</g>
+<text x="80" y="294" font-size="9" font-weight="bold" letter-spacing=".6">${label}</text></g>
 </svg>`}
 function bottleLabel(id){return ['POTASSIUM','BORON','MOLYBDENUM','PHOSPHATE','MINERAL','MANGANESE','ZINC','NITROGEN','MAGNESIUM','CALCIUM'][id]||'MINERAL'}
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=n=>+n.toFixed(5);
