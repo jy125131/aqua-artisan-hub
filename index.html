@@ -187,6 +187,10 @@ body,.brand,.bottle .role,em,.ingredients td:nth-child(2),.ingredients small,.wo
 .habitat .archive .bottle b,.habitat .ai-set.archive .bottle b{font-size:12px;letter-spacing:0}
 @media(max-width:890px){.habitat .bottle b{font-size:12.5px}.habitat .archive .bottle b,.habitat .ai-set.archive .bottle b{font-size:11px}}
 @media(max-width:600px){.habitat .bottle b{font-size:11.5px;letter-spacing:0}.habitat .archive .bottle b,.habitat .ai-set.archive .bottle b{font-size:10.5px}}
+/* 化学式：缩小字号并改用专业学术化学字体 */
+.ingredients td:nth-child(2),.ingredients td:first-child small{font-family:"STIX Two Text","STIXGeneral","Cambria Math","Times New Roman","PingFang SC",serif;font-size:14px;letter-spacing:.2px;font-variant-numeric:lining-nums}
+@media(max-width:1050px){.ingredients td:nth-child(2){font-size:13px}}
+@media(max-width:600px){.ingredients td:first-child small{font-size:12px}}
 </style>
 <header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="鱼缸设置" title="鱼缸设置" onclick="settings()"></button></div></div></header>
 <main><div id="app"></div><footer><div>数据保存在本机，可通过设置同步至私有仓库</div></footer><div class="credit" id="credit" aria-live="polite"></div></main>
