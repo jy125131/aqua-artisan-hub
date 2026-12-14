@@ -361,8 +361,14 @@ box.innerHTML=`<div class="thead"><span>照片微调</span><button type="button"
 <div class="trow"><span>上下</span><input type="range" id="r_py" min="0" max="100" value="${cfg.py}"><span id="v_py">${cfg.py}%</span></div>
 <div class="trow"><span>宽度</span><input type="range" id="r_pw" min="20" max="60" value="${cfg.pw}"><span id="v_pw">${cfg.pw}%</span></div>
 <div class="trow"><span>羽化</span><input type="range" id="r_pf" min="40" max="100" value="${cfg.pf}"><span id="v_pf">${cfg.pf}%</span></div>
-<div class="tacts"><button type="button" id="tReset">重置</button><button type="button" class="ok" id="tCopy">复制参数</button></div></div>`;
+<div class="tacts"><button type="button" id="tUpload">上传照片</button><button type="button" id="tDefault">恢复原图</button></div><input type="file" id="tFile" accept="image/*" hidden><div class="tacts"><button type="button" id="tReset">重置</button><button type="button" class="ok" id="tCopy">复制参数</button></div></div>`;
 document.body.appendChild(box);
+const photoKey='aqua-artisan-photo-image';
+function showPhoto(src){if(src)R.setProperty('--tank-photo','url("'+src+'")');else R.removeProperty('--tank-photo')}
+try{showPhoto(localStorage.getItem(photoKey))}catch{}
+$('tUpload').onclick=()=>$('tFile').click();
+$('tFile').onchange=()=>{let file=$('tFile').files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('请选择图片文件');return}if(file.size>2*1024*1024){toast('图片请小于 2 MB');return}let reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(photoKey,reader.result);showPhoto(reader.result);toast('照片已保存在本设备')}catch{toast('存储空间不足，照片未保存')}};reader.onerror=()=>toast('图片读取失败');reader.readAsDataURL(file);$('tFile').value=''};
+$('tDefault').onclick=()=>{try{localStorage.removeItem(photoKey);showPhoto(null);toast('已恢复原图')}catch{toast('恢复失败，请重试')}};
 function apply(persist){R.setProperty('--ps',cfg.ps+'cqh');R.setProperty('--px',cfg.px+'%');R.setProperty('--py',cfg.py+'%');R.setProperty('--pw',cfg.pw+'%');R.setProperty('--pf',cfg.pf+'%');for(let k in cfg){$('r_'+k).value=cfg[k];$('v_'+k).textContent=cfg[k]+'%'}if(persist)try{localStorage.setItem(pkey,JSON.stringify(cfg))}catch{}}
 for(let k in cfg)$('r_'+k).oninput=e=>{cfg[k]=+e.target.value;apply(true)};
 $('tReset').onclick=()=>{Object.assign(cfg,def);apply(true);toast('已恢复默认构图')};
