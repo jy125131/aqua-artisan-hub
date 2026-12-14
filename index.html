@@ -154,7 +154,7 @@ background:radial-gradient(ellipse 55% 109% at 68% 24%,#23473f,#0a221e 50%,#0109
 main{padding-bottom:calc(var(--dock) + 84px)}
 body:has(#tuner:not(.min)) .credit{visibility:hidden}
 header #recipeSwitch{width:40px;height:40px;padding:8px;color:#e4f4ef}
-header #recipeSwitch:hover{color:#a8f1d1}
+header .actions svg{transform:scale(.9);stroke-width:1.65;flex:none}header .actions button:hover{color:#a8f1d1}
 @media(max-width:360px){header>div{gap:4px}header #recipeSwitch{width:36px}}
 .habitat .bottles.ai-set{display:flex;flex-wrap:wrap;justify-content:center}
 .ai-set .bottle{width:20%}
@@ -169,16 +169,24 @@ header #recipeSwitch:hover{color:#a8f1d1}
 .credit:before{content:"";position:absolute;inset:-8px -62px -9px auto;width:100vw;background:var(--bg);z-index:-1}
 @media(max-width:890px){.work section:first-child{column-gap:22px}.work .volume{gap:4px}.work .dose b{white-space:nowrap;font-size:13px}#toast{bottom:144px}}
 @media(max-width:480px){.work section:first-child{grid-template-columns:1fr}.work .volume strong,.work .dose strong{font-size:14px}.work .dose b{font-size:16px}}
+.compact-print{display:none}
+@media(max-width:660px){
+.glass .wide-print{display:none}
+.glass .compact-print{display:block}
+}
 </style>
-<header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="鱼缸设置" title="鱼缸设置" onclick="settings()"></button></div></div></header>
+<header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="鱼缸设置" title="鱼缸设置" onclick="settings()"></button></div></div></header>
 <main><div id="app"></div><footer><div>数据保存在本机，可通过设置同步至私有仓库</div></footer><div class="credit" id="credit" aria-live="polite"></div></main>
 <dialog id="box"></dialog><div id="toast" hidden role="status"></div>
 <script>
 const raw={"litres":75,"ro":14,"tds":117,"base":{"name":"V5.1","note":"仓库试配版","b":[{"name":"钾肥","role":"K · B · Mo","d":10,"days":[1,4],"vol":40,"items":[[0,5000],[1,7.5],[2,0.5]]},{"name":"磷肥","role":"P · K","d":5,"days":[1,4],"vol":20,"items":[[3,320]]},{"name":"微量元素","role":"Fe · Mn · Zn","d":5,"days":[2,5],"vol":20,"items":[[4,260],[5,20],[6,2.5]]},{"name":"备用氮肥","role":"N · K","d":0,"days":[],"vol":100,"items":[[7,2450]]}]},"salts":[["硫酸钾","K₂SO₄","K"],["速乐硼","B 20.5%","B"],["二水钼酸钠","Na₂MoO₄·2H₂O","Mo"],["磷酸二氢钾","KH₂PO₄","P"],["IDHA 螯合铁","IDHA-Fe 8.5%","Fe"],["一水硫酸锰","MnSO₄·H₂O","Mn"],["七水硫酸锌","ZnSO₄·7H₂O","Zn"],["硝酸钾","KNO₃","N"],["七水硫酸镁","MgSO₄·7H₂O","Mg"],["二水氯化钙","CaCl₂·2H₂O","Ca"]],"archive":[{"code":"瓶 1 (N-Pro)","name":"纯氮主肥","role":"NO₃⁻ +1.33 / K +0.84 ppm (per mL @75L)","volumeMl":500,"storage":"pH 3.5–4.5，室温避光（163 g/L，5°C 以上不结晶）","ingredients":[{"name":"硝酸钾","formula":"KNO₃","amount":"81.50 g","method":"RO 水定容 500 mL"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"先溶于 350 mL RO 水"},{"name":"柠檬酸","formula":"C₆H₈O₇","amount":"0.15 g","method":"激活山梨酸抑霉"}],"notes":"与瓶 2 等体积投加天然锁定 NO₃⁻ : PO₄³⁻ = 10 : 1。"},{"code":"瓶 2 (P-Control)","name":"独立磷肥","role":"PO₄³⁻ +0.133 / K +0.055 ppm (per mL @75L)","volumeMl":500,"storage":"天然 pH 4.4–4.7，室温避光","ingredients":[{"name":"磷酸二氢钾","formula":"KH₂PO₄","amount":"7.16 g","method":"严禁用碱性 K₂HPO₄"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"若实测 pH >4.8 可补 0.05 g 柠檬酸"}],"notes":"专用于单独点射抑制绿斑藻（GSA）。"},{"code":"瓶 3 (K-Boost)","name":"纯钾主力","role":"K +0.40 ppm (per mL @75L)","volumeMl":500,"storage":"45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）","ingredients":[{"name":"硫酸钾","formula":"K₂SO₄","amount":"33.43 g","method":"温水完全溶清后冷却定容"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"防腐"},{"name":"柠檬酸","formula":"C₆H₈O₇","amount":"0.15 g","method":"控酸激活防腐"}],"notes":"南美叉柱花与阴性草老叶护航核心瓶，独立补钾不连带增氮。"},{"code":"瓶 4 (Trace-V4.1)","name":"无铜护虾微肥","role":"Fe +0.027 / Mn +0.0080 ppm (per mL @75L)","volumeMl":500,"storage":"实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完","ingredients":[{"name":"IDHA 螯合铁（8.5%）","formula":"IDHA-Fe","amount":"11.76 g","method":"单独溶于 200 mL 水作溶液 B"},{"name":"一水硫酸锰","formula":"MnSO₄·H₂O","amount":"0.92 g","method":"顺序溶于溶液 A"},{"name":"速乐硼","formula":"Solubor (~21% B)","amount":"0.57 g","method":"顺序溶于溶液 A"},{"name":"七水硫酸锌","formula":"ZnSO₄·7H₂O","amount":"0.26 g","method":"顺序溶于溶液 A"},{"name":"二水钼酸钠","formula":"Na₂MoO₄·2H₂O","amount":"0.020 g","method":"0.20 g/100 mL 母液吸取 10.0 mL"},{"name":"山梨酸钾 + 柠檬酸","formula":"E202 + C₆H₈O₇","amount":"0.20 g + 0.15–0.25 g","method":"合并定容后实测 pH 调至 4.5–5.5"}],"notes":"元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。"},{"code":"瓶 5A (Mg-Only)","name":"RO 镁矿化液","role":"Mg +0.10 ppm / 100L (每 10 mL 升 0.23 dGH)","volumeMl":500,"storage":"室温避光","ingredients":[{"name":"七水硫酸镁","formula":"MgSO₄·7H₂O","amount":"50.70 g","method":"RO 水定容 500 mL"},{"name":"山梨酸钾 + 柠檬酸","formula":"E202 + C₆H₈O₇","amount":"0.20 g + 0.15 g","method":"常规防腐"}],"notes":"严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。"},{"code":"瓶 5B (Ca-Only)","name":"RO 钙矿化液","role":"Ca +0.30 ppm / 100L (每 10 mL 升 0.42 dGH)","volumeMl":500,"storage":"常温纯水溶解（微放热），室温避光","ingredients":[{"name":"二水氯化钙","formula":"CaCl₂·2H₂O","amount":"55.02 g","method":"严禁加柠檬酸！"}],"notes":"与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。"}]};
-const icons={flask:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',drop:'M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13ZM8 15q0 3 3 3',cal:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',time:'M3 12a9 9 0 1 0 2-6L3 9M3 4v5h5M12 7v5l4 2',ai:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2v6m-3-3h6',gear:'M3 6v13h18V6M3 10.5q4.5-1.5 9 0t9 0M14.5 19v-5.5M14.5 16c-1.8-.4-2.8-1.4-3-2.8M14.5 15c1.7-.4 2.6-1.3 2.8-2.6',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',x:'M5 5l14 14M5 19L19 5'};
+const icons={flask:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',drop:'M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13ZM8 15q0 3 3 3',cal:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',time:'M3 12a9 9 0 1 0 2-6L3 9M3 4v5h5M12 7v5l4 2',swap:'M3 10a9 9 0 0 1 15-4l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 4l-3-3m0 5v-5h5',ai:'M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4ZM12 7q.6 4.4 5 5-4.4.6-5 5-.6-4.4-5-5 4.4-.6 5-5Z',gear:'M2 7h4m6 0h10M2 17h10m6 0h4M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',x:'M5 5l14 14M5 19L19 5'};
 const ic=(key,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
 const colors=['#71cda9','#8dc5df','#e7bc82','#b5afda','#abd4bd','#9ac6c6'];
-function glass(i,c,letter,fa){
+function glass(i,c,b){
+const fa=b===fulvic,print=fa?'BFA':b.role;
+const parts=print.split(' · '),lines=[];
+for(let n=0;n<parts.length;n+=3)lines.push(parts.slice(n,n+3).join(' · '));
 const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:current().b[i].items[0][0]);
 return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color:${c}"><defs>
 <linearGradient id="pe${i}"><stop stop-color="#a5a9a8"/><stop offset=".05" stop-color="#dadfdf"/><stop offset=".18" stop-color="#fcfdfd"/><stop offset=".36" stop-color="#f5f7f6"/><stop offset=".7" stop-color="#d7dcdb"/><stop offset=".92" stop-color="#bbc0c0"/><stop offset="1" stop-color="#edf0ef"/></linearGradient>
@@ -198,7 +206,11 @@ return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color
 <path id="tube${i}" d="M80 150Q79 252 48 317" fill="none" stroke="#234036" stroke-width="6" opacity=".16"/><use href="#tube${i}" transform="translate(1)" style="stroke:white"/><path d="M79 150Q78 252 47 317" fill="none" stroke="#fff" stroke-width="2" opacity=".46"/>
 <rect x="31" width="98" y="98" height="233" rx="5" fill="url(#edge${i})"/>
 <path d="M35 100H125M36 326Q80 317 124 326M38 329H121" stroke="white" stroke-width="2" opacity=".75" fill="none"/><path d="M37 330Q80 322 123 330" stroke="#1a3d38" opacity=".46" fill="none"/>
-<g text-anchor="middle" font-family="Arial" fill="${fa?'#fff7dd':'#203631'}"><text x="80" y="178" font-size="10" font-weight="bold" letter-spacing="2.5">AQUA</text><text x="80" y="191" font-size="10" letter-spacing="1.6">ARTISAN</text><path stroke="#314844" d="M69 201h22"/><text x="80" y="217" font-size="8" font-weight="bold" letter-spacing=".5">${label}</text><text x="80" y="232" font-size="8" letter-spacing="1.2">SERIES ${letter}</text><text x="80" y="304" font-size="15" font-weight="bold">${letter}</text></g>
+<g text-anchor="middle" font-family="Arial" fill="${fa?'#fff7dd':'#203631'}"><text x="80" y="162" font-size="10" font-weight="bold" letter-spacing="2.5">AQUA</text><text x="80" y="175" font-size="10" letter-spacing="1.6">ARTISAN</text>
+<path stroke="${fa?'#fff7dd':'#314844'}" d="M69 188h22"/>
+<g class="wide-print">${lines.map((line,j)=>`<text class="elements" x="80" y="${228+(j-(lines.length-1)/2)*22}" font-size="${line.length>6?20:24}" font-weight="600" ${line.length>6?'textLength="80" lengthAdjust="spacingAndGlyphs"':''}>${esc(line)}</text>`).join('')}</g>
+<g class="compact-print" font-size="30" font-weight="600">${parts.length<=3?parts.map((part,j)=>`<text x="80" y="${234+(j-(parts.length-1)/2)*29}">${esc(part)}</text>`).join(''):lines.map((line,j)=>`<text x="80" y="${228+(j-(lines.length-1)/2)*25}" font-size="20" textLength="80" lengthAdjust="spacingAndGlyphs">${esc(line)}</text>`).join('')}</g>
+<text x="80" y="294" font-size="9" font-weight="bold" letter-spacing=".6">${label}</text>${fa?'<text x="80" y="264" font-size="15">缸外</text>':''}</g>
 </svg>`}
 function bottleLabel(id){return ['POTASSIUM','BORON','MOLYBDENUM','PHOSPHATE','MINERAL','MANGANESE','ZINC','NITROGEN','MAGNESIUM','CALCIUM'][id]||'MINERAL'}
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=n=>+n.toFixed(5);
@@ -214,7 +226,7 @@ function field(id,name,v='',type='number',attr='min="0" max="99999" step="any" r
 const pages=['配方','水质','日历','版本'];
 function go(n){page=n;render();scrollTo(0,0)}
 const selectedId=()=>state.archiveView?-1:state.active;
-const oldBottles=raw.archive.map((b,i)=>({...b,vol:b.volumeMl,role:b.code.split(' ')[1]+' / '+['N · K','P · K','K','Fe · Mn · Zn','Mg','Ca'][i]}));
+const oldBottles=raw.archive.map((b,i)=>({...b,vol:b.volumeMl,role:['N · K','P · K','K','Fe · Mn · Zn','Mg','Ca'][i]}));
 const fulvic={name:'生物调理液',role:'BFA · 缸外',vol:1000,ingredients:[
 {name:'生化黄腐酸',spec:'95% 白标原粉',mgPerMl:25},
 {name:'山梨酸钾',spec:'C₆H₇KO₂',mgPerMl:1}
@@ -232,18 +244,17 @@ function render(){
 let toggle=$('recipeSwitch');
 toggle.title=state.archiveView?'切换至 GPT · V5.1':'切换至 Gemini · V4.1';
 toggle.setAttribute('aria-label',toggle.title);
-$('ai').innerHTML=ic('ai');$('gear').innerHTML=ic('gear',21);
+toggle.innerHTML=ic('swap',21);$('ai').innerHTML=ic('ai');$('gear').innerHTML=ic('gear',21);
 $('nav').innerHTML=pages.map((p,i)=>i===2?'':`<button class="${i===page?'active':''}" onclick="go(${i})">${ic(['flask','drop','cal','time'][i])}${p}</button>`).join('');
 let old=state.archiveView,t=current(),list=displayBottles(old?null:t),item=list[index],fa=item===fulvic;
-let code=i=>old?(list[i]===fulvic?'6':list[i].code.split(' ')[1]):String.fromCharCode(65+i);
 let color=i=>list[i]===fulvic?'#a54c12':colors[i%6];
 if(page!==3)updateCredit([selectedId()]);
 $('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${page?pages[page]:'液肥系列'}</h1></div><p>${state.litres} L · RO</p></div><div class="actions">${page===0?'':page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':`<button class="primary" onclick="edit(true)">${state.archiveView?"基于 "+esc(current().name)+" 新建":"新建版本"}</button>`}</div></div>`;
-if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div>${$('app').innerHTML}<div class="bottles ${old?'archive ai-set':list.includes(fulvic)?'ai-set':list.length>4?'many':''}">${list.map((b,i)=>`<button aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" onclick="index=${i};render()">${glass(i,color(i),code(i),b===fulvic)}<span><span class="role">${esc(b.role)}</span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
+if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div>${$('app').innerHTML}<div class="bottles ${old?'archive ai-set':list.includes(fulvic)?'ai-set':list.length>4?'many':''}">${list.map((b,i)=>`<button aria-label="${esc(b.name)} · ${esc(b.role)}" aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" onclick="index=${i};render()">${glass(i,color(i),b)}<span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
 </div><div class="grid work"><section class="card"><h2>配制</h2>
 <div class="volume row"><strong>母液</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
 ${fa?'<div class="volume dose row"><strong>入缸投加</strong><b>0 mL · 停用</b></div>':old?`<div class="volume dose row"><strong>${index>=4?'每 25 L 新水':'单次参考'}</strong><b>${index>=4?archivePlan[index][0]:dose({d:archivePlan[index][0]})} mL</b></div>`:`<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>`}
-<div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></section><section class="card"><div class="row"><h2>${code(index)} 瓶 · ${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">说明</button><button class="tablink" onclick="edit()">编辑</button>'}</div></div><div id="weights" aria-live="polite"></div></section></div>`;scale()}
+<div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></section><section class="card"><div class="row"><h2>${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">说明</button><button class="tablink" onclick="edit()">编辑</button>'}</div></div><div id="weights" aria-live="polite"></div></section></div>`;scale()}
 if(page===1)$('app').innerHTML= $('app').innerHTML+`<div class="grid"><div>${waterCard(true)}<div class="card"><h2>检测记录</h2>${state.water.map((w,i)=>`<div class="list"><div class="row"><strong>${w.date}</strong><button class="link" onclick="record(${i})">修改</button></div>${Object.keys(units).filter(k=>w[k]!=null).map(k=>k+' '+w[k]+' '+units[k]).join('　')}</div>`).join('')||'<p class="sp muted">暂无记录</p>'}</div></div><aside class="card"><h2>RO 换水</h2><p class="sp">原水 TDS　${state.ro} ppm</p><p class="tip">按新水实测 GH 补矿，勿以 TDS 推算。</p><button class="link" onclick="mineral()">矿化计算 ${ic('right')}</button></aside></div>`;
 if(page===2)$('app').innerHTML+=`<div class="grid"><div class="card"><h2>本周计划</h2><p class="sub">${esc(t.name)}</p>${Array.from({length:7},(_,i)=>tasks(day(i-(new Date(today+'T12:00').getDay()+6)%7),true)).join('')}</div><aside>${waterCard()}</aside></div>`;
 if(page===3){$('app').innerHTML+=historyRows();selection()}
@@ -253,7 +264,7 @@ function changeDose(value){let n=Number(value);if(!Number.isFinite(n)||n<0)retur
 function keepDose(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('仅本次有效')}}
 let fmt=n=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:8,useGrouping:false}).format(n);
 function scaleArchive(b,v){
-$('doseNote').textContent=index>=4?'按换水量计算，5A、5B 分瓶配制。':'V4.1 起步档 · 按 '+state.litres+' L 折算';
+$('doseNote').textContent=index>=4?'按换水量计算，钙、镁矿化液分开配制。':'V4.1 起步档 · 按 '+state.litres+' L 折算';
 let rows=b.ingredients.flatMap(r=>{
 let names=r.name.split(' + '),formulas=r.formula.split(' + ');
 return r.amount.split(' + ').map((amount,i)=>{
@@ -337,14 +348,14 @@ if(id===4)weekly[3]+=g*.085
 }
 let bottles=v?v.b:raw.archive;
 let plan=bottles.map((b,j)=>{
-let [d,days]=v?[b.d,b.days]:archivePlan[j],code=v?String.fromCharCode(65+j):b.code.split(' ')[1],where=code+' · '+b.name;
+let [d,days]=v?[b.d,b.days]:archivePlan[j],where=b.name;
 if(v)b.items.forEach(([id,m])=>add(id,m,where,d*days.length));
 else b.ingredients.forEach(r=>{
 let id=raw.salts.findIndex(([n])=>r.name.split('（')[0]===n);
 if(id>=0)add(id,num(parseFloat(r.amount)*1000*100/b.volumeMl),where,d*days.length);
 else r.name.split(' + ').forEach((n,k)=>{let part=r.amount.split(' + ')[k];let val=part.replace(' g','').split('–').map(q=>num(+q*1000*100/b.volumeMl));add(n,val.length===1?val[0]:val.join('–'),where,0)})
 });
-return {code,where,d,days:days.slice().sort((a,b)=>(a||7)-(b||7))}
+return {where,d,days:days.slice().sort((a,b)=>(a||7)-(b||7))}
 });
 if(displayBottles(v).includes(fulvic))for(let r of fulvic.ingredients)add(r.name,r.mgPerMl*100,'生物调理液 · 缸外',0);
 return {name:v?v.name:'V4.1',salts,weekly:weekly.map(n=>+n.toPrecision(6)),plan}
@@ -388,17 +399,17 @@ return bs.length?{html:bs.map(b=>esc(b.where)+'　<b>'+b.d+'</b>').join('<br>')}
 }
 $('app').innerHTML=`<div class="row title"><h1>版本对比</h1><button class="link" onclick="render()">返回选择</button></div>
 <div class="row comparetools"><label>基准版本<select onchange="setBase(+this.value)">${list.map((v,i)=>`<option value="${chosen[i]}">${esc(v.name)}</option>`).join('')}</select></label><label><input type="checkbox" ${onlyDiff?'checked':''} onchange="onlyDiff=this.checked;compare()">只看差异（${count}）</label></div>
-<p class="sub"><span class="phone">左右滑动查看。 </span>按 75 L 折算，相对基准增减；钾仅计营养盐。${hasOld?'V4.1 采用起步档，5A、5B 按换水 25 L 列示。':''}</p>
+<p class="sub"><span class="phone">左右滑动查看。 </span>按 75 L 折算，相对基准增减；钾仅计营养盐。${hasOld?'V4.1 采用起步档，钙、镁矿化液按换水 25 L 列示。':''}</p>
 <div class="matrix" tabindex="0" role="region" aria-label="版本差异，可横向滚动"><table style="--cols:${list.length}"><thead><tr><th>对比项</th>${list.map((v,i)=>`<th scope="col">${esc(v.name)}${i?'':'<small>基准</small>'}</th>`).join('')}</tr></thead><tbody>${groups.filter(g=>g.rows.length).map(g=>`<tr class="group"><th colspan="${list.length+1}"><span>${g.title}</span></th></tr>${g.rows.join('')}`).join('')||`<tr><td colspan="${list.length+1}">所选配方的原料与计划一致</td></tr>`}</tbody></table></div><p class="sub">— 表示未包含；多瓶按瓶分别列出，对比不改变当前版本。</p>`;
 scrollTo(0,0)
 }
-function archive(){popup('V4.1 · 只读参考',raw.archive.map(b=>`<div class="list"><b>${b.name} · ${b.volumeMl} mL</b>${b.ingredients.map(r=>`<div class="row"><small>${r.name}</small>${r.amount}</div>`).join('')}</div>`).join('')+`<div class="list"><h3>瓶 3 · 氯化钾升级候选</h3><p class="sub">独立参考，不改变当前配方。按原文 500 mL 方案等比例换算。</p><label class="sp">最终母液体积（mL）<input id="kclVolume" type="number" min="1" max="5000" step="any" value="500"></label><div id="kclAmounts" class="tip" aria-live="polite"></div><p class="sub">按 75 L 水体，每次 4 mL 理论增加 K 约 3.20 mg/L、Cl⁻ 约 1.82 mg/L。原瓶 3 每次 8 mL 理论增加 K 约 3.20 mg/L。</p><p class="sub">仅核算元素投加量；混盐低温溶解与贮存稳定性、鱼虾耐受性尚未验证。防腐方案需另行验证。</p></div>`);$('kclVolume').oninput=updateKcl;updateKcl()}
+function archive(){popup('V4.1 · 只读参考',raw.archive.map(b=>`<div class="list"><b>${b.name} · ${b.volumeMl} mL</b>${b.ingredients.map(r=>`<div class="row"><small>${r.name}</small>${r.amount}</div>`).join('')}</div>`).join('')+`<div class="list"><h3>钾肥 · 氯化钾升级候选</h3><p class="sub">独立参考，不改变当前配方。按原文 500 mL 方案等比例换算。</p><label class="sp">最终母液体积（mL）<input id="kclVolume" type="number" min="1" max="5000" step="any" value="500"></label><div id="kclAmounts" class="tip" aria-live="polite"></div><p class="sub">按 75 L 水体，每次 4 mL 理论增加 K 约 3.20 mg/L、Cl⁻ 约 1.82 mg/L。原硫酸钾配方每次 8 mL 理论增加 K 约 3.20 mg/L。</p><p class="sub">仅核算元素投加量；混盐低温溶解与贮存稳定性、鱼虾耐受性尚未验证。防腐方案需另行验证。</p></div>`);$('kclVolume').oninput=updateKcl;updateKcl()}
 function updateKcl(){let v=$('kclVolume').valueAsNumber,valid=$('kclVolume').checkValidity()&&v>=1&&v<=5000;if(!valid){$('kclAmounts').textContent='请输入 1 至 5000 mL。';return}$('kclAmounts').innerHTML=`硫酸钾 K₂SO₄：<b>${fmt(v*25/500)} g</b><br>氯化钾 KCl：<b>${fmt(v*35.8/500)} g</b><br>用 RO 水定容至 <b>${fmt(v)} mL</b>`}
 
 let draft,di;
 function edit(fresh=false){draft=structuredClone(current());di=state.archiveView||index>=draft.b.length?0:index;popup(fresh?'新建配方版本':'编辑配方',`<div class="form">${field('version','新版本号','V5.'+(state.versions.length+1),'text','required maxlength="14"')}${field('note','变更说明','','text','maxlength="60"')}</div><div class="row"><select aria-label="编辑分瓶" id="pick" onchange="di=+this.value;drawEditor()"></select><button type="button" onclick="addBottle()">＋ 分瓶</button></div><div id="editor"></div><p class="muted">以 100 mL 为配方基准。仅在本机另存新版本，入缸前需复核。</p>`,commit,'另存并使用新版本');drawEditor()}
 function addBottle(){if(draft.b.length>=8)return $('error').textContent='预览最多支持 8 瓶';di=draft.b.push({name:'新配方',role:'自定义',d:0,days:[],vol:100,items:[[0,100]]})-1;drawEditor()}
-function drawEditor(){let b=draft.b[di];$('pick').innerHTML=draft.b.map((x,i)=>`<option value="${i}" ${i===di?'selected':''}>${String.fromCharCode(65+i)} · ${esc(x.name)}</option>`).join('');
+function drawEditor(){let b=draft.b[di];$('pick').innerHTML=draft.b.map((x,i)=>`<option value="${i}" ${i===di?'selected':''}>${esc(x.name)}</option>`).join('');
 $('editor').innerHTML=`<div class="form">${field('bn','瓶名',b.name,'text','maxlength="10" required') }${field('dd','每 75 L 单次剂量 (mL)',b.d)}</div>
 <small>投加日 · 可多选</small><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px">${[1,2,3,4,5,6,0].map(d=>`<button type="button" style="padding:8px 0" aria-pressed="${b.days.includes(d)}" class="${b.days.includes(d)?'primary':''}" onclick="toggleDay(${d})">${'日一二三四五六'[d]}</button>`).join('')}</div>
 ${b.items.map(([id,m],i)=>`<div class="editline"><label>原料<select onchange="draft.b[di].items[${i}][0]=+this.value">${raw.salts.map(([n],j)=>`<option value="${j}" ${j===id?'selected':''}>${n}</option>`).join('')}</select></label>${field('mass'+i,'mg / 100 mL',m,'number',`required min="0.0001" max="100000" step="any" oninput="draft.b[di].items[${i}][1]=this.valueAsNumber"`)}<button aria-label="移除原料" type="button" onclick="draft.b[di].items.splice(${i},1);drawEditor()">−</button></div>`).join('')}
