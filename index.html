@@ -122,6 +122,34 @@ background:radial-gradient(ellipse 55% 109% at 68% 24%,#23473f,#0a221e 50%,#0109
 #tuner input[type=range]{width:100%;min-height:0;padding:0;margin:0;accent-color:#62e4bc;background:none;border:0}
 #tuner .trow span:last-child{text-align:right;color:#9fd8c4;font-variant-numeric:tabular-nums}
 #tuner .tacts{display:flex;gap:8px;margin-top:4px}#tuner .tacts button{flex:1}#tuner .tacts .ok{background:#246651;color:#fff}
+
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101c19;--card:#15231f;--line:#395049;--dim:#adbfba;--green:#a0e1c8;--blue:#a3d7d1}
+:root[data-theme="dark"] body{background:var(--bg);color:#e5f0eb}
+:root[data-theme="dark"] button{background:#253b34;color:#e1eee8}
+:root[data-theme="dark"] button:hover{background:#345348}
+:root[data-theme="dark"] nav button,:root[data-theme="dark"] header button,:root[data-theme="dark"] .habitat .bottle{background:none;color:#edf6f2}
+:root[data-theme="dark"] .habitat .bottle.sel b,:root[data-theme="dark"] .habitat .bottle.sel .role{color:#a8f1d1}
+:root[data-theme="dark"] .tablink{background:none}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] dialog{background:#1b3029;color:#e5f0eb;border-color:#4c665c}
+:root[data-theme="dark"] .card{border-color:#536e63}
+:root[data-theme="dark"] .link,:root[data-theme="dark"] .tablink{color:#a7e3ce}
+:root[data-theme="dark"] .work .volume input{background:transparent;color:#a7e3ce}
+:root[data-theme="dark"] .work .seg button{color:#c0d5cb}
+:root[data-theme="dark"] .work .seg button.on{background:#345b49;color:#d4fae6;box-shadow:inset 0 -2px #9adbbb}
+:root[data-theme="dark"] .ingredients td:nth-child(2),:root[data-theme="dark"] .ingredients td:nth-child(4),:root[data-theme="dark"] .tip,:root[data-theme="dark"] .work .ingredients small.measure{color:#bfcec7}
+:root[data-theme="dark"] .tip{background:#20352d}
+:root[data-theme="dark"] .work .tip{background:transparent}
+:root[data-theme="dark"] .pickrow label{color:#e2eee8}
+:root[data-theme="dark"] .pickrow.picked,:root[data-theme="dark"] .matrix .changed{background:#29483b}
+:root[data-theme="dark"] .matrix th,:root[data-theme="dark"] .matrix .group th{background:#263c33;color:#d4e7dc}
+:root[data-theme="dark"] .matrix thead th{background:#395649;color:#fff}
+:root[data-theme="dark"] .delta,:root[data-theme="dark"] .basis:after{color:#9ce2c2}
+:root[data-theme="dark"] .primary{background:#a7dfc6;color:#10251c}
+:root[data-theme="dark"] .err{color:#ffb6a5}
+#tuner .thead .ttools{display:flex;align-items:center;gap:6px}
+#tuner.min .thead .ttools{display:flex}
+#tuner.min #tTheme{display:none}
+#tuner .thead #tTheme{width:32px;height:32px;min-height:32px;padding:6px}
 </style>
 <header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="鱼缸设置" title="鱼缸设置" onclick="settings()"></button></div></div></header>
 <main><div id="app"></div><footer>数据保存在本机，可通过设置同步至私有仓库</footer></main>
@@ -355,7 +383,7 @@ const pkey='aqua-artisan-photo-tuner',def={ps:212,px:0,py:56,pw:38,pf:84};
 let cfg={...def};try{cfg={...def,...(JSON.parse(localStorage.getItem(pkey))||{})}}catch{}
 const R=document.documentElement.style,icon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-4-4 4-2-2-5 5"/></svg>';
 const box=document.createElement('div');box.id='tuner';box.className='min';
-box.innerHTML=`<div class="thead"><span>照片微调</span><button type="button" id="tMin" aria-label="照片微调" title="照片微调">${icon}</button></div><div class="tbody">
+box.innerHTML=`<div class="thead"><span>照片微调</span><div class="ttools"><button type="button" id="tTheme" aria-label="切换深色模式" title="切换深色模式"></button><button type="button" id="tMin" aria-label="照片微调" title="照片微调">${icon}</button></div></div><div class="tbody">
 <div class="trow"><span>缩放</span><input type="range" id="r_ps" min="90" max="320" value="${cfg.ps}"><span id="v_ps">${cfg.ps}%</span></div>
 <div class="trow"><span>左右</span><input type="range" id="r_px" min="-40" max="140" value="${cfg.px}"><span id="v_px">${cfg.px}%</span></div>
 <div class="trow"><span>上下</span><input type="range" id="r_py" min="0" max="100" value="${cfg.py}"><span id="v_py">${cfg.py}%</span></div>
@@ -363,6 +391,9 @@ box.innerHTML=`<div class="thead"><span>照片微调</span><button type="button"
 <div class="trow"><span>羽化</span><input type="range" id="r_pf" min="40" max="100" value="${cfg.pf}"><span id="v_pf">${cfg.pf}%</span></div>
 <div class="tacts"><button type="button" id="tUpload">上传照片</button><button type="button" id="tDefault">恢复原图</button></div><input type="file" id="tFile" accept="image/*" hidden><div class="tacts"><button type="button" id="tReset">重置</button><button type="button" class="ok" id="tCopy">复制参数</button></div></div>`;
 document.body.appendChild(box);
+const themeKey='aqua-artisan-theme';let theme='light';try{theme=localStorage.getItem(themeKey)==='dark'?'dark':'light'}catch{}
+function applyTheme(){document.documentElement.dataset.theme=theme;const dark=theme==='dark',btn=$('tTheme');btn.setAttribute('aria-label',dark?'切换浅色模式':'切换深色模式');btn.title=dark?'切换浅色模式':'切换深色模式';btn.innerHTML=dark?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.7A9 9 0 0 1 8.3 4 9 9 0 1 0 20 15.7Z"/></svg>'}
+$('tTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();try{localStorage.setItem(themeKey,theme)}catch{toast('浏览器未能保存显示模式')}};applyTheme();
 const photoKey='aqua-artisan-photo-image';
 function showPhoto(src){if(src)R.setProperty('--tank-photo','url("'+src+'")');else R.removeProperty('--tank-photo')}
 try{showPhoto(localStorage.getItem(photoKey))}catch{}
