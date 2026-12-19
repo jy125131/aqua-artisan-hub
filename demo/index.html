@@ -99,7 +99,7 @@ header .actions button{color:#f3fbf8;padding:6px 8px;min-height:36px}
 .habitat :is(.bottle-wrap,.glass){height:clamp(106px,min(12vw,18vh),192px);margin-bottom:6px;transition:transform .25s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.habitat .bottle:hover .bottle-wrap{transform:translateY(-4px) scale(1.045)}}
 main:has(.habitat){width:auto}
-.work{width:min(90%,1560px);margin:clamp(10px,2vh,22px) auto 0}
+.work{width:min(90%,1040px);margin:clamp(10px,2vh,22px) auto 0}
 @media(min-width:891px){
 :root{--head:64px}
 header{position:sticky;top:0}html{scroll-padding-block:76px}
@@ -108,7 +108,7 @@ header>div{width:93%}header .brand svg{height:22px}header .actions{gap:7px}nav b
 .water{position:relative}
 .water:before{--photo-h:calc(max(180cqh,130cqw)*var(--zoom,1))}
 .work .ingredients th:first-child{width:25%}
-.work .ingredients th:nth-child(2){width:32%}
+.work .ingredients th:nth-child(2){width:29%}
 .work .ingredients th:last-child{width:24%}
 }
 @media(max-width:890px){
@@ -217,7 +217,7 @@ header{background:#030807;border-bottom:1px solid #ffffff12}
 .work .volume{padding:16px 0 6px}
 .work .seg{margin-top:16px;border:0;border-bottom:1px solid var(--line)}
 .work .seg button{background:none;padding-inline:0}
-.work .seg button.on,:root[data-theme=dark] .work .seg button.on{background:none;box-shadow:inset 0 -2px var(--green);color:var(--green)}
+.work .seg button.on,:root[data-theme=dark] .work .seg button.on{background:linear-gradient(var(--green),var(--green)) center bottom/60% 2px no-repeat;box-shadow:none;color:var(--green)}
 .work .tablink{font-size:13px;letter-spacing:.04em;border:none;color:var(--green)}
 .work .tablink:hover{text-decoration:underline;text-underline-offset:4px}
 .work .ingredients{margin-top:14px}
@@ -238,7 +238,6 @@ dialog button,.title button{white-space:normal}
 #app>.title .actions{flex-wrap:wrap;justify-content:end}
 @media(max-width:890px){.work .card{padding-top:14px}.work h2{font-size:18px}.work .volume{padding:8px 0}.work .seg{margin:0}.work .sub{margin-top:9px}.work .volume input{font-size:21px;width:94px}.work .dose .flex input{width:92px}.work .ingredients{margin-top:6px}.work .ingredients td{font-size:14px}.work .ingredients td:nth-child(3){font-size:16px}.work .ingredients small{font-size:13px}}
 @media(max-width:600px){.habitat .bottle b{font-size:11px}.work .volume .flex{padding:0}.work .volume strong{font-size:13px}.work .dose .flex input{font-size:19px}.work .tablink{font-size:12px}#app>.title{flex-wrap:wrap}#app>.title .actions{justify-content:start}.work .tip{flex-wrap:wrap}.recipe-actions{gap:10px}}
-#weekly{grid-column:1/-1}
 #weekly .task{font-size:13px;padding:7px 0}
 #weekly h3{font-weight:500;font-size:14px}
 #weekly .list{padding:10px 0}
@@ -267,7 +266,7 @@ dialog button,.title button{white-space:normal}
 #weekly .task .flex{gap:8px}
 #weekly .task .circle{flex-shrink:0}
 #weekly .task.done{color:var(--green)}
-.measures{display:grid;grid-template-columns:auto minmax(175px,1fr) auto;align-items:center;margin:16px 0 20px;gap:3%;border-block:1px solid var(--line);padding:14px 0}
+.measures{display:grid;grid-template-columns:auto minmax(175px,1fr) auto;align-items:center;margin:16px 0 20px;gap:3%;padding:14px 0}
 .measures .volume{padding:0;gap:12px}
 .measures .volume input,.measures .dose .flex input{width:78px;font-size:22px}
 .measures .volume strong{color:var(--dim);letter-spacing:.04em;font-size:13px}
@@ -275,14 +274,26 @@ dialog button,.title button{white-space:normal}
 .measures .seg button{font-size:13px}
 #doseNote{grid-column:1/-1;text-align:right;margin:8px 0 0}
 #doseNote:empty{display:none}
+.work .ingredients{--gutter:clamp(12px,2vw,32px);border-collapse:separate;border-spacing:var(--gutter) 0;width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter))}
+.work .ingredients :is(td,th):nth-child(3){padding-right:0}
+.work #sizes{gap:8px}.work #sizes button{border:0}
+.work .seg button.on{font-weight:600}
 .work .foldx+.foldx{margin:0}
+@media(min-width:891px){
+.work .measures>:is(.volume,.seg){border-top:1px solid var(--line);padding-top:8px;align-self:stretch}
+.work .measures .volume .flex:not(:focus-within){border-color:transparent}
+.work .supplement{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.work .supplement .foldx{min-width:0;margin-top:14px}
+.work .supplement:has([open]){display:block}
+.work .supplement:has([open]) .foldx{margin-top:8px}
+}
 dialog:has(#lit){margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-height:100dvh;max-width:100%;border-radius:0;padding:30px}
 .readings{margin:24px 0;border-block:1px solid var(--line);padding:20px 0}
 .readings h3{margin-bottom:10px;color:var(--dim)}
 .readings .row{padding:6px 0;font-size:14px}
 @media(min-width:891px){
 .work .measures{margin:8px 0;padding:6px 0}
-.work .ingredients{margin:0 0 8px}
+.work .ingredients{margin-block:0 8px}
 .work .ingredients th{padding-block:7px}
 .work .ingredients td{height:clamp(34px,5vh,54px);padding-block:4px}
 .work .foldx{margin-top:10px}
@@ -413,7 +424,7 @@ $('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${pages[pa
 if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div><div class="bottles">${list.map((b,i)=>`<button aria-label="${esc(b.name)} · ${esc(b.role)}" aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" onclick="index=${i};render();document.querySelector('.bottle.sel')?.focus({preventScroll:true})" title="拖动摇晃">${glass(i,color(i),b)}<span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
 </div><section class="work"><div class="row"><h2>${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">配制说明</button><button class="tablink" onclick="edit()">编辑配方</button>'}</div></div><div class="measures"><div class="volume row"><strong>母液容量</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
 ${fa?'<div class="volume dose row"><strong>入缸投加</strong><b>0 mL · 停用</b></div>':old?`<div class="volume dose row"><strong>${index>=4?'每 25 L 新水':'单次参考'}</strong><b>${index>=4?archivePlan[index][0]:dose({d:archivePlan[index][0]})} mL</b></div>`:`<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>`}
-<div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></div><div id="weights" aria-live="polite"></div>${!old&&!fa?'<details class="foldx"><summary>营养增量与用量估算</summary><div id="calcBox"></div></details>':''}${old?'':`<details class="foldx" id="weekly"><summary>本周计划</summary><div id="weekTasks">${weekPlan()}</div></details>`}</section>`;scale()}
+<div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></div><div id="weights" aria-live="polite"></div><div class="supplement">${!old&&!fa?'<details class="foldx"><summary>营养增量与用量估算</summary><div id="calcBox"></div></details>':''}${old?'':`<details class="foldx" id="weekly"><summary>本周计划</summary><div id="weekTasks">${weekPlan()}</div></details>`}</div></section>`;scale()}
 if(page===1)$('app').innerHTML= $('app').innerHTML+`<div class="grid"><div>${waterCard(true)}<div class="card"><h2>检测记录</h2>${state.water.map((w,i)=>`<div class="list"><div class="row"><strong>${w.date} <small>${esc(w.ver||'')}</small></strong><button class="link" onclick="record(${i})">修改</button></div>${Object.keys(units).filter(k=>w[k]!=null).map(k=>k+' '+w[k]+' '+units[k]).join('　')}</div>`).join('')||'<p class="sp muted">暂无记录</p>'}</div></div><aside class="card"><h2>RO 换水</h2><p class="sp">原水 TDS　${state.ro} ppm</p><p class="tip">按新水实测 GH 补矿，勿以 TDS 推算。</p><button class="link" onclick="mineral()">矿化计算 ${ic('right')}</button></aside></div>`;
 if(page===2)$('app').innerHTML+=`<div class="grid"><div class="card"><h2>本周计划</h2><p class="sub">${esc(t.name)}</p>${weekPlan()}</div><aside>${waterCard()}</aside></div>`;
 if(page===3){$('app').innerHTML+=historyRows();selection()}
