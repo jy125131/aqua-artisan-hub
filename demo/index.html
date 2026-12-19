@@ -72,7 +72,7 @@ em{font:normal 14px Arial;letter-spacing:1px;color:#367664;margin-right:14px;ver
 .pickrow{padding:0 15px;min-height:86px}.pickrow label,.comparetools label{display:flex;align-items:center;gap:14px;cursor:pointer;color:#22342e;min-height:48px}.pickrow label{flex:1;padding:14px 0}.pickrow b{font-size:17px}.pickrow .desc,.matrix small{display:block;margin-top:4px}.pickrow.picked,.matrix .changed{background:#e5eee9}.basis:after{content:'基准';margin-left:8px;font-size:12px;color:#276957;font-weight:400}.pickrow input,.comparetools input{margin:0;width:19px;height:19px;min-height:0;flex:none;accent-color:#185a47;cursor:pointer}.pickbar{border-bottom:1px solid var(--line);padding-bottom:18px}.pickbar button:disabled{background:#dfe3df;color:#626c68;cursor:default}.comparetools select{width:auto;max-width:180px;margin:0}.comparetools{flex-wrap:wrap;padding-bottom:8px}.matrix{overflow:auto;max-height:68dvh;margin:16px 0;overscroll-behavior-x:contain}.matrix table{border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:calc(184px + var(--cols)*195px)}.matrix th,.matrix td{padding:14px;text-align:left;overflow-wrap:anywhere;vertical-align:top}.matrix th{font-size:15px;color:#1f3530;background:#f2f3f1}.matrix th:first-child:not([colspan]){position:sticky;left:0;width:184px;z-index:1}.matrix thead th{position:sticky;top:0;background:#233832;color:white;z-index:2}.matrix thead th:first-child:not([colspan]){z-index:3}.matrix thead small{display:inline;color:#bce5d5;margin-left:8px}.matrix .group th{padding:9px 0;background:#d9dfdc;color:#384c44;font-size:13px}.group span{position:sticky;left:12px}.delta{color:#17634d;font-weight:600}.matrix b{font-size:16px;font-weight:500}.gauge{height:4px;margin-top:8px;background:#cdd8d3}.gauge i{display:block;background:#348269;height:100%}.matrix td:nth-child(2) .gauge i{background:#748b84}
 @media(max-width:890px){.matrix{max-height:59dvh}.matrix table{min-width:calc(98px + var(--cols)*109px)}.matrix th:first-child:not([colspan]){width:98px}.matrix td,.matrix th{font-size:13px;padding:11px 7px}.matrix small{font-size:12px}.pickrow{padding:0 6px}.comparetools label{gap:6px}.comparetools select{max-width:110px;padding:4px}.pickbar .sub{font-size:12px}.matrix thead small{display:block;margin:2px 0 0}.pickrow label{gap:9px}}
 /* 替换下方 --tank-photo 即可更换水景照片 */
-:root{--bg:#edf2ef;--depth:#071d1c;--head:56px;--tank-photo:url("https://m.media-amazon.com/images/I/81SG2Q4VDcL._SL1500_.jpg");--px:0%;--py:56%;--ps:212cqh;--panel-vw:40vw;--pf:84%}
+:root{--bg:#edf2ef;--depth:#071d1c;--head:56px;--tank-photo:url("https://m.media-amazon.com/images/I/81SG2Q4VDcL._SL1500_.jpg");--px:0%;--py:56%;--ps:212cqh;--panel-vw:33.333vw;--pf:84%}
 header{position:relative;z-index:2;color:#fff;background:#000;border-bottom:0}
 header>div{position:relative;height:var(--head);align-items:center;justify-content:space-between}
 header .brand{padding:0;gap:3px;font-size:9px;line-height:1.1;letter-spacing:2.6px;font-weight:600}
@@ -85,20 +85,21 @@ header .actions button{color:#f3fbf8;padding:6px 8px;min-height:36px}
 :root[data-theme=dark] .habitat .bottle.sel:after{background:#a8f1d1}
 :root[data-theme=dark] .habitat{background:linear-gradient(150deg,#25342e,#131b18)}
 .water{container-type:size;background:#020705;pointer-events:none;overflow:hidden}
-.water:before{content:"";position:absolute;inset:0;background:var(--tank-photo) var(--px) var(--py) / auto calc(var(--ps)*.64) no-repeat;mask-image:linear-gradient(90deg,black var(--pf),#000c)}
+.water:before{--photo-h:calc(var(--ps)*.64);content:"";position:absolute;inset:0;background:var(--tank-photo) var(--px) var(--py) / auto var(--photo-h) no-repeat;mask-image:linear-gradient(90deg,black var(--pf),#000c)}
+:root:not([data-upload]) .water:before{background-position-y:min(var(--py),calc(-.26 * var(--photo-h)))}
 .habitat .bottles{display:flex;justify-content:center;flex-wrap:wrap;margin:0;padding:0 3%;gap:0}
 .habitat .bottles:before{display:none}
-.habitat .bottle{flex:1 1 0;max-width:22%;min-width:0;background:none;padding:clamp(28px,5vh,60px) 0 22px;cursor:grab;color:#3b4642}
+.habitat .bottle{flex:1 1 0;max-width:22%;min-width:0;background:none;padding:clamp(12px,2.5vh,36px) 0 clamp(10px,1.6vh,20px);cursor:grab;color:#3b4642}
 .habitat .bottle:active{cursor:grabbing}
 .habitat .bottle.sel:after{background:var(--green);width:42px;left:calc(50% - 21px);height:2px}
 .habitat .bottle.sel,.habitat .bottle.sel b{color:var(--green)}
 .habitat .bottle:focus-visible{outline:1px solid currentColor;outline-offset:-3px}
 .bottle-wrap{display:flex;align-items:center;justify-content:center;width:100%}
 .bottle-canvas{height:100%;width:auto;aspect-ratio:360/680;display:block;touch-action:pan-y;filter:drop-shadow(1px 2px 2px #132d242b) drop-shadow(3px 7px 6px #132d241a)}
-.habitat :is(.bottle-wrap,.glass){height:clamp(122px,min(13vw,22vh),202px);margin-bottom:12px;transition:transform .25s ease}
+.habitat :is(.bottle-wrap,.glass){height:clamp(106px,min(12vw,18vh),192px);margin-bottom:6px;transition:transform .25s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.habitat .bottle:hover .bottle-wrap{transform:translateY(-4px) scale(1.045)}}
 main:has(.habitat){width:auto}
-.work{width:min(90%,1024px);margin:30px auto 0}
+.work{width:min(92%,1280px);margin:clamp(10px,2vh,22px) auto 0}
 @media(min-width:891px){
 :root{--head:64px}
 header{position:sticky;top:0}html{scroll-padding-block:76px}main:has(.habitat) .credit:before{width:calc(100vw - clamp(20vw,var(--panel-vw),100vw - 650px));clip-path:inset(-16px 0 0)}
@@ -107,14 +108,14 @@ main:has(.habitat){--panel:clamp(20vw,var(--panel-vw),100vw - 650px);margin-left
 .water{position:fixed;left:0;top:var(--head);bottom:0;width:var(--panel)}
 }
 @media(max-width:890px){
-.water{position:relative;height:clamp(132px,calc(var(--panel-vw)*.8),265px)}
-.water:before{background-size:auto calc(var(--ps)*1.48)}
+.water{position:relative;height:clamp(102px,calc(var(--panel-vw)*.8),265px)}
+.water:before{--photo-h:calc(var(--ps)*1.85)}
 .habitat .bottle{padding:18px 0 14px}
 .work{margin-top:16px;width:92%}
 }
 @media(max-width:660px){
 .habitat .bottle{flex:0 0 25%;max-width:25%;padding:10px 0}
-.habitat :is(.bottle-wrap,.glass){height:clamp(80px,23vw,112px);margin-bottom:2px}
+.habitat :is(.bottle-wrap,.glass){height:clamp(72px,20vw,104px);margin-bottom:2px}
 }
 /* [PHOTO-TUNER] 水景照片微调小控件（默认收起，点击展开） */
 #tuner{position:fixed;right:16px;bottom:var(--dock);z-index:20;width:248px;background:#0e1715eb;color:#e6f2ee;border:1px solid #ffffff22;border-radius:8px;padding:12px 14px;font-size:12px;box-shadow:0 12px 32px #0006;backdrop-filter:blur(8px);transition:opacity .2s}
@@ -275,14 +276,40 @@ dialog:has(#lit){margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-heigh
 .readings{margin:24px 0;border-block:1px solid var(--line);padding:20px 0}
 .readings h3{margin-bottom:10px;color:var(--dim)}
 .readings .row{padding:6px 0;font-size:14px}
-@media(max-width:1170px){
+@media(min-width:891px){
+.work .measures{margin:8px 0;padding:6px 0}
+.work .ingredients{margin:0 0 8px}
+.work .ingredients th{padding-block:7px}
+.work .ingredients td{height:clamp(34px,5vh,54px);padding-block:4px}
+.work .foldx{margin-top:10px}
+.work .foldx>summary{padding:10px 0}
+}
+@media(min-width:891px) and (max-height:880px){
+:root{--head:52px}
+.habitat .bottle{padding:10px 0}
+.habitat :is(.bottle-wrap,.glass){height:clamp(100px,16vh,135px);margin-bottom:3px}
+.work{margin-top:9px}
+.work .measures{margin:4px 0;padding:3px 0}
+.work .ingredients td{height:clamp(32px,4.55vh,38px);padding-block:2px}
+.work .ingredients th{padding-block:4px}
+.work #weights .tip{margin-top:4px;padding-block:0}
+}
+@media(min-width:891px) and (max-width:1050px){
+.work .measures{gap:2%}
+.measures .volume{gap:5px}
+.measures .volume input,.measures .dose .flex input{width:62px;font-size:19px}
+}
+@media(max-width:890px){
 .measures{grid-template-columns:1fr 1fr;gap:10px 6%}
 .measures .seg{grid-area:2/1/3/-1}
 .measures .volume input,.measures .dose .flex input{width:80px}
 }
 @media(max-width:600px){
 .measures .volume input,.measures .dose .flex input{width:calc(100% - 52px);font-size:19px}
-.measures{margin:8px 0 0;padding:10px 0 0}
+.measures{margin:4px 0 0;padding:6px 0 0;row-gap:4px}
+.work .ingredients td{height:42px;padding:4px 0}
+.work .ingredients th{padding-block:6px}
+.work .ingredients{margin-bottom:6px}
 .work .row:has(.recipe-actions){flex-wrap:wrap}
 }
 </style>
@@ -790,8 +817,10 @@ function aiSave(){
 render()
 /* [PHOTO-TUNER] 水景照片微调小控件（默认收起 + 自动本机保存） */
 ;(function(){
-const pkey='aqua-artisan-graft-demo-photo',def={ps:315,px:42,py:54,pw:40,pf:44};
+const pkey='aqua-artisan-graft-demo-photo',def={ps:315,px:42,py:54,pw:33,pf:44};
 let cfg={...def};try{cfg={...def,...(JSON.parse(localStorage.getItem(pkey))||{})}}catch{}
+if(cfg.pw===40&&!cfg.layout)cfg.pw=def.pw;
+delete cfg.layout;
 const R=document.documentElement.style,icon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-4-4 4-2-2-5 5"/></svg>';
 const box=document.createElement('div');box.id='tuner';box.className='min';
 box.innerHTML=`<div class="thead"><span>照片微调</span><div class="ttools"><button type="button" id="tTheme" aria-label="切换深色模式" title="切换深色模式"></button><button type="button" id="tMin" aria-label="照片微调" title="照片微调">${icon}</button></div></div><div class="tbody">
@@ -806,12 +835,12 @@ const themeKey='aqua-artisan-theme';let theme='light';try{theme=localStorage.get
 function applyTheme(){document.documentElement.dataset.theme=theme;const dark=theme==='dark',btn=$('tTheme');btn.setAttribute('aria-label',dark?'切换浅色模式':'切换深色模式');btn.title=dark?'切换浅色模式':'切换深色模式';btn.innerHTML=dark?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.7A9 9 0 0 1 8.3 4 9 9 0 1 0 20 15.7Z"/></svg>'}
 $('tTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();try{localStorage.setItem(themeKey,theme)}catch{toast('浏览器未能保存显示模式')}};applyTheme();
 const photoKey='aqua-artisan-photo-image';
-function showPhoto(src){if(src)R.setProperty('--tank-photo','url("'+src+'")');else R.removeProperty('--tank-photo')}
+function showPhoto(src){document.documentElement.toggleAttribute('data-upload',!!src);if(src)R.setProperty('--tank-photo','url("'+src+'")');else R.removeProperty('--tank-photo')}
 try{showPhoto(localStorage.getItem(photoKey))}catch{}
 $('tUpload').onclick=()=>$('tFile').click();
 $('tFile').onchange=()=>{let file=$('tFile').files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('请选择图片文件');return}if(file.size>2*1024*1024){toast('图片请小于 2 MB');return}let reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(photoKey,reader.result);showPhoto(reader.result);toast('照片已保存在本设备')}catch{toast('存储空间不足，照片未保存')}};reader.onerror=()=>toast('图片读取失败');reader.readAsDataURL(file);$('tFile').value=''};
 $('tDefault').onclick=()=>{try{localStorage.removeItem(photoKey);showPhoto(null);toast('已恢复原图')}catch{toast('恢复失败，请重试')}};
-function apply(persist){R.setProperty('--ps',cfg.ps+'cqh');R.setProperty('--px',cfg.px+'%');R.setProperty('--py',cfg.py+'%');R.setProperty('--panel-vw',cfg.pw+'vw');R.setProperty('--pf',cfg.pf+'%');for(let k in cfg){$('r_'+k).value=cfg[k];$('v_'+k).textContent=cfg[k]+'%'}if(persist)try{localStorage.setItem(pkey,JSON.stringify(cfg))}catch{}}
+function apply(persist){R.setProperty('--ps',cfg.ps+'cqh');R.setProperty('--px',cfg.px+'%');R.setProperty('--py',cfg.py+'%');R.setProperty('--panel-vw',cfg.pw+'vw');R.setProperty('--pf',cfg.pf+'%');for(let k in cfg){$('r_'+k).value=cfg[k];$('v_'+k).textContent=cfg[k]+'%'}if(persist)try{localStorage.setItem(pkey,JSON.stringify({...cfg,layout:2}))}catch{}}
 for(let k in cfg)$('r_'+k).oninput=e=>{cfg[k]=+e.target.value;apply(true)};
 $('tReset').onclick=()=>{Object.assign(cfg,def);apply(true);toast('已恢复默认构图')};
 $('tMin').onclick=()=>{const m=box.classList.toggle('min');$('tMin').innerHTML=m?icon:'收起'};
