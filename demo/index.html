@@ -99,13 +99,17 @@ header .actions button{color:#f3fbf8;padding:6px 8px;min-height:36px}
 .habitat :is(.bottle-wrap,.glass){height:clamp(106px,min(12vw,18vh),192px);margin-bottom:6px;transition:transform .25s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.habitat .bottle:hover .bottle-wrap{transform:translateY(-4px) scale(1.045)}}
 main:has(.habitat){width:auto}
-.work{width:min(92%,1280px);margin:clamp(10px,2vh,22px) auto 0}
+.work{width:min(90%,1560px);margin:clamp(10px,2vh,22px) auto 0}
 @media(min-width:891px){
 :root{--head:64px}
-header{position:sticky;top:0}html{scroll-padding-block:76px}main:has(.habitat) .credit:before{width:calc(100vw - clamp(20vw,var(--panel-vw),100vw - 650px));clip-path:inset(-16px 0 0)}
+header{position:sticky;top:0}html{scroll-padding-block:76px}
 header>div{width:93%}header .brand svg{height:22px}header .actions{gap:7px}nav button{font-size:14px}nav{gap:48px}
-main:has(.habitat){--panel:clamp(20vw,var(--panel-vw),100vw - 650px);margin-left:var(--panel)}
-.water{position:fixed;left:0;top:var(--head);bottom:0;width:var(--panel)}
+.habitat{display:grid;grid-template-columns:clamp(20%,var(--panel-vw),100% - 650px) minmax(0,1fr)}
+.water{position:relative}
+.water:before{--photo-h:calc(max(180cqh,130cqw)*var(--zoom,1))}
+.work .ingredients th:first-child{width:25%}
+.work .ingredients th:nth-child(2){width:32%}
+.work .ingredients th:last-child{width:24%}
 }
 @media(max-width:890px){
 .water{position:relative;height:clamp(102px,calc(var(--panel-vw)*.8),265px)}
@@ -840,7 +844,7 @@ try{showPhoto(localStorage.getItem(photoKey))}catch{}
 $('tUpload').onclick=()=>$('tFile').click();
 $('tFile').onchange=()=>{let file=$('tFile').files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('请选择图片文件');return}if(file.size>2*1024*1024){toast('图片请小于 2 MB');return}let reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(photoKey,reader.result);showPhoto(reader.result);toast('照片已保存在本设备')}catch{toast('存储空间不足，照片未保存')}};reader.onerror=()=>toast('图片读取失败');reader.readAsDataURL(file);$('tFile').value=''};
 $('tDefault').onclick=()=>{try{localStorage.removeItem(photoKey);showPhoto(null);toast('已恢复原图')}catch{toast('恢复失败，请重试')}};
-function apply(persist){R.setProperty('--ps',cfg.ps+'cqh');R.setProperty('--px',cfg.px+'%');R.setProperty('--py',cfg.py+'%');R.setProperty('--panel-vw',cfg.pw+'vw');R.setProperty('--pf',cfg.pf+'%');for(let k in cfg){$('r_'+k).value=cfg[k];$('v_'+k).textContent=cfg[k]+'%'}if(persist)try{localStorage.setItem(pkey,JSON.stringify({...cfg,layout:2}))}catch{}}
+function apply(persist){R.setProperty('--zoom',.6+cfg.ps/650);R.setProperty('--ps',cfg.ps+'cqh');R.setProperty('--px',cfg.px+'%');R.setProperty('--py',cfg.py+'%');R.setProperty('--panel-vw',cfg.pw+'vw');R.setProperty('--pf',cfg.pf+'%');for(let k in cfg){$('r_'+k).value=cfg[k];$('v_'+k).textContent=cfg[k]+'%'}if(persist)try{localStorage.setItem(pkey,JSON.stringify({...cfg,layout:2}))}catch{}}
 for(let k in cfg)$('r_'+k).oninput=e=>{cfg[k]=+e.target.value;apply(true)};
 $('tReset').onclick=()=>{Object.assign(cfg,def);apply(true);toast('已恢复默认构图')};
 $('tMin').onclick=()=>{const m=box.classList.toggle('min');$('tMin').innerHTML=m?icon:'收起'};
