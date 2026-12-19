@@ -333,7 +333,7 @@ const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:b.items[0
 return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color:${c}"><defs>
 <linearGradient id="pe${i}"><stop stop-color="#a5a9a8"/><stop offset=".05" stop-color="#dadfdf"/><stop offset=".18" stop-color="#fcfdfd"/><stop offset=".36" stop-color="#f5f7f6"/><stop offset=".7" stop-color="#d7dcdb"/><stop offset=".92" stop-color="#bbc0c0"/><stop offset="1" stop-color="#edf0ef"/></linearGradient>
 <linearGradient id="top${i}" x2="0" y2="1"><stop stop-color="white"/><stop offset=".52" stop-color="#e6e9e8"/><stop offset="1" stop-color="#a7adac"/></linearGradient>
-<linearGradient id="fluid${i}" x2=".24" y2="1">${fa?'<stop stop-color="#d38a38"/><stop offset=".09" stop-color="#8b3d0b"/><stop offset=".55" stop-color="#652607"/><stop offset=".92" stop-color="#99410b"/><stop offset="1" stop-color="#df8826"/>':`<stop stop-color="${c}"/><stop offset=".035" stop-color="${c}" stop-opacity=".66"/><stop offset=".32" stop-color="${c}" stop-opacity=".84"/><stop offset=".75" stop-color="${c}" stop-opacity=".63"/><stop offset=".97" stop-color="${c}" stop-opacity=".86"/><stop offset="1" stop-color="${c}"/>`}</linearGradient>
+<linearGradient id="fluid${i}" x2=".24" y2="1"><stop stop-color="${c}"/><stop offset=".035" stop-color="${c}" stop-opacity=".66"/><stop offset=".32" stop-color="${c}" stop-opacity=".84"/><stop offset=".75" stop-color="${c}" stop-opacity=".63"/><stop offset=".97" stop-color="${c}" stop-opacity=".86"/><stop offset="1" stop-color="${c}"/></linearGradient>
 <linearGradient id="edge${i}"><stop stop-color="#0d322b" stop-opacity=".55"/><stop offset=".025" stop-color="white" stop-opacity=".89"/><stop offset=".055" stop-color="white" stop-opacity=".13"/><stop offset=".105" stop-color="white" stop-opacity=".45"/><stop offset=".18" stop-color="white" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset=".86" stop-color="#142d33" stop-opacity=".04"/><stop offset=".938" stop-color="#203237" stop-opacity=".25"/><stop offset=".965" stop-color="#fff" stop-opacity=".86"/><stop offset="1" stop-color="#17322f" stop-opacity=".52"/></linearGradient>
 <linearGradient id="reflect${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".27"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient><radialGradient id="sh${i}"><stop stop-color="#202e2c" stop-opacity=".46"/><stop offset="1" stop-color="#293134" stop-opacity="0"/></radialGradient>
 <pattern id="rib${i}" width="1.8" height="25" patternUnits="userSpaceOnUse"><path d="M0 0v25" stroke="#777" stroke-opacity=".28" stroke-width=".65"/></pattern></defs>
@@ -359,7 +359,7 @@ return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color
 
 
 
-window.__rigBottleData=function(i){const list=displayBottles(state.archiveView?null:current());const b=list[i];if(!b)return null;const fa=b===fulvic;const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:b.items[0]?.[0]);return{name:b.name,role:fa?'BFA':b.role,label:label,fa:fa,color:fa?'#a54c12':colors[i%6],key:JSON.stringify([selectedId(),i,b.name])};};
+window.__rigBottleData=function(i){const list=displayBottles(state.archiveView?null:current());const b=list[i];if(!b)return null;const fa=b===fulvic;const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:b.items[0]?.[0]);return{name:b.name,role:fa?'BFA':b.role,label:label,fa:fa,color:fa?fulvic.color:colors[i%6],key:JSON.stringify([selectedId(),i,b.name])};};
 
 function bottleLabel(id){return ['POTASSIUM','BORON','MOLYBDENUM','PHOSPHATE','MINERAL','MANGANESE','ZINC','NITROGEN','MAGNESIUM','CALCIUM'][id]||'MINERAL'}
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=n=>+n.toFixed(5);
@@ -391,7 +391,7 @@ const pages=['配方','水质','日历','版本'];
 function go(n){page=n;render();scrollTo(0,0)}
 const selectedId=()=>state.archiveView?-1:state.active;
 const oldBottles=raw.archive.map((b,i)=>({...b,vol:b.volumeMl,role:['N · K','P · K','K','Fe · Mn · Zn','Mg','Ca'][i]}));
-const fulvic={name:'生物调理液',role:'BFA · 缸外',vol:1000,ingredients:[
+const fulvic={color:'#8B4513',name:'生物调理液',role:'BFA · 缸外',vol:1000,ingredients:[
 {name:'生化黄腐酸',spec:'95% 白标原粉',mgPerMl:25},
 {name:'山梨酸钾',spec:'C₆H₇KO₂',mgPerMl:1}
 ]};
@@ -407,7 +407,7 @@ toggle.setAttribute('aria-label',toggle.title);
 toggle.innerHTML=ic('swap',21);$('ai').innerHTML=ic('ai');$('gear').innerHTML=ic('gear',21);
 $('nav').innerHTML=pages.map((p,i)=>i===2?'':`<button class="${i===page?'active':''}" onclick="go(${i})">${ic(['flask','drop','cal','time'][i])}${p}</button>`).join('');
 let old=state.archiveView,t=current(),list=displayBottles(old?null:t),item=list[index],fa=item===fulvic;
-let color=i=>list[i]===fulvic?'#a54c12':colors[i%6];
+let color=i=>list[i]===fulvic?fulvic.color:colors[i%6];
 if(page!==3)updateCredit([selectedId()]);
 $('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${pages[page]}</h1></div></div><div class="actions">${page===0?'':page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':`<button class="primary" onclick="edit(true)">${state.archiveView?"基于 "+esc(current().name)+" 新建":"新建版本"}</button><button onclick="editBlank()">空白新建</button><button onclick="library()">原料库</button>`}</div></div>`;
 if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div><div class="bottles">${list.map((b,i)=>`<button aria-label="${esc(b.name)} · ${esc(b.role)}" aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" onclick="index=${i};render();document.querySelector('.bottle.sel')?.focus({preventScroll:true})" title="拖动摇晃">${glass(i,color(i),b)}<span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
@@ -998,9 +998,9 @@ const OFF_W = 360;
      * Full-height inner back-facing aquatic backdrop texture so the clear air gap
      * above the sloshing liquid blends naturally with the habitat and never turns black.
      */
-    function getBackdropTexture(isFa) {
+    function getBackdropTexture() {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const key = (isFa ? 'bfa' : 'clear') + (dark ? 'd' : 'l');
+      const key = dark;
       if (backdropTexCache.has(key)) return backdropTexCache.get(key);
 
       const c = document.createElement('canvas');
@@ -1008,11 +1008,7 @@ const OFF_W = 360;
       c.height = 256;
       const ctx = c.getContext('2d');
       const g = ctx.createLinearGradient(0, 0, 0, 256);
-      if (isFa) {
-        g.addColorStop(0.0, '#1e0b03');
-        g.addColorStop(0.5, '#140602');
-        g.addColorStop(1.0, '#0d0401');
-      } else if (dark) {
+      if (dark) {
         g.addColorStop(0.0, '#133a32');
         g.addColorStop(0.55, '#0e2f29');
         g.addColorStop(1.0, '#0b2621');
@@ -1034,7 +1030,7 @@ const OFF_W = 360;
      * Beer-Lambert vertical optical gradient for the dynamic sloshing liquid side walls
      */
     function getLiquidGradientTexture(bottle) {
-      const key = bottle.fa ? 'bfa' : bottle.color;
+      const key = bottle.color;
       if (liquidTexCache.has(key)) return liquidTexCache.get(key);
 
       const c = document.createElement('canvas');
@@ -1044,10 +1040,10 @@ const OFF_W = 360;
       const g = ctx.createLinearGradient(0, 0, 0, 256);
 
       if (bottle.fa) {
-        g.addColorStop(0.0, '#6e2b09');
-        g.addColorStop(0.25, '#3b1404');
-        g.addColorStop(0.75, '#260b02');
-        g.addColorStop(1.0, '#4f1d06');
+        g.addColorStop(0, '#b76a28');
+        g.addColorStop(.18, bottle.color);
+        g.addColorStop(.85, '#72360d');
+        g.addColorStop(1, '#a95516');
       } else {
         const col = new THREE.Color(bottle.color);
         const topCol = col.clone().lerp(new THREE.Color(0xffffff), 0.30);
@@ -1263,7 +1259,7 @@ const OFF_W = 360;
       baseSlab.position.y = 0.012;
       bottleRig.add(baseSlab);
 
-      // 3. Dynamic Sloshing Liquid Assembly (BackSide opaque pass + Bottom Cap)
+      // 3. Dynamic Sloshing Liquid Assembly (BackSide + Bottom Cap)
       liquidBackMat = new THREE.MeshBasicMaterial({
         color: 0xffffff,
         side: THREE.BackSide,
@@ -1641,44 +1637,28 @@ const OFF_W = 360;
         updateSloshGeometry(st.sloshX, st.sloshZ, st.waveAmp, st.wavePhase);
 
         // Apply per-bottle optical & liquid materials
-        backdropMat.map = getBackdropTexture(Boolean(b.fa));
+        backdropMat.map = getBackdropTexture();
         backdropMat.needsUpdate = true;
 
         liquidBackMat.map = getLiquidGradientTexture(b);
         liquidBackMat.needsUpdate = true;
 
-        if (b.fa) {
-          outerShellMat.color.setHex(0x813713);
-          outerShellMat.transmission = 0.32;
-          outerShellMat.roughness = 0.065;
-          outerShellMat.attenuationColor.setHex(0x9b3e0a);
-          outerShellMat.attenuationDistance = 0.65;
-          baseSlabMat.color.setHex(0x3a1606);
-          bottomCapMat.color.setHex(0x4a1b06);
-          liquidFrontMat.color.setHex(0x963f0a);
-          liquidFrontMat.opacity = 0.42;
-          meniscusMat.color.setHex(0xb85a1c);
-          meniscusMat.opacity = 0.74;
-          meniscusRimMat.color.setHex(0xe89850);
-          meniscusRimMat.opacity = 0.72;
-        } else {
-          const baseCol = new THREE.Color(b.color);
-          const brightCol = baseCol.clone().lerp(new THREE.Color(0xffffff), 0.36);
-          const slabCol = baseCol.clone().lerp(new THREE.Color(0xe8fff9), 0.62);
-          outerShellMat.color.setHex(0xffffff);
-          outerShellMat.transmission = 0.91;
-          outerShellMat.roughness = 0.052;
-          outerShellMat.attenuationColor.copy(slabCol);
-          outerShellMat.attenuationDistance = 1.9;
-          baseSlabMat.color.copy(slabCol);
-          bottomCapMat.color.copy(baseCol);
-          liquidFrontMat.color.copy(baseCol);
-          liquidFrontMat.opacity = 0.38;
-          meniscusMat.color.copy(brightCol);
-          meniscusMat.opacity = 0.74;
-          meniscusRimMat.color.setHex(0xffffff);
-          meniscusRimMat.opacity = 0.72;
-        }
+        const baseCol = new THREE.Color(b.color);
+        const slabCol = baseCol.clone().lerp(new THREE.Color(0xe8fff9), 0.62);
+        outerShellMat.attenuationColor.copy(slabCol);
+        baseSlabMat.color.copy(slabCol);
+        bottomCapMat.color.copy(baseCol);
+        // Let the translucent liquid and moving surface draw through the glass.
+        outerShellMat.depthWrite = !b.fa;
+        liquidBackMat.transparent = b.fa;
+        liquidBackMat.depthWrite = !b.fa;
+        liquidBackMat.opacity = b.fa ? 0.80 : 1;
+        liquidFrontMat.color.copy(baseCol);
+        liquidFrontMat.opacity = b.fa ? 0.48 : 0.38;
+        meniscusMat.color.copy(baseCol).lerp(new THREE.Color(b.fa ? 0xffad50 : 0xffffff), 0.36);
+        meniscusMat.opacity = 0.74;
+        meniscusRimMat.color.setHex(b.fa ? 0xffce85 : 0xffffff);
+        meniscusRimMat.opacity = 0.72;
 
         renderSilkScreen(b);
         renderer.render(scene, camera);
@@ -1852,6 +1832,7 @@ const OFF_W = 360;
       wakeRender();
     };
 
+    document.getElementById('tTheme').addEventListener('click', wakeRender);
     window.addEventListener('resize', resizeCanvases);
     initWebGL();
     if (renderer) window.__rigInit();
