@@ -82,44 +82,48 @@ header .actions button{color:#f3fbf8;padding:6px 8px;min-height:36px}
 @media(min-width:891px){nav{bottom:0;height:100%;left:50%;transform:translateX(-50%);gap:35px}nav button{height:100%;color:#cfdfda}nav button.active{border-color:#aee4ca;background:none}nav button:hover{background:#ffffff09}}
 /* Gallery */
 .habitat{--shelf:linear-gradient(160deg,#d3dad7,#e4e8e6 78%,#e9edea);position:relative;background:linear-gradient(to top,var(--bg),transparent 32%),var(--shelf)}
-:root[data-theme=dark] .habitat .bottle.sel:after{background:#a8f1d1}
 :root[data-theme=dark] .habitat{--shelf:linear-gradient(150deg,#25342e,#131b18)}
 .water{container-type:size;background:#020705;pointer-events:none;overflow:hidden;--fade:linear-gradient(var(--direction,180deg),#000 calc(55% + var(--pf)*.25),#000e calc(65% + var(--pf)*.2),#0007 calc(80% + var(--pf)*.1),#0001 94%,transparent 98%);mask-image:var(--fade)}
 .water:before{--photo-h:calc(var(--ps)*.64);content:"";position:absolute;inset:0;background:var(--tank-photo) var(--px) var(--py) / auto var(--photo-h) no-repeat}
 :root:not([data-upload]) .water:before{background-position-y:min(var(--py),calc(-.26 * var(--photo-h)))}
-.habitat .bottles{display:flex;justify-content:center;flex-wrap:wrap;margin:0;padding:0 3%;gap:0}
-.habitat .bottles:before{display:none}
-.habitat .bottle{flex:1 1 0;max-width:22%;min-width:0;background:none;padding:clamp(12px,2.5vh,36px) 0 clamp(10px,1.6vh,20px);cursor:grab;color:#3b4642}
-.habitat .bottle:active{cursor:grabbing}
-.habitat .bottle.sel:after{background:var(--green);width:42px;left:calc(50% - 21px);height:2px}
-.habitat .bottle.sel,.habitat .bottle.sel b{color:var(--green)}
-.habitat .bottle:focus-visible{outline:1px solid currentColor;outline-offset:-3px}
-.bottle-wrap{display:flex;align-items:center;justify-content:center;width:100%}
-.bottle-canvas{height:100%;width:auto;aspect-ratio:360/680;display:block;touch-action:pan-y;filter:drop-shadow(1px 2px 2px #132d242b) drop-shadow(3px 7px 6px #132d241a)}
-.habitat :is(.bottle-wrap,.glass){height:clamp(106px,min(12vw,18vh),192px);margin-bottom:6px;transition:transform .25s ease}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.habitat .bottle:hover .bottle-wrap{transform:translateY(-4px) scale(1.045)}}
+.habitat .bottles{height:clamp(190px,26vh,290px);margin:0;padding:0;display:block;touch-action:pan-y;cursor:grab;user-select:none}
+.habitat .bottles:before,.habitat .bottle.sel:after{display:none}
+.habitat .bottle{position:absolute;width:12%;height:66%;min-width:0;padding:0;background:none;transform-origin:50% 100%;cursor:pointer;color:var(--green)}
+.habitat .bottle.sel{cursor:grab}
+.habitat .bottles:active,.habitat .bottle.sel:active{cursor:grabbing}
+.habitat .bottle:focus-visible{outline:1px solid currentColor}
+.bottle-wrap{width:100%;display:flex;justify-content:center}
+.habitat :is(.bottle-wrap,.glass){height:100%;flex:none;margin:0;opacity:calc(.59 + .41 * var(--depth));filter:blur(calc((1 - var(--depth)) * 1.25px))}
+.bottle-canvas{height:100%;width:auto;aspect-ratio:360/680;display:block;touch-action:pan-y;filter:drop-shadow(2px 6px 5px #132d2433)}
+.habitat .bottle>span{position:absolute;top:100%;width:max-content;left:50%;transform:translateX(-50%);pointer-events:none;visibility:hidden}
+.habitat .bottle:is(.sel,:focus-visible)>span{visibility:visible}
+.habitat .bottle:not(.sel)>span{transform:translateX(-50%) scale(var(--label-scale));transform-origin:50% 0}
+@media(hover:hover){.habitat .bottle:hover>span{visibility:visible}}
+.habitat .bottle:is(:hover,:focus-visible) :is(.bottle-wrap,.glass){filter:none;opacity:1}
 main:has(.habitat){width:auto}
-.work{width:min(90%,1040px);margin:clamp(10px,2vh,22px) auto 0}
+.work{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:5%;align-items:start;width:min(81%,1440px);margin:clamp(10px,2vh,22px) auto 0}
 @media(min-width:891px){
 :root{--head:64px}
 header{position:sticky;top:0}html{scroll-padding-block:76px}
-header>div{width:93%}header .brand svg{height:22px}header .actions{gap:7px}nav button{font-size:14px}nav{gap:48px}
-.habitat{display:grid;grid-template-columns:clamp(20%,var(--panel-vw),100% - 650px) minmax(0,1fr)}
+header>div{width:min(88%,1600px)}header .brand svg{height:22px}header .actions{gap:7px}nav button{font-size:14px}nav{gap:48px}
+.habitat{display:grid;width:min(88%,1600px);margin:auto;grid-template-columns:clamp(21%,var(--panel-vw),100% - 490px) minmax(0,1fr);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 94%,transparent)}
+.habitat .bottles{margin-right:5%}
 .water{position:relative;--direction:90deg;mask-image:var(--fade),linear-gradient(to top,transparent,#000b 11%,#000 27%);mask-composite:intersect}
 .water:before{--photo-h:calc(max(180cqh,130cqw)*var(--zoom,1))}
-.work .ingredients th:first-child{width:25%}
-.work .ingredients th:nth-child(2){width:29%}
-.work .ingredients th:last-child{width:24%}
+.work .ingredients th:first-child{width:23%}
+.work .ingredients th:nth-child(2){width:26%}
+.work .ingredients th:last-child{width:26%}
 }
 @media(max-width:890px){
 .water{position:relative;height:clamp(102px,calc(var(--panel-vw)*.8),265px)}
 .water:before{--photo-h:calc(var(--ps)*1.85)}
-.habitat .bottle{padding:18px 0 14px}
-.work{margin-top:16px;width:92%}
+.habitat .bottles{height:190px}
+.work{display:block;margin-top:16px;width:92%}.usage{margin-top:28px}
 }
 @media(max-width:660px){
-.habitat .bottle{flex:0 0 25%;max-width:25%;padding:10px 0}
-.habitat :is(.bottle-wrap,.glass){height:clamp(72px,20vw,104px);margin-bottom:2px}
+.habitat .bottles{height:164px}
+.habitat .bottle{width:13%;height:60%}
+.habitat .bottle>span{max-width:125px}
 }
 /* [PHOTO-TUNER] 水景照片微调小控件（默认收起，点击展开） */
 #tuner{position:fixed;right:16px;bottom:var(--dock);z-index:20;width:248px;background:#0e1715eb;color:#e6f2ee;border:1px solid #ffffff22;border-radius:8px;padding:12px 14px;font-size:12px;box-shadow:0 12px 32px #0006;backdrop-filter:blur(8px);transition:opacity .2s}
@@ -266,7 +270,7 @@ dialog button,.title button{white-space:normal}
 #weekly .task .flex{gap:8px}
 #weekly .task .circle{flex-shrink:0}
 #weekly .task.done{color:var(--green)}
-.measures{display:grid;grid-template-columns:auto minmax(175px,1fr) auto;align-items:center;margin:16px 0 20px;gap:3%;padding:14px 0}
+.measures{display:grid;grid-template-columns:auto minmax(175px,1fr);align-items:center;margin:16px 0 20px;gap:3%;padding:14px 0}
 .measures .volume{padding:0;gap:12px}
 .measures .volume input,.measures .dose .flex input{width:78px;font-size:22px}
 .measures .volume strong{color:var(--dim);letter-spacing:.04em;font-size:13px}
@@ -274,7 +278,7 @@ dialog button,.title button{white-space:normal}
 .measures .seg button{font-size:13px}
 #doseNote{grid-column:1/-1;text-align:right;margin:8px 0 0}
 #doseNote:empty{display:none}
-.work .ingredients{--gutter:clamp(12px,2vw,32px);border-collapse:separate;border-spacing:var(--gutter) 0;width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter))}
+.work .ingredients{--gutter:clamp(10px,1.15vw,20px);border-collapse:separate;border-spacing:var(--gutter) 0;width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter))}
 .work .ingredients :is(td,th):nth-child(3){padding-right:0}
 .work #sizes{gap:8px}.work #sizes button{border:0}
 .work .seg button.on{font-weight:600}
@@ -282,10 +286,7 @@ dialog button,.title button{white-space:normal}
 @media(min-width:891px){
 .work .measures>:is(.volume,.seg){border-top:1px solid var(--line);padding-top:8px;align-self:stretch}
 .work .measures .volume .flex:not(:focus-within){border-color:transparent}
-.work .supplement{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.work .supplement .foldx{min-width:0;margin-top:14px}
-.work .supplement:has([open]){display:block}
-.work .supplement:has([open]) .foldx{margin-top:8px}
+
 }
 dialog:has(#lit){margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-height:100dvh;max-width:100%;border-radius:0;padding:30px}
 .readings{margin:24px 0;border-block:1px solid var(--line);padding:20px 0}
@@ -301,8 +302,7 @@ dialog:has(#lit){margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-heigh
 }
 @media(min-width:891px) and (max-height:880px){
 :root{--head:52px}
-.habitat .bottle{padding:10px 0}
-.habitat :is(.bottle-wrap,.glass){height:clamp(100px,16vh,135px);margin-bottom:3px}
+.habitat .bottles{height:clamp(174px,24vh,218px)}
 .work{margin-top:9px}
 .work .measures{margin:4px 0;padding:3px 0}
 .work .ingredients td{height:clamp(32px,4.55vh,38px);padding-block:2px}
@@ -315,7 +315,7 @@ dialog:has(#lit){margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-heigh
 .measures .volume input,.measures .dose .flex input{width:62px;font-size:19px}
 }
 @media(max-width:890px){
-.measures{grid-template-columns:1fr 1fr;gap:10px 6%}
+.measures{grid-template-columns:1fr;gap:6px}
 .measures .seg{grid-area:2/1/3/-1}
 .measures .volume input,.measures .dose .flex input{width:80px}
 }
@@ -327,6 +327,24 @@ dialog:has(#lit){margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-heigh
 .work .ingredients{margin-bottom:6px}
 .work .row:has(.recipe-actions){flex-wrap:wrap}
 }
+.usage .dose{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin:14px 0 0;padding:8px 0 0}
+.usage .dose .flex input{width:105px}
+.usage .dose .flex{gap:6px}
+.usage .dose strong{font-size:13px;color:var(--dim)}
+.facts{margin:8px 0 14px;font-size:14px}
+.facts>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0}
+.facts dt{color:var(--dim)}
+.facts dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.usage details.foldx{margin:0}
+.usage #steps{overflow-wrap:anywhere;padding-left:1.5em;margin-top:0}.usage #steps li+li{margin-top:6px}
+.usage details.foldx>p,.usage #steps{font-size:14px;line-height:1.8;margin:0 0 14px;color:var(--dim)}
+.usage #doseNote{margin:2px 0}
+@media(min-width:891px) and (max-height:880px){.usage .dose{margin-top:7px}}
+@media(min-width:891px) and (max-width:1190px){
+.work{width:92%;gap:3%}.work .ingredients :is(td,th){font-size:13px;white-space:normal}
+.facts{font-size:13px}
+}
+@media(max-width:890px){.usage .dose .flex input{width:100px}.work .measures .volume{display:flex;align-items:center;justify-content:space-between}.work .measures .volume input{width:90px}}
 </style>
 <header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="草缸现状与设置" title="草缸现状与设置" onclick="settings()"></button></div></div></header>
 <main><div id="app"></div><footer><div>数据保存在本机，可通过设置同步至私有仓库</div></footer><div class="credit" id="credit" aria-live="polite"></div></main>
@@ -411,20 +429,97 @@ let list=v?v.b:oldBottles;
 return !v||v.name==='V5.1'||v.name==='V5.2'?[...list,fulvic]:list
 }
 function switchAI(){ let i52=state.versions.findIndex(v=>v.name==='V5.2'),i51=state.versions.findIndex(v=>v.name==='V5.1'); let next=state.archiveView?i52:(current().name==='V5.2'?i51:-1); if(next>=0&&state.versions[next]===undefined)return toast('未找到目标版本，请检查版本记录'); page=0;activate(next);scrollTo(0,0) }
+function mountOrbit(){
+ const rack=document.querySelector('.bottles'), buttons=[...rack.querySelectorAll('.bottle')],n=buttons.length;
+ let pos=index,frame,drag;
+ function draw(at){
+  pos=at;
+  buttons.forEach((btn,i)=>{
+   const a=(i-at)*2*Math.PI/n, depth=(1+Math.cos(a))/2;
+   const size=.63+.52*Math.pow(depth,3.7);
+   btn.style.setProperty("--label-scale",1/size);
+   const sin=Math.sin(a);
+   const x=n===2?sin+.58*(1-depth):n===7?sin*(.72+.28*sin*sin):sin+(n%2?0:.18*(1-depth));
+   btn.style.left=(50+38*x)+'%';
+   btn.style.bottom=(13+40*(1-depth))+'%';
+   btn.style.transform='translateX(-50%) scale('+size+')';
+   btn.style.zIndex=1+Math.round(depth*100);
+   btn.style.setProperty('--depth',depth);
+  });
+ }
+ function select(i,focus=false){
+  cancelAnimationFrame(frame);
+  const target=Math.round(i),next=((target%n)+n)%n;
+  if(next!==index){
+   index=next;
+   buttons.forEach((b,j)=>{b.classList.toggle('sel',j===index);b.setAttribute('aria-pressed',j===index);b.title=j===index?'拖动瓶身摇晃':b.dataset.name});
+   renderWork();
+  }
+  if(focus)buttons[index].focus({preventScroll:true});
+  const start=pos,begin=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:320+Math.abs(target-start)*65;
+  function tick(now){
+   if(!rack.isConnected)return;
+   const t=duration?Math.min(1,Math.max(0,(now-begin)/duration)):1;
+   draw(start+(target-start)*t*t*(3-2*t));
+   if(t<1)frame=requestAnimationFrame(tick);
+  }
+  tick(begin);
+ }
+ buttons.forEach((btn,i)=>{
+  btn.title=i===index?'拖动瓶身摇晃':btn.dataset.name;
+  btn.onclick=()=>select(i+Math.round((pos-i)/n)*n);
+ });
+ rack.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1)+Math.round((pos-index)/n)*n,true);
+  }
+ };
+ rack.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||e.target.closest('.bottle')||n<2)return;
+  cancelAnimationFrame(frame);
+  drag={id:e.pointerId,x:e.clientX,start:pos};
+  rack.setPointerCapture(e.pointerId);
+ };
+ rack.onpointermove=e=>{
+  if(drag?.id===e.pointerId)draw(drag.start+(drag.x-e.clientX)/Math.max(54,rack.clientWidth/n));
+ };
+ rack.onpointerup=rack.onpointercancel=rack.onlostpointercapture=e=>{
+  if(drag?.id!==e.pointerId)return;
+  drag=null;select(Math.round(pos),true);
+ };
+ draw(index);
+}
+function archiveDose(){return index>=4?archivePlan[index][0]:dose({d:archivePlan[index][0]})}
+function renderWork(){
+ const expanded=[...$('work').querySelectorAll('details[open]')].map(d=>d.querySelector('summary').textContent);
+ const old=state.archiveView,item=displayBottles(old?null:current())[index],fa=item===fulvic;
+ const iron=!fa&&(old?index===3:item.items.some(([id])=>[4,10].includes(id)));
+ const storage=fa?'期限未验证':item.shelf?'参考 '+esc(item.shelf)+' 个月':'期限待确认';
+ $('work').innerHTML=`<div class="formula"><div class="row"><h2>${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="edit()">编辑配方</button>'}</div></div><div class="measures"><div class="volume row"><strong>母液容量</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
+<div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div></div><div id="weights" aria-live="polite"></div>${!old&&!fa?'<details class="foldx"><summary>营养增量与用量估算</summary><div id="calcBox"></div></details>':''}</div>
+ <aside class="usage"><h2>配制与使用</h2>${fa?'<div class="volume dose row"><strong>入缸投加</strong><b>0 mL · 停用</b></div>':old?`<div class="volume dose row"><strong>${index>=4?'每 25 L 新水':'单次参考'}</strong><b>${archiveDose()} mL</b></div>`:`<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>`}
+<p class="sub" id="doseNote"></p>
+ <dl class="facts">
+ ${fa?'':`<div><dt>投加频率</dt><dd id="frequency"></dd></div><div><dt>预计可用</dt><dd id="uses"></dd></div>`}
+ <div><dt>保存参考</dt><dd>${iron?'分装冷藏':'避光密封'} · ${storage}</dd></div></dl>
+ <details class="foldx"><summary>配制方法</summary><ol id="steps"></ol></details>
+ <details class="foldx"><summary>保存与注意事项</summary><p>避光密封，量具勿接触缸水。${iron?'含铁液分装冷藏。':''}保存期限未经实测验证。${fa?'仅供缸外试配。':'两周为试配周期。编辑后需复核溶解度、相容性和入缸剂量。'}</p></details>
+ ${old?'':`<details class="foldx" id="weekly"><summary>本周计划</summary><div id="weekTasks">${weekPlan()}</div></details>`}</aside>`;
+ for(const d of $('work').querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary').textContent);
+ scale();
+}
 function render(){
 let toggle=$('recipeSwitch');
 toggle.title=state.archiveView?'切换至 V5.2':(current().name==='V5.2'?'切换至 GPT · V5.1':'切换至 Gemini · V4.1');
 toggle.setAttribute('aria-label',toggle.title);
 toggle.innerHTML=ic('swap',21);$('ai').innerHTML=ic('ai');$('gear').innerHTML=ic('gear',21);
 $('nav').innerHTML=pages.map((p,i)=>i===2?'':`<button class="${i===page?'active':''}" onclick="go(${i})">${ic(['flask','drop','cal','time'][i])}${p}</button>`).join('');
-let old=state.archiveView,t=current(),list=displayBottles(old?null:t),item=list[index],fa=item===fulvic;
+let old=state.archiveView,t=current(),list=displayBottles(old?null:t);
 let color=i=>list[i]===fulvic?fulvic.color:colors[i%6];
 if(page!==3)updateCredit([selectedId()]);
 $('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${pages[page]}</h1></div></div><div class="actions">${page===0?'':page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':`<button class="primary" onclick="edit(true)">${state.archiveView?"基于 "+esc(current().name)+" 新建":"新建版本"}</button><button onclick="editBlank()">空白新建</button><button onclick="library()">原料库</button>`}</div></div>`;
-if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div><div class="bottles">${list.map((b,i)=>`<button aria-label="${esc(b.name)} · ${esc(b.role)}" aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" onclick="index=${i};render();document.querySelector('.bottle.sel')?.focus({preventScroll:true})" title="拖动摇晃">${glass(i,color(i),b)}<span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
-</div><section class="work"><div class="row"><h2>${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">配制说明</button><button class="tablink" onclick="edit()">编辑配方</button>'}</div></div><div class="measures"><div class="volume row"><strong>母液容量</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
-${fa?'<div class="volume dose row"><strong>入缸投加</strong><b>0 mL · 停用</b></div>':old?`<div class="volume dose row"><strong>${index>=4?'每 25 L 新水':'单次参考'}</strong><b>${index>=4?archivePlan[index][0]:dose({d:archivePlan[index][0]})} mL</b></div>`:`<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>`}
-<div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></div><div id="weights" aria-live="polite"></div><div class="supplement">${!old&&!fa?'<details class="foldx"><summary>营养增量与用量估算</summary><div id="calcBox"></div></details>':''}${old?'':`<details class="foldx" id="weekly"><summary>本周计划</summary><div id="weekTasks">${weekPlan()}</div></details>`}</div></section>`;scale()}
+if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div><div class="bottles" role="group" aria-label="选瓶，左右方向键或拖动空白处切换">${list.map((b,i)=>`<button aria-label="${esc(b.name)} · ${esc(b.role)}" aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" data-name="${esc(b.name)}">${glass(i,color(i),b)}<span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
+</div><section class="work" id="work"></section>`;renderWork();mountOrbit()}
 if(page===1)$('app').innerHTML= $('app').innerHTML+`<div class="grid"><div>${waterCard(true)}<div class="card"><h2>检测记录</h2>${state.water.map((w,i)=>`<div class="list"><div class="row"><strong>${w.date} <small>${esc(w.ver||'')}</small></strong><button class="link" onclick="record(${i})">修改</button></div>${Object.keys(units).filter(k=>w[k]!=null).map(k=>k+' '+w[k]+' '+units[k]).join('　')}</div>`).join('')||'<p class="sp muted">暂无记录</p>'}</div></div><aside class="card"><h2>RO 换水</h2><p class="sp">原水 TDS　${state.ro} ppm</p><p class="tip">按新水实测 GH 补矿，勿以 TDS 推算。</p><button class="link" onclick="mineral()">矿化计算 ${ic('right')}</button></aside></div>`;
 if(page===2)$('app').innerHTML+=`<div class="grid"><div class="card"><h2>本周计划</h2><p class="sub">${esc(t.name)}</p>${weekPlan()}</div><aside>${waterCard()}</aside></div>`;
 if(page===3){$('app').innerHTML+=historyRows();selection()}
@@ -449,8 +544,15 @@ function scale(){
 let b=displayBottles(state.archiveView?null:current())[index],v=$('volume').valueAsNumber,ok=v>=1&&v<=5000;
 document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',+x.textContent===v));
 $('doseNote').textContent=b===fulvic?'Bio-Conditioner · 缸外试配':isRemin(b)?'按换水量折算':b.d?'':'按需备用';
-if(!ok){if($('calcBox'))$('calcBox').textContent='请先填写有效容量';$('weights').innerHTML='<p class="sp err">请输入 1 至 5000 mL。</p>';return}
+if(b!==fulvic){
+ const d=state.archiveView?archiveDose():dose(b);
+ const days=state.archiveView?archivePlan[index][1]:b.days;
+ $('frequency').textContent=d&&days.length?'每周'+days.map(day=>'日一二三四五六'[day]).join('、')+' · '+days.length+' 次':'按需';
+ $('uses').textContent=!ok?'—':d?Math.floor(v/d)+' 次':'按需使用';
+}
+if(!ok){$('steps').textContent='请先填写有效容量';if($('calcBox'))$('calcBox').textContent='请先填写有效容量';$('weights').innerHTML='<p class="sp err">请输入 1 至 5000 mL。</p>';return}
 b.vol=v;
+if(b===fulvic||state.archiveView)$('steps').innerHTML=b===fulvic?'<li>按表中原粉重量单独配制。</li><li>用 RO 水定容至 '+v+' mL，仅供缸外试配，请勿入缸。</li>':'<li>按表称量，用部分 RO 水溶解主料。</li><li>按原方说明处理计量液，勿重复称粉。</li><li>用 RO 水定容至 '+v+' mL。</li>';
 if(b===fulvic){
 let rows=b.ingredients.map(r=>{
 let g=r.mgPerMl*v/1000;
@@ -460,11 +562,12 @@ $('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th
 return
 }
 if(state.archiveView)return scaleArchive(b,v);
-let sum=0;
-let rows=[...b.items.map(([id,m])=>[...saltOf(id).slice(0,2),m,id]),...(b.add||[])].map(([n,formula,m,id])=>{let name=esc(n),f=esc(formula),mg=m*v/100,stock=mg<100,rate=id===2?2:([1,2,5,10].find(r=>mg/r<=10)||10),ml=mg/rate,dil=rate===10?'0.1g / 10mL':(rate/10)+'g / 100mL';if(stock)sum+=ml;
+let sum=0,stocks=[];
+let rows=[...b.items.map(([id,m])=>[...saltOf(id).slice(0,2),m,id]),...(b.add||[])].map(([n,formula,m,id])=>{let name=esc(n),f=esc(formula),mg=m*v/100,stock=mg<100,rate=id===2?2:([1,2,5,10].find(r=>mg/r<=10)||10),ml=mg/rate,dil=rate===10?'0.1g / 10mL':(rate/10)+'g / 100mL';if(stock){sum+=ml;stocks.push(name+' '+fmt(ml)+' mL（'+dil+'）')}
 
 return `<tr><td>${name}<small class="phone">${f}</small></td><td>${f}</td><td>${stock?fmt(mg):fmt(mg/1000)}<span class="unit">${stock?'mg':'g'}</span>${stock?'<small class="phone measure">抽液 '+fmt(ml)+' mL · '+dil+' 稀释液</small>':''}</td><td class="hide">${stock?'抽液 '+fmt(ml)+' mL<small class="stockrate">'+dil+' 稀释液</small>':'称粉'}</td></tr>`}).join('');
-$('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th>化学式</th><th>用量</th><th class="hide">取用</th></tr></thead><tbody>${rows}</tbody></table><div class="row tip"><span>${sum>=v?'<span class="err">稀释液体积超限，请调整配方。</span>':`RO 水定容至 <b class="accent">${v} mL</b>${sum?'（含稀释液 '+fmt(sum)+' mL）':''}`}</span><small>${b.d?'约 '+num(Math.floor(v/dose(b)))+' 次':'按需使用'}</small></div>`;
+$('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th>化学式</th><th>用量</th><th class="hide">取用</th></tr></thead><tbody>${rows}</tbody></table><div class="row tip"><span>${sum>=v?'<span class="err">稀释液体积超限，请调整配方。</span>':`RO 水定容至 <b class="accent">${v} mL</b>${sum?'（含稀释液 '+fmt(sum)+' mL）':''}`}</span></div>`;
+$('steps').innerHTML=sum>=v?'稀释液体积超限，请先调整配方。':`<li>按表中“称粉”行称量，用部分 RO 水溶解，待冷却。</li>${stocks.length?'<li>按标注浓度分别取计量液，加入主液。'+stocks.join('、')+'。勿重复称粉或估滴。</li>':''}<li>补 RO 水至总体积 ${v} mL，混匀。</li>`;
 calcBox(b,v)
 }
 
@@ -511,7 +614,6 @@ else if(i>=0&&FRAC[i])delete state.saltsFrac[idx];
 else state.saltsFrac[idx]='X';
 save('原料库已更新');library()},'保存')}
 
-function guide(){popup('配制说明',`<p class="sp">${esc(bottle().name)} · ${bottle().vol} mL</p><p class="tip">低于 0.10 g 的原料使用计量液。每种分别称取 0.10 g，定容至 100 mL 得 1 mg/mL，或定容至 10 mL 得 10 mg/mL。按表中标注的浓度取液，原料重量与计量液只选一种计入。量具精度不足时请勿估滴。</p><p class="sp">先溶解主料，冷却后加入计量液，再补 RO 水至目标体积。避免量具接触缸水，避光密封，含铁液分装冷藏。两周为试配周期，保质期未验证。</p><p class="muted">本预览仅按比例换算，编辑后的溶解度、成分相容性和入缸剂量需复核。</p>`)}
 const units={TDS:'ppm',pH:'',GH:'°dGH',KH:'°dKH','NO₃':'mg/L','PO₄':'mg/L',EC:'µS/cm',水温:'°C','NO₂':'mg/L','NH₃/NH₄':'mg/L',Fe:'mg/L',K:'mg/L','CO₂':'mg/L'};
 function waterCard(full=false){
 let points=state.water.filter(w=>w[metric]!=null).slice(0,7).reverse(),sample=!points.length&&metric==='TDS',vs=sample?[109,114,112,119,115,116,raw.tds]:points.map(w=>w[metric]),lo=Math.min(...vs)-1,hi=Math.max(...vs)+1;
@@ -1722,8 +1824,8 @@ const OFF_W = 360;
     function resizeCanvases() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       bottleStates.forEach((st) => {
-        const rect = st.canvas.getBoundingClientRect();
-        const w = Math.max(120, Math.round(rect.height * dpr * OFF_W / OFF_H));
+        const height = st.canvas.offsetHeight*1.15;
+        const w = Math.max(120, Math.round(height * dpr * OFF_W / OFF_H));
         const hh = Math.round(w * OFF_H / OFF_W);
         if (st.canvas.width !== w || st.canvas.height !== hh) {
           st.canvas.width = w;
@@ -1738,6 +1840,7 @@ const OFF_W = 360;
     function attachHandlers(btn, st) {
       let downX = 0, downY = 0, prevDx = 0, prevDy = 0, moved = false;
       btn.addEventListener('pointerdown', (e) => {
+        if(!btn.classList.contains('sel'))return;
         st.isDragging = true;
         downX = e.clientX;
         downY = e.clientY;
