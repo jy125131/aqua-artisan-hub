@@ -347,6 +347,16 @@ dialog:has(#lit){margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-heigh
 .facts{font-size:13px}
 }
 @media(max-width:890px){.usage .dose .flex input{width:100px}.work .measures .volume{display:flex;align-items:center;justify-content:space-between}.work .measures .volume input{width:90px}}
+.bottles:has([lang=en]){--caption:13px}
+.habitat .bottles:has([lang=en]) .bottle{height:calc(66% - 10px)}
+.habitat .bottle b[lang=en]{margin:4px 0 0;line-height:16px;white-space:nowrap;letter-spacing:.04em}
+.habitat .bottle>span>small{display:block;font-size:11px;line-height:15px;font-weight:400;letter-spacing:.12em;color:var(--dim)}
+.product-en{font-size:13px;letter-spacing:.04em;margin-left:14px;color:var(--dim);font-weight:400}
+@media(max-width:660px){
+.habitat .bottles:has([lang=en]) .bottle{height:calc(60% - 10px)}
+.habitat .bottle>span:has([lang=en]){max-width:none}
+.product-en{display:block;margin:0;font-size:11px;line-height:16px}
+}
 </style>
 <header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="草缸现状与设置" title="草缸现状与设置" onclick="settings()"></button></div></div></header>
 <main><div id="app"></div><footer><div>演示数据仅保存在此浏览器，与正式站分开</div></footer><div class="credit" id="credit" aria-live="polite"></div></main>
@@ -356,11 +366,25 @@ const raw={"litres":75,"ro":15,"tds":130,"base":{"name":"V5.1","note":"仓库试
 const icons={flask:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',drop:'M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13ZM8 15q0 3 3 3',cal:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',time:'M3 12a9 9 0 1 0 2-6L3 9M3 4v5h5M12 7v5l4 2',swap:'M3 10a9 9 0 0 1 15-4l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 4l-3-3m0 5v-5h5',ai:'M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4ZM12 7q.6 4.4 5 5-4.4.6-5 5-.6-4.4-5-5 4.4-.6 5-5Z',gear:'M2 5v14h20V5M2 9q4-2 10 0t10 0M13 19q0-5-4-6 0 4 4 5m0-2q1-4 4-4-1 4-4 4',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',x:'M5 5l14 14M5 19L19 5'};
 const ic=(key,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
 const colors=['#71cda9','#8dc5df','#e7bc82','#b5afda','#abd4bd','#9ac6c6'];
+// Display aliases only. Keep recipe names intact for editing, AAR and history.
+const productNames=new Map([
+ ['纯氮主肥',['Nitrogen Source','氮素营养液']],
+ ['独立磷肥',['Phosphate Ultra','磷素强化液']],
+ ['纯钾主力',['Potassium Plus','钾素强化液']],
+ ['无铜护虾微肥',['Trace+','复合微量元素']],
+ ['RO 镁矿化液',['Magnesium Balance','镁素矿化液']],
+ ['RO 钙矿化液',['Calcium Balance','钙素矿化液']],
+ ['生物调理液',['Bio-Conditioner','生物调理液']]
+]);
+function product(b,v=state.archiveView?null:current()){
+ const [en,zh]=(v?.name==='V5.2'&&productNames.get(b.name))||['',b.name];
+ return {en,zh,title:en?en+' · '+zh:zh};
+}
 function glass(i,c,b){
 const fa=b===fulvic,print=fa?'BFA':b.role;
 const parts=print.split(' · '),lines=[];
 for(let n=0;n<parts.length;n+=3)lines.push(parts.slice(n,n+3).join(' · '));
-const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:b.items[0]?.[0]);
+const label=product(b).en.toUpperCase()||(fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:b.items[0]?.[0]));
 return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color:${c}"><defs>
 <linearGradient id="pe${i}"><stop stop-color="#a5a9a8"/><stop offset=".05" stop-color="#dadfdf"/><stop offset=".18" stop-color="#fcfdfd"/><stop offset=".36" stop-color="#f5f7f6"/><stop offset=".7" stop-color="#d7dcdb"/><stop offset=".92" stop-color="#bbc0c0"/><stop offset="1" stop-color="#edf0ef"/></linearGradient>
 <linearGradient id="top${i}" x2="0" y2="1"><stop stop-color="white"/><stop offset=".52" stop-color="#e6e9e8"/><stop offset="1" stop-color="#a7adac"/></linearGradient>
@@ -385,12 +409,12 @@ return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color
 <g class="wide-print">${lines.map((line,j)=>`<text x="80" y="${228+(j-(lines.length-1)/2)*19}" ${line.length>=11?'textLength="74" lengthAdjust="spacingAndGlyphs"':''}>${esc(line)}</text>`).join('')}</g>
 <g class="compact-print">${(parts.length<=3?parts:lines).map((part,j,arr)=>`<text x="80" y="${228+(j-(arr.length-1)/2)*19}" ${part.length>=11?'textLength="74" lengthAdjust="spacingAndGlyphs"':''}>${esc(part)}</text>`).join('')}</g>
 </g>
-<text x="80" y="294" font-size="9" font-weight="bold" letter-spacing=".6">${label}</text></g>
+${label.split(' ').map((word,j)=>`<text x="80" y="${label.includes(' ')?283+j*12:294}" font-size="${word.length>10?7:9}" font-weight="bold" letter-spacing=".4">${esc(word)}</text>`).join('')}</g>
 </svg>`}
 
 
 
-window.__rigBottleData=function(i){const list=displayBottles(state.archiveView?null:current());const b=list[i];if(!b)return null;const fa=b===fulvic;const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:b.items[0]?.[0]);return{name:b.name,role:fa?'BFA':b.role,label:label,fa:fa,color:fa?fulvic.color:colors[i%6],key:JSON.stringify([selectedId(),i,b.name])};};
+window.__rigBottleData=function(i){const list=displayBottles(state.archiveView?null:current());const b=list[i];if(!b)return null;const fa=b===fulvic;const label=product(b).en.toUpperCase()||(fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:b.items[0]?.[0]));return{name:product(b).title,role:fa?'BFA':b.role,label:label,fa:fa,color:fa?fulvic.color:colors[i%6],key:JSON.stringify([selectedId(),i,b.name])};};
 
 function bottleLabel(id){return ['POTASSIUM','BORON','MOLYBDENUM','PHOSPHATE','MINERAL','MANGANESE','ZINC','NITROGEN','MAGNESIUM','CALCIUM'][id]||'MINERAL'}
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=n=>+n.toFixed(5);
@@ -445,7 +469,7 @@ function mountOrbit(){
    const sin=Math.sin(a);
    const x=n===2?sin+.58*(1-depth):n===7?sin*(.66+.34*sin*sin):sin+(n%2?0:.18*(1-depth));
    btn.style.left='calc(50% + '+x+' * var(--radius))';
-   btn.style.bottom=(13+47*Math.pow(1-depth,1.3))+'%';
+   btn.style.bottom='calc('+(13+47*Math.pow(1-depth,1.3))+'% + var(--caption,0px))';
    btn.style.transform='translateX(-50%) scale('+size+')';
    btn.style.zIndex=1+Math.round(depth*100);
    btn.style.setProperty('--depth',depth);
@@ -499,7 +523,8 @@ function renderWork(){
  const old=state.archiveView,item=displayBottles(old?null:current())[index],fa=item===fulvic;
  const iron=!fa&&(old?index===3:item.items.some(([id])=>[4,10].includes(id)));
  const storage=fa?'期限未验证':item.shelf?'参考 '+esc(item.shelf)+' 个月':'期限待确认';
- $('work').innerHTML=`<div class="formula"><div class="row"><h2>${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="edit()">编辑配方</button>'}</div></div><div class="measures"><div class="volume row"><strong>母液容量</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
+ const {zh,en}=product(item);
+ $('work').innerHTML=`<div class="formula"><div class="row"><h2>${esc(zh)}${en?`<span class="product-en" lang="en">${en}</span>`:''}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="edit()">编辑配方</button>'}</div></div><div class="measures"><div class="volume row"><strong>母液容量</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
 <div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div></div><div id="weights" aria-live="polite"></div>${!old&&!fa?'<details class="foldx"><summary>营养增量与用量估算</summary><div id="calcBox"></div></details>':''}</div>
  <aside class="usage"><h2>配制与使用</h2>${fa?'<div class="volume dose row"><strong>入缸投加</strong><b>0 mL · 停用</b></div>':old?`<div class="volume dose row"><strong>${index>=4?'每 25 L 新水':'单次参考'}</strong><b>${archiveDose()} mL</b></div>`:`<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>`}
 <p class="sub" id="doseNote"></p>
@@ -522,7 +547,7 @@ let old=state.archiveView,t=current(),list=displayBottles(old?null:t);
 let color=i=>list[i]===fulvic?fulvic.color:colors[i%6];
 if(page!==3)updateCredit([selectedId()]);
 $('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${pages[page]}</h1></div></div><div class="actions">${page===0?'':page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':`<button class="primary" onclick="edit(true)">${state.archiveView?"基于 "+esc(current().name)+" 新建":"新建版本"}</button><button onclick="editBlank()">空白新建</button><button onclick="library()">原料库</button>`}</div></div>`;
-if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div><div class="bottles" role="group" aria-label="选瓶，左右方向键或拖动空白处切换">${list.map((b,i)=>`<button aria-label="${esc(b.name)} · ${esc(b.role)}" aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" data-name="${esc(b.name)}">${glass(i,color(i),b)}<span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
+if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div><div class="bottles" role="group" aria-label="选瓶，左右方向键或拖动空白处切换">${list.map((b,i)=>{const {en,zh,title}=product(b);return `<button aria-label="${esc(title)} · ${esc(b.role)}" aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" data-name="${esc(title)}">${glass(i,color(i),b)}<span>${en?`<b lang="en">${en}</b><small>${esc(zh)}</small>`:`<b>${esc(zh)}</b>`}</span></button>`}).join('')}</div>
 </div><section class="work" id="work"></section>`;renderWork();mountOrbit()}
 if(page===1)$('app').innerHTML= $('app').innerHTML+`<div class="grid"><div>${waterCard(true)}<div class="card"><h2>检测记录</h2>${state.water.map((w,i)=>`<div class="list"><div class="row"><strong>${w.date} <small>${esc(w.ver||'')}</small></strong><button class="link" onclick="record(${i})">修改</button></div>${Object.keys(units).filter(k=>w[k]!=null).map(k=>k+' '+w[k]+' '+units[k]).join('　')}</div>`).join('')||'<p class="sp muted">暂无记录</p>'}</div></div><aside class="card"><h2>RO 换水</h2><p class="sp">原水 TDS　${state.ro} ppm</p><p class="tip">按新水实测 GH 补矿，勿以 TDS 推算。</p><button class="link" onclick="mineral()">矿化计算 ${ic('right')}</button></aside></div>`;
 if(page===2)$('app').innerHTML+=`<div class="grid"><div class="card"><h2>本周计划</h2><p class="sub">${esc(t.name)}</p>${weekPlan()}</div><aside>${waterCard()}</aside></div>`;
@@ -629,7 +654,7 @@ ${vs.length>1?`<svg class="chart" viewBox="-5 0 320 84" role="img" aria-label="$
 function record(i=-1){let w=state.water[i]||{};popup('记录水质',`<div class="form">${field('date','检测日期',w.date||today,'date','required max="'+today+'"')}${Object.keys(units).map((k,j)=>field('m'+j,k+' '+units[k],w[k]??'','number','step="any" min="0" max="'+(k==='pH'?14:99999)+'"')).join('')}</div>`,()=>{let x={date:$('date').value,ver:w.ver||(state.archiveView?'V4.1':current().name)};Object.keys(units).forEach((k,j)=>{if($('m'+j).value)x[k]=+$('m'+j).value});if(Object.keys(x).length<3)return $('error').textContent='至少填写一项指标';if(state.water.some((v,j)=>v.date===x.date&&i!==j))return $('error').textContent='当天已有记录，请在水质记录页修改';if(i<0)state.water.push(x);else state.water[i]=x;metric=Object.keys(x)[2];state.water.sort((a,b)=>b.date.localeCompare(a.date));save('已保存到本机预览')})}
 function weekPlan(){return Array.from({length:7},(_,i)=>tasks(day(i-(new Date(today+'T12:00').getDay()+6)%7),true)).join('')}
 function tasks(date,full=false){
-let week=new Date(date+'T12:00').getDay(),b=current().b,arr=b.filter(x=>x.days.includes(week)&&x.d).map(x=>[x.name,dose(x)+' mL']);if(!week)arr.push(['换水维护','按实测 GH']);let count=0;
+let week=new Date(date+'T12:00').getDay(),b=current().b,arr=b.filter(x=>x.days.includes(week)&&x.d).map(x=>[product(x).zh,dose(x)+' mL']);if(!week)arr.push(['换水维护','按实测 GH']);let count=0;
 let list=arr.map(([name,val],i)=>{let id=[state.active,date,i].join('-'),done=state.checks[id];if(done)count++;return `<button class="task ${done?'done':''}" aria-pressed="${!!done}" onclick="state.checks['${id}']=!state.checks['${id}'];save('记录已更新')"><span class="flex"><span class="circle">${done?'✓':''}</span>${esc(name)}</span><span>${val}</span></button>`}).join('');
 return `<section class="${full?'list':'card'}"><div class="row"><h3>${full?date.slice(5)+'　周'+'日一二三四五六'[week]:'今日施肥'}</h3><small class="accent">${count} / ${arr.length} 完成</small></div>${list||'<p class="muted sp">今日无投加</p>'}</section>`}
 let chosen=[],onlyDiff=false;
@@ -670,7 +695,7 @@ if(id===4)weekly[3]+=g*.085;if(id===10)weekly[3]+=g*.11
 }
 let bottles=v?v.b:raw.archive;
 let plan=bottles.map((b,j)=>{
-let [d,days]=v?[b.d,b.days]:archivePlan[j],where=b.name;
+let [d,days]=v?[b.d,b.days]:archivePlan[j],where=product(b,v).zh;
 if(v){b.items.forEach(([id,m])=>add(id,m,where,d*days.length));(b.add||[]).forEach(([n,,m])=>add(n,m,where,0))}
 else b.ingredients.forEach(r=>{
 let id=raw.salts.findIndex(([n])=>r.name.split('（')[0]===n);
@@ -1608,7 +1633,8 @@ const OFF_W = 360;
 
       // Lower micro category label
       ctx.font = `700 28px ${fontStack}`;
-      drawTracked(b.label, w / 2, h * 0.765, 3.2);
+      const words = b.label.split(' ');
+      words.forEach((word,j)=>drawTracked(word,w/2,h*(words.length>1 ? .735+j*.052 : .765),word.length>11 ? 1 : 3.2));
 
       labelTex.needsUpdate = true;
     }
