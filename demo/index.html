@@ -26,54 +26,54 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
 .num,.tnum{font-variant-numeric:tabular-nums lining-nums}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:38px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-height:32px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 textarea{width:100%;line-height:1.5}
-label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 5px;letter-spacing:.02em}
+label{display:block;font-size:11.5px;color:var(--muted);margin:0 0 4px;letter-spacing:.02em}
 a{color:var(--accent)}
 h1,h2,h3{font-weight:650;letter-spacing:.01em;margin:0}
 sub{font-size:.62em}sup{font-size:.62em}
 .en{letter-spacing:.14em;text-transform:uppercase}
-.small{font-size:12.5px;color:var(--muted)}
+.small{font-size:11.5px;color:var(--muted)}
 .faint{color:var(--faint)}
 .err-t{color:var(--err)} .warn-t{color:var(--warn)} .ok-t{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;transition:background .15s,transform .15s;background:var(--surface)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;transition:background .15s,transform .15s;background:var(--surface)}
 .btn:hover{background:var(--surface2);transform:translateY(-1px)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
 .btn.primary:hover{filter:brightness(1.07)}
 .btn.ghost{border-color:transparent;background:transparent}
 .btn.danger{color:var(--err)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.icon-btn{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface);transition:background .15s}
+.icon-btn{width:32px;height:32px;font-size:13px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface);transition:background .15s}
 .icon-btn:hover{background:var(--surface2)}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;transition:all .15s;background:var(--surface)}
 .chip.on{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-weight:550;color:var(--muted);font-size:12px;letter-spacing:.06em;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-weight:550;color:var(--muted);font-size:11px;letter-spacing:.06em;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 tr.diff td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 dialog{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:18px;padding:0;max-width:min(94vw,860px);width:100%;box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(4,12,9,.55);backdrop-filter:blur(3px)}
-.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 0}
-.dlg-body{padding:14px 22px 22px;max-height:min(78dvh,900px);overflow-y:auto}
-.dlg-foot{display:flex;gap:10px;flex-wrap:wrap;padding:0 22px 20px}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 0}
+.dlg-body{padding:10px 18px 16px;max-height:min(80dvh,900px);overflow-y:auto;font-size:13px}
+.dlg-foot{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.field{margin-bottom:12px}
+.field{margin-bottom:9px}
 .field input,.field select{width:100%}
-.hair{border:none;border-top:1px solid var(--line);margin:22px 0}
+.hair{border:none;border-top:1px solid var(--line);margin:16px 0}
 /* header */
 header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line2)}
-.top-in{max-width:var(--maxw);margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
-.wordmark{font-size:15px;font-weight:700;letter-spacing:.22em;white-space:nowrap}
+.top-in{max-width:var(--maxw);margin:0 auto;padding:7px 20px;display:flex;align-items:center;gap:14px}
+.wordmark{font-size:13px;font-weight:700;letter-spacing:.2em;white-space:nowrap}
 .wordmark small{display:block;font-size:10px;font-weight:500;letter-spacing:.3em;color:var(--muted)}
 nav.main{display:flex;gap:4px;margin-left:auto}
-nav.main button{padding:7px 13px;border-radius:999px;font-size:13.5px;color:var(--muted);transition:all .15s}
+nav.main button{padding:5px 11px;border-radius:999px;font-size:12.5px;color:var(--muted);transition:all .15s}
 nav.main button:hover{color:var(--ink)}
 nav.main button.on{color:var(--ink);background:var(--surface2);font-weight:600}
 .top-actions{display:flex;gap:8px;align-items:center}
@@ -83,62 +83,62 @@ nav.main button.on{color:var(--ink);background:var(--surface2);font-weight:600}
 .hero{position:relative;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 30%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 55%,var(--bg) 100%)}
-.hero-in{position:relative;max-width:var(--maxw);margin:0 auto;padding:64px 20px 26px;color:var(--hero-ink)}
+.hero-in{position:relative;max-width:var(--maxw);margin:0 auto;padding:30px 20px 14px;color:var(--hero-ink)}
 :root[data-theme="light"] .hero-in{color:#12241a}
 .hero .kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;opacity:.85}
-.hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.15;margin:10px 0 6px;font-weight:700}
-.hero .sub{font-size:15px;opacity:.88;max-width:640px}
+.hero h1{font-size:clamp(21px,3.2vw,30px);line-height:1.2;margin:6px 0 3px;font-weight:700;letter-spacing:.01em}
+.hero .sub{font-size:12.5px;opacity:.88;max-width:640px}
 .credit{position:absolute;right:20px;bottom:14px;display:flex;align-items:center;gap:9px;font-size:12.5px;opacity:.92}
 .credit .mark{width:30px;height:30px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.08em}
-.hero-stats{display:flex;gap:clamp(18px,4vw,48px);margin-top:30px;flex-wrap:wrap}
-.hstat .v{font-size:clamp(24px,3.4vw,34px);font-weight:650;line-height:1.1}
-.hstat .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-top:2px}
+.hero-stats{display:flex;gap:clamp(14px,3vw,34px);margin-top:14px;flex-wrap:wrap}
+.hstat .v{font-size:clamp(17px,2.2vw,22px);font-weight:650;line-height:1.1}
+.hstat .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin-top:1px}
 .hstat .u{font-size:12px;opacity:.75}
 /* layout */
-main{max-width:var(--maxw);margin:0 auto;padding:8px 20px 90px}
+main{max-width:var(--maxw);margin:0 auto;padding:4px 20px 70px}
 section.view{display:none}
 section.view.on{display:block}
-.sec-head{display:flex;align-items:baseline;gap:14px;margin:34px 0 6px;flex-wrap:wrap}
-.sec-head h2{font-size:21px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:20px 0 4px;flex-wrap:wrap}
+.sec-head h2{font-size:15.5px}
 .sec-head .en{font-size:10.5px;color:var(--faint)}
 .sec-head .sp{flex:1}
-.sec-note{color:var(--muted);font-size:13.5px;max-width:720px;margin:2px 0 14px}
+.sec-note{color:var(--muted);font-size:12px;max-width:720px;margin:1px 0 8px}
 /* bottle stage */
 .stage{position:relative;margin-top:8px}
 .stage-row{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.bottle-card{flex:1 0 128px;max-width:190px;scroll-snap-align:start;text-align:center;padding:6px 4px 10px;border-radius:14px;transition:transform .18s,background .18s;position:relative}
+.bottle-card{flex:1 0 104px;max-width:152px;scroll-snap-align:start;text-align:center;padding:4px 2px 8px;border-radius:12px;transition:transform .18s,background .18s;position:relative}
 .bottle-card:hover{transform:translateY(-3px)}
 .bottle-card.sel{background:var(--surface)}
 .bottle-card.sel::after{content:"";position:absolute;left:22%;right:22%;bottom:4px;height:2px;border-radius:2px;background:var(--accent)}
-.bottle-visual{height:262px;display:flex;align-items:flex-end;justify-content:center}
+.bottle-visual{height:196px;display:flex;align-items:flex-end;justify-content:center}
 .bottle-visual img{height:100%;object-fit:contain;pointer-events:none}
 .bottle-visual canvas{height:100%;aspect-ratio:360/680;touch-action:none;cursor:grab}
 .bottle-visual svg{height:100%}
-.bottle-card .bn{font-size:13.5px;font-weight:600;margin-top:8px;line-height:1.3}
-.bottle-card .bm{font-size:11px;color:var(--muted);letter-spacing:.1em}
+.bottle-card .bn{font-size:12px;font-weight:600;margin-top:5px;line-height:1.25}
+.bottle-card .bm{font-size:10px;color:var(--muted);letter-spacing:.08em}
 .bottle-card .off{opacity:.45}
 .bottle-card .tag{position:absolute;top:8px;right:8px;font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
 .stage-shelf{height:1px;background:var(--line);margin:2px 0 0}
 /* detail */
-.detail{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;margin-top:26px}
-.detail h3{font-size:19px}
-.detail .meta{color:var(--muted);font-size:13px;margin:4px 0 14px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:13.5px;margin:12px 0}
+.detail{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:16px}
+.detail h3{font-size:15px}
+.detail .meta{color:var(--muted);font-size:11.5px;margin:2px 0 9px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:12px;margin:8px 0}
 .kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-.calc-box{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:18px}
-.calc-box h4{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.calc-box{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:13px}
+.calc-box h4{margin:0 0 7px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{padding:6px 13px;font-size:12.5px;color:var(--muted)}
 .seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.stock-note{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:8px}
-.warn-note{background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:8px}
+.stock-note{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:9px;padding:7px 10px;font-size:12px;margin-top:6px}
+.warn-note{background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:9px;padding:7px 10px;font-size:12px;margin-top:6px}
 /* week */
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:12px}
-.day{border-top:2px solid var(--line);padding-top:10px;min-height:110px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+.day{border-top:2px solid var(--line);padding-top:7px;min-height:0}
 .day.today{border-top-color:var(--accent)}
 .day .dn{font-size:12px;color:var(--muted);letter-spacing:.12em}
 .day.today .dn{color:var(--accent);font-weight:700}
-.task{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;padding:7px 6px;border-radius:9px;font-size:13px;transition:background .15s}
+.task{display:flex;gap:6px;align-items:flex-start;width:100%;text-align:left;padding:4px 5px;border-radius:7px;font-size:11.5px;transition:background .15s}
 .task:hover{background:var(--surface)}
 .task .box{flex:none;width:17px;height:17px;border:1.5px solid var(--faint);border-radius:5px;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--accent-ink)}
 .task.done .box{background:var(--accent);border-color:transparent}
@@ -149,14 +149,14 @@ section.view.on{display:block}
 .wform .field{margin:0}
 .spark{width:100%;height:120px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0}
-.recipe-row{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line2)}
+.recipe-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line2);font-size:12.5px}
 .recipe-row .rn{font-weight:600}
 .recipe-row .rm{color:var(--muted);font-size:12.5px}
 .status{font-size:11px;letter-spacing:.08em;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .status.active{color:var(--accent);border-color:var(--accent)}
 .status.candidate{color:var(--warn);border-color:var(--warn)}
 /* editor */
-.ed-bottle{border:1px solid var(--line2);border-radius:var(--radius);padding:16px;margin-bottom:14px;background:var(--surface)}
+.ed-bottle{border:1px solid var(--line2);border-radius:var(--radius);padding:11px 13px;margin-bottom:9px;background:var(--surface)}
 .ed-bottle h4{margin:0;font-size:15px}
 .ed-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 .ed-row select{flex:1;min-width:150px}
@@ -166,10 +166,14 @@ section.view.on{display:block}
 .days-pick button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-size:12px;color:var(--muted)}
 .days-pick button.on{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700}
 input[type=color]{width:44px;height:38px;padding:3px;border-radius:9px}
-.msg{border-radius:10px;padding:10px 12px;font-size:13px;margin:8px 0}
+.msg{border-radius:9px;padding:7px 10px;font-size:12px;margin:6px 0}
 .msg.err{background:color-mix(in srgb,var(--err) 12%,transparent)}
 .msg.warn{background:color-mix(in srgb,var(--warn) 12%,transparent)}
 .msg.ok{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+details.fold{margin-top:8px}
+details.fold>summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none;padding:4px 0}
+details.fold>summary::before{content:"▸ "}
+details.fold[open]>summary::before{content:"▾ "}
 /* 3d dialog */
 dialog#b3d{max-width:min(94vw,720px)}
 #b3dmv{width:100%;height:min(66dvh,600px);background:radial-gradient(120% 90% at 50% 30%,#1d3a2f,#0b1a15)}
@@ -188,9 +192,9 @@ nav.bottom{display:none}
   nav.bottom button{flex:1;padding:7px 2px;font-size:11.5px;color:var(--muted);border-radius:10px}
   nav.bottom button.on{color:var(--ink);background:var(--surface2);font-weight:600}
   main{padding-bottom:110px}
-  .bottle-visual{height:220px}
+  .bottle-visual{height:168px}
   .bottle-card{flex-basis:118px}
-  .hero-in{padding:44px 20px 20px}
+  .hero-in{padding:22px 14px 10px}
   .grid2,.grid3{grid-template-columns:1fr}
   .top-in{padding:10px 14px}
   main{padding-left:14px;padding-right:14px}
@@ -242,12 +246,15 @@ nav.bottom{display:none}
   <!-- 水质 -->
   <section class="view" id="view-water">
     <div class="sec-head"><h2>水质记录</h2><span class="en">Water Log</span></div>
-    <p class="sec-note">记录实测值后，矿化计算与档位提示会按真实数据生成。TDS 只反映总盐量，不能推算 GH、KH、NO₃ 或 PO₄。</p>
-    <form id="waterForm" class="wform"></form>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 10px">
-      <button class="btn primary" id="waterSave" type="button">保存记录</button>
+    <p class="sec-note">TDS 只反映总盐量，不能推算 GH、KH、NO₃ 或 PO₄。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px">
+      <button class="btn" id="waterToggle" type="button">＋ 记录水质</button>
       <button class="btn" id="aiImportBtn" type="button">AI 协作</button>
       <button class="btn" id="waterExport" type="button">导出水质 JSON</button>
+    </div>
+    <div id="waterFormWrap" hidden>
+      <form id="waterForm" class="wform"></form>
+      <button class="btn primary" id="waterSave" type="button" style="margin-bottom:10px">保存记录</button>
     </div>
     <div id="waterHints"></div>
     <div class="sec-head"><h2>趋势</h2><span class="en">Trend</span><span class="sp"></span>
@@ -262,7 +269,7 @@ nav.bottom{display:none}
   <section class="view" id="view-versions">
     <div class="sec-head"><h2>版本管理</h2><span class="en">Versions</span><span class="sp"></span>
       <button class="btn" id="newRecipeBtn2">＋ 新建配方</button></div>
-    <p class="sec-note">启用新版本不会删除历史版本，也不会改动历史水质与打卡记录。勾选两个以上版本可并排比较。</p>
+    <p class="sec-note">勾选两个以上版本可并排比较；启用新版本不影响历史记录。</p>
     <div id="versionList"></div>
     <div class="sec-head"><h2>版本比较</h2><span class="en">Compare</span><span class="sp"></span>
       <label style="margin:0">统一水体 <input type="number" id="cmpBasis" style="width:80px;min-height:32px"> L</label>
@@ -3095,7 +3102,7 @@ function renderHero() {
   $('heroCredit').innerHTML = `<span class="mark">${esc(authorMark(r.author))}</span><span>Formula designed by ${esc(r.author || '—')} · ${esc(r.versionLabel)}</span>`;
   const show = ['NO3','PO4','K','Fe','Mg','Ca'];
   $('heroStats').innerHTML = show.map(sp => `<div class="hstat"><div class="v tnum">${fmt(wk.weekly[sp] ?? 0)}</div><div class="k">${SPECIES_LABEL[sp]} <span class="u">ppm / 周</span></div></div>`).join('');
-  $('recipeNote').textContent = r.rationale || '';
+  $('recipeNote').innerHTML = r.rationale ? `<details class="fold" style="margin-top:0"><summary>设计思路</summary><span>${esc(r.rationale)}</span></details>` : '';
 }
 function renderStage() {
   const r = activeRecipe(); if (!r) return;
@@ -3131,7 +3138,7 @@ function bottleCalcHtml(b, volOverride) {
         <span class="seg"><button id="modeKeep" class="on">保持浓度</button><button id="modeConc">只改定容</button></span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">${[20,50,100,250,500,1000].map(v => `<button class="chip" onclick="setCalcVol(${v})">${v} mL</button>`).join('')}</div>
-      <div class="small" id="calcVolNote">保持浓度：原料按比例换算，投加效果不变。只改定容：原料不变，浓度随之改变。</div>
+      <div class="small" id="calcVolNote">保持浓度＝原料等比换算；只改定容＝浓度随之改变。</div>
       <label style="margin-top:8px"><input type="checkbox" id="calcAdditives" style="min-height:auto"> 计入防腐剂等附带元素来源（如山梨酸钾的钾）</label>
     </div>
     <dl class="kv">
@@ -3167,8 +3174,7 @@ function renderDetail() {
       <div class="meta">${PURPOSE_LABEL[b.purpose]} · 定容 ${b.volumeMl} mL · 基准水量 ${b.doseBasisL} L · ${b.enabled ? '启用中' : '未启用'}</div>
       <div class="tbl-wrap"><table><tr><th>原料</th><th class="r">称量</th><th>配制</th></tr>${itemRows}${addRows}</table></div>
       ${sp.plans.length ? `<div class="stock-note">计量液体积已计入定容：计量液共 ${fmt(sp.stockMl, 2)} mL，补 RO 水至 ${b.volumeMl} mL（约加水 ${fmt(sp.waterMl, 1)} mL）。</div>` : ''}
-      ${b.prep ? `<p class="small" style="margin-top:12px">${esc(b.prep)}</p>` : ''}
-      ${b.storage ? `<p class="small">保存：${esc(b.storage)}</p>` : ''}
+      ${(b.prep || b.storage) ? `<details class="fold"><summary>配制与保存</summary>${b.prep ? `<p class="small" style="margin:4px 0">${esc(b.prep)}</p>` : ''}${b.storage ? `<p class="small" style="margin:2px 0">保存：${esc(b.storage)} · 期限 ${b.shelfMonths} 个月${b.shelfVerified ? '（已验证）' : '（未验证）'}</p>` : ''}</details>` : ''}
       <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
         <button class="btn" onclick="openB3D('${b.id}')">查看 3D</button>
         <button class="btn" onclick="openEditor('${r.id}','${b.id}')">编辑此瓶</button>
@@ -3243,6 +3249,7 @@ function renderWater() {
   $('trendMetric').value = 'tds';
   $('trendMetric').onchange = renderTrend;
   $('waterSave').onclick = saveWater;
+  $('waterToggle').onclick = () => { $('waterFormWrap').hidden = !$('waterFormWrap').hidden; };
   $('aiImportBtn').onclick = () => openAiDialog('paste');
   $('waterExport').onclick = () => download('water-log.json', JSON.stringify({ schemaVersion: 2, entries: USER.water }, null, 1));
   renderWaterTable(); renderTrend(); renderGhBox(); renderWaterHints();
@@ -3271,7 +3278,7 @@ function editWater(id) {
   const w = USER.water.find(x => x.id === id); if (!w) return;
   editingWaterId = id;
   for (const [k] of WATER_FIELDS) $('wf-' + k).value = w[k] ?? '';
-  $('waterSave').textContent = '更新记录'; window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('waterSave').textContent = '更新记录'; $('waterFormWrap').hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function delWater(id) { USER.water = USER.water.filter(x => x.id !== id); saveUser('已删除'); renderWater(); }
 function renderTrend() {
@@ -3762,7 +3769,7 @@ function openEditor(recipeId, focusBottleId) {
   openEditorDraft(draft, recipeId, builtin, focusBottleId);
 }
 function openEditorDraft(draft, originId, builtin, focusBottleId) {
-  ED = { draft, originId, builtin };
+  ED = { draft, originId, builtin, openBottle: focusBottleId ? draft.bottles.findIndex(b => b.id === focusBottleId) : 0 };
   renderEditor();
   if (focusBottleId) setTimeout(() => { const el = document.querySelector(`[data-ed-bottle="${focusBottleId}"]`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
 }
@@ -3773,11 +3780,12 @@ function renderEditor() {
   const d = ED.draft;
   const bottleHtml = d.bottles.map((b, bi) => `
   <div class="ed-bottle" data-ed-bottle="${b.id}">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <h4>${esc(b.nameZh)}</h4><span class="small">${esc(b.elementMark)} · ${PURPOSE_LABEL[b.purpose]}</span><span style="flex:1"></span>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" style="font-weight:600;font-size:13px" onclick="edToggle(${bi})">${ED.openBottle === bi ? '▾' : '▸'} ${esc(b.nameZh)}</button><span class="small">${esc(b.elementMark)} · ${b.volumeMl} mL · ${fmt(b.doseMl, 2)} mL×${b.days.length}/周${b.enabled ? '' : ' · 未启用'}</span><span style="flex:1"></span>
       <button class="btn ghost" onclick="edMove(${bi},-1)">↑</button><button class="btn ghost" onclick="edMove(${bi},1)">↓</button>
       <button class="btn ghost" onclick="edDupBottle(${bi})">复制</button><button class="btn ghost danger" onclick="edDelBottle(${bi})">删除</button>
     </div>
+    <div ${ED.openBottle === bi ? '' : 'hidden'}>
     <div class="grid3" style="margin-top:10px">
       <div class="field"><label>中文名称</label><input data-ed="nameZh" data-bi="${bi}" value="${esc(b.nameZh)}"></div>
       <div class="field"><label>英文名称</label><input data-ed="nameEn" data-bi="${bi}" value="${esc(b.nameEn)}"></div>
@@ -3813,6 +3821,7 @@ function renderEditor() {
     </div>
     <div class="field"><label>配制步骤 / 备注</label><textarea data-ed="prep" data-bi="${bi}" rows="2">${esc(b.prep)}</textarea></div>
     <label style="margin:0"><input type="checkbox" data-ed="shelfVerified" data-bi="${bi}" ${b.shelfVerified ? 'checked' : ''} style="min-height:auto"> 保存期限已验证</label>
+    </div>
   </div>`).join('');
   openDlg(ED.builtin ? '编辑配方（内置模板将另存为你的版本）' : '编辑配方', `
     <div class="grid3">
@@ -3823,8 +3832,9 @@ function renderEditor() {
       <div class="field"><label>适用系统水量 L</label><input id="ed-systemVolumeL" type="number" step="any" value="${d.systemVolumeL}"></div>
       <div class="field"><label>换水量 L</label><input id="ed-wcVolumeL" type="number" step="any" value="${d.wcVolumeL}"></div>
     </div>
+    <details class="fold"><summary>设计思路与变更说明</summary>
     <div class="field"><label>设计思路</label><textarea id="ed-rationale" rows="2">${esc(d.rationale)}</textarea></div>
-    <div class="field"><label>变更说明</label><textarea id="ed-changeNotes" rows="2">${esc(d.changeNotes)}</textarea></div>
+    <div class="field"><label>变更说明</label><textarea id="ed-changeNotes" rows="2">${esc(d.changeNotes)}</textarea></div></details>
     <div id="edPreview"></div>
     ${bottleHtml}
     <button class="btn" onclick="edAddBottle()">＋ 添加分瓶</button>`,
@@ -3863,6 +3873,7 @@ function edPreview() {
     ${v.warns.map(e => `<div class="msg warn">${esc(e)}</div>`).join('')}
     <div class="msg ok">周量预览（${fmt(systemL(), 0)} L）：${SPECIES.filter(sp => wk[sp]).map(sp => `${SPECIES_LABEL[sp]} ${fmt(wk[sp])}`).join(' · ') || '无可计算成分'}</div>`;
 }
+function edToggle(bi) { ED.openBottle = ED.openBottle === bi ? -1 : bi; renderEditor(); }
 function edDay(bi, day) { const b = ED.draft.bottles[bi]; b.days = b.days.includes(day) ? b.days.filter(x => x !== day) : [...b.days, day].sort(); renderEditor(); }
 function edMove(bi, dir) { const bs = ED.draft.bottles; const j = bi + dir; if (j < 0 || j >= bs.length) return; [bs[bi], bs[j]] = [bs[j], bs[bi]]; renderEditor(); }
 function edDupBottle(bi) { const c = JSON.parse(JSON.stringify(ED.draft.bottles[bi])); c.id = uid('b'); c.nameZh += '（副本）'; [...c.items, ...c.additives].forEach(it => it.id = uid('it')); ED.draft.bottles.splice(bi + 1, 0, c); renderEditor(); }
