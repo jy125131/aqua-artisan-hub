@@ -700,7 +700,7 @@
      "labelEn": "MAGNESIUM",
      "volumeMl": 500,
      "doseMl": 19,
-     "doseBasisL": 84,
+     "doseBasisL": 30,
      "days": [
       0
      ],
@@ -745,7 +745,7 @@
      "labelEn": "CALCIUM",
      "volumeMl": 500,
      "doseMl": 19,
-     "doseBasisL": 84,
+     "doseBasisL": 30,
      "days": [
       0
      ],
@@ -1210,7 +1210,7 @@
      "labelEn": "MAGNESIUM",
      "volumeMl": 500,
      "doseMl": 19,
-     "doseBasisL": 84,
+     "doseBasisL": 30,
      "days": [
       0
      ],
@@ -1255,7 +1255,7 @@
      "labelEn": "CALCIUM",
      "volumeMl": 500,
      "doseMl": 19,
-     "doseBasisL": 84,
+     "doseBasisL": 30,
      "days": [
       0
      ],
@@ -1935,7 +1935,7 @@
      "labelEn": "MAGNESIUM",
      "volumeMl": 500,
      "doseMl": 16,
-     "doseBasisL": 75,
+     "doseBasisL": 25,
      "days": [
       0
      ],
@@ -1980,7 +1980,7 @@
      "labelEn": "CALCIUM",
      "volumeMl": 500,
      "doseMl": 16,
-     "doseBasisL": 75,
+     "doseBasisL": 25,
      "days": [
       0
      ],

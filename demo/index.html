@@ -83,7 +83,8 @@ nav.main button.on{color:var(--ink);background:var(--surface2);font-weight:600}
 .hero{position:relative;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 30%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 55%,var(--bg) 100%)}
-.hero-in{position:relative;max-width:var(--maxw);margin:0 auto;padding:30px 20px 14px;color:var(--hero-ink)}
+.hero{height:118px}
+.hero-in{display:none}
 :root[data-theme="light"] .hero-in{color:#12241a}
 .hero .kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;opacity:.85}
 .hero h1{font-size:clamp(21px,3.2vw,30px);line-height:1.2;margin:6px 0 3px;font-weight:700;letter-spacing:.01em}
@@ -106,11 +107,11 @@ section.view.on{display:block}
 /* bottle stage */
 .stage{position:relative;margin-top:8px}
 .stage-row{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.bottle-card{flex:1 0 104px;max-width:152px;scroll-snap-align:start;text-align:center;padding:4px 2px 8px;border-radius:12px;transition:transform .18s,background .18s;position:relative}
+.bottle-card{flex:1 0 110px;max-width:162px;scroll-snap-align:start;text-align:center;padding:4px 2px 8px;border-radius:12px;transition:transform .18s,background .18s;position:relative}
 .bottle-card:hover{transform:translateY(-3px)}
 .bottle-card.sel{background:var(--surface)}
 .bottle-card.sel::after{content:"";position:absolute;left:22%;right:22%;bottom:4px;height:2px;border-radius:2px;background:var(--accent)}
-.bottle-visual{height:196px;display:flex;align-items:flex-end;justify-content:center}
+.bottle-visual{height:212px;display:flex;align-items:flex-end;justify-content:center}
 .bottle-visual img{height:100%;object-fit:contain;pointer-events:none}
 .bottle-visual canvas{height:100%;aspect-ratio:360/680;touch-action:none;cursor:grab}
 .bottle-visual svg{height:100%}
@@ -194,7 +195,7 @@ nav.bottom{display:none}
   main{padding-bottom:110px}
   .bottle-visual{height:168px}
   .bottle-card{flex-basis:118px}
-  .hero-in{padding:22px 14px 10px}
+  .hero{height:82px}
   .grid2,.grid3{grid-template-columns:1fr}
   .top-in{padding:10px 14px}
   main{padding-left:14px;padding-right:14px}
@@ -280,6 +281,7 @@ nav.bottom{display:none}
 
 
 </main>
+<footer style="text-align:center;padding:0 20px 26px"><span class="small" id="footCredit"></span></footer>
 
 <nav class="bottom" id="navBottom"></nav>
 
@@ -998,7 +1000,7 @@ const FALLBACK_DATA = {
      "labelEn": "MAGNESIUM",
      "volumeMl": 500,
      "doseMl": 19,
-     "doseBasisL": 84,
+     "doseBasisL": 30,
      "days": [
       0
      ],
@@ -1043,7 +1045,7 @@ const FALLBACK_DATA = {
      "labelEn": "CALCIUM",
      "volumeMl": 500,
      "doseMl": 19,
-     "doseBasisL": 84,
+     "doseBasisL": 30,
      "days": [
       0
      ],
@@ -1508,7 +1510,7 @@ const FALLBACK_DATA = {
      "labelEn": "MAGNESIUM",
      "volumeMl": 500,
      "doseMl": 19,
-     "doseBasisL": 84,
+     "doseBasisL": 30,
      "days": [
       0
      ],
@@ -1553,7 +1555,7 @@ const FALLBACK_DATA = {
      "labelEn": "CALCIUM",
      "volumeMl": 500,
      "doseMl": 19,
-     "doseBasisL": 84,
+     "doseBasisL": 30,
      "days": [
       0
      ],
@@ -2233,7 +2235,7 @@ const FALLBACK_DATA = {
      "labelEn": "MAGNESIUM",
      "volumeMl": 500,
      "doseMl": 16,
-     "doseBasisL": 75,
+     "doseBasisL": 25,
      "days": [
       0
      ],
@@ -2278,7 +2280,7 @@ const FALLBACK_DATA = {
      "labelEn": "CALCIUM",
      "volumeMl": 500,
      "doseMl": 16,
-     "doseBasisL": 75,
+     "doseBasisL": 25,
      "days": [
       0
      ],
@@ -3095,146 +3097,9 @@ function applyBg() {
 
 /* ===== 渲染：配方页 ===== */
 function renderHero() {
-  const r = activeRecipe(); if (!r) return;
-  const t = tank(); const wk = recipeWeekly(r, ingMap(), t);
-  $('heroTitle').textContent = r.name;
-  $('heroSub').textContent = `${r.versionLabel} · 系统水量 ${fmt(systemL(), 0)} L（缸净 ${t.netVolumeL} L + 滤筒 ${t.filterWaterL || 0} L）· 每周换水 ${t.wcVolumeL} L 全 RO`;
-  $('heroCredit').innerHTML = `<span class="mark">${esc(authorMark(r.author))}</span><span>Formula designed by ${esc(r.author || '—')} · ${esc(r.versionLabel)}</span>`;
-  const show = ['NO3','PO4','K','Fe','Mg','Ca'];
-  $('heroStats').innerHTML = show.map(sp => `<div class="hstat"><div class="v tnum">${fmt(wk.weekly[sp] ?? 0)}</div><div class="k">${SPECIES_LABEL[sp]} <span class="u">ppm / 周</span></div></div>`).join('');
-  $('recipeNote').innerHTML = r.rationale ? `<details class="fold" style="margin-top:0"><summary>设计思路</summary><span>${esc(r.rationale)}</span></details>` : '';
-}
-function renderStage() {
-  const r = activeRecipe(); if (!r) return;
-  if (!r.bottles.some(b => b.id === selBottleId)) selBottleId = (r.bottles.find(b => b.enabled) || r.bottles[0] || {}).id;
-  $('stageRow').innerHTML = r.bottles.map(b => {
-    const a = b3dOf(b);
-    const visual = a ? `<img src="${a.img}" alt="">` : genericBottleSvg(b);
-    return `<button class="bottle-card ${b.id === selBottleId ? 'sel' : ''}" data-bottle="${b.id}" title="单击查看 · 双击 3D">
-      ${b.enabled ? '' : '<span class="tag">未启用</span>'}
-      <div class="bottle-visual ${b.enabled ? '' : 'off'}">${visual}</div>
-      <div class="bn">${esc(b.nameZh)}</div><div class="bm">${esc(b.elementMark)}</div>
-    </button>`;
-  }).join('');
-  document.querySelectorAll('[data-bottle]').forEach(el => {
-    el.addEventListener('click', () => { if (window.__rigSuppress && window.__rigSuppress(el.dataset.bottle)) return; selBottleId = el.dataset.bottle; renderStage(); renderDetail(); });
-    el.addEventListener('dblclick', () => openB3D(el.dataset.bottle));
-  });
-  if (window.__rigMount) window.__rigMount(r.bottles.map(b => ({ id: b.id, el: document.querySelector(`[data-bottle="${b.id}"] .bottle-visual`), data: { key: b.id, name: b.nameZh, role: b.elementMark, label: b.labelEn, color: b.color, fa: b.labelEn === 'FULVIC' } })));
-}
-let calcIncludeAdditives = false;
-function setCalcVol(v) { const el = $('calcVol'); if (el) { el.value = v; el.dispatchEvent(new Event('change')); } }
-function bottleCalcHtml(b, volOverride) {
-  const t = tank(); const m = ingMap();
-  const bb = volOverride ? scaleBottle(b, volOverride) : b;
-  const r = dosePpm(bb, m, t, calcIncludeAdditives); const life = bottleLife(bb, t); const rec = recommendedVolume(bb, t);
-  const perRows = SPECIES.filter(sp => r.per[sp]).map(sp => `<tr><td>${SPECIES_LABEL[sp]}</td><td class="r">${fmt(r.per[sp])}</td><td class="r">${fmt(r.weekly[sp])}</td></tr>`).join('') +
-    (r.per.K ? `<tr><td class="faint">K₂O 等效</td><td class="r faint">${fmt(r.per.K * 94.196 / 78.196)}</td><td class="r faint">${fmt(r.weekly.K * 94.196 / 78.196)}</td></tr>` : '');
-  return `<div class="calc-box">
-    <h4>自动计算</h4>
-    <div class="field"><label>配制定容（mL）</label>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <input type="number" id="calcVol" value="${bb.volumeMl}" min="10" step="10" style="width:110px">
-        <span class="seg"><button id="modeKeep" class="on">保持浓度</button><button id="modeConc">只改定容</button></span>
-      </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">${[20,50,100,250,500,1000].map(v => `<button class="chip" onclick="setCalcVol(${v})">${v} mL</button>`).join('')}</div>
-      <div class="small" id="calcVolNote">保持浓度＝原料等比换算；只改定容＝浓度随之改变。</div>
-      <label style="margin-top:8px"><input type="checkbox" id="calcAdditives" style="min-height:auto"> 计入防腐剂等附带元素来源（如山梨酸钾的钾）</label>
-    </div>
-    <dl class="kv">
-      <dt>单次投加（当前系统）</dt><dd>${fmt(r.effDose, 2)} mL</dd>
-      <dt>投加日</dt><dd>${b.days.length ? b.days.slice().sort().map(d => DAY_SHORT[d]).join('、') : '—'}</dd>
-      ${life ? `<dt>整瓶可用</dt><dd>约 ${life.doses} 次 · ${fmt(life.weeks, 1)} 周</dd>` : ''}
-      ${life ? `<dt>保存期限匹配</dt><dd class="${life.shelfOk ? 'ok-t' : 'warn-t'}">${life.shelfOk ? '匹配' : '超出保存期'}（${b.shelfMonths} 个月${b.shelfVerified ? '' : '，未验证'}）</dd>` : ''}
-      ${rec ? `<dt>推荐定容（约 10 周）</dt><dd>${rec.pick} mL</dd>` : ''}
-    </dl>
-    ${perRows ? `<table><tr><th>成分</th><th class="r">单次 mg/L</th><th class="r">每周 mg/L</th></tr>${perRows}</table>` : '<p class="small">该瓶无可计算的营养成分。</p>'}
-    ${r.unknown.length ? `<div class="warn-note">含无法计算的原料（${r.unknown.map(id => esc((m[id] || {}).nameZh || id)).join('、')}），上表未计入其成分。</div>` : ''}
-  </div>`;
-}
-function renderDetail() {
-  const r = activeRecipe(); const b = r && r.bottles.find(x => x.id === selBottleId);
-  if (!b) { $('bottleDetail').innerHTML = ''; return; }
-  const m = ingMap(); const t = tank();
-  const sp = stockPlan(b, r.stocks);
-  const itemRows = b.items.map(it => {
-    const g = m[it.ingredientId] || {};
-    const plan = sp.plans.find(p => p.itemId === it.id);
-    return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')}</div></td>
-      <td class="r">${fmtW(it.amount, it.unit)}</td>
-      <td class="small">${plan ? `计量液：${fmt(plan.stockGrams, 3)} g 定容 ${plan.stockVolMl} mL（${fmt(plan.concMgMl, 2)} mg/mL），吸取 ${fmt(plan.pipetteMl, 2)} mL` : esc(it.method || '')}</td></tr>`;
-  }).join('');
-  const addRows = b.additives.map(it => {
-    const g = m[it.ingredientId] || {};
-    return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')} · ${esc(g.purpose || '添加剂')}</div></td><td class="r">${fmtW(it.amount, it.unit)}</td><td class="small">${esc(it.method || '')}</td></tr>`;
-  }).join('');
-  $('bottleDetail').innerHTML = `
-    <div>
-      <h3>${esc(b.nameZh)} <span class="small">${esc(b.elementMark)}</span></h3>
-      <div class="meta">${PURPOSE_LABEL[b.purpose]} · 定容 ${b.volumeMl} mL · 基准水量 ${b.doseBasisL} L · ${b.enabled ? '启用中' : '未启用'}</div>
-      <div class="tbl-wrap"><table><tr><th>原料</th><th class="r">称量</th><th>配制</th></tr>${itemRows}${addRows}</table></div>
-      ${sp.plans.length ? `<div class="stock-note">计量液体积已计入定容：计量液共 ${fmt(sp.stockMl, 2)} mL，补 RO 水至 ${b.volumeMl} mL（约加水 ${fmt(sp.waterMl, 1)} mL）。</div>` : ''}
-      ${(b.prep || b.storage) ? `<details class="fold"><summary>配制与保存</summary>${b.prep ? `<p class="small" style="margin:4px 0">${esc(b.prep)}</p>` : ''}${b.storage ? `<p class="small" style="margin:2px 0">保存：${esc(b.storage)} · 期限 ${b.shelfMonths} 个月${b.shelfVerified ? '（已验证）' : '（未验证）'}</p>` : ''}</details>` : ''}
-      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-        <button class="btn" onclick="openB3D('${b.id}')">查看 3D</button>
-        <button class="btn" onclick="openEditor('${r.id}','${b.id}')">编辑此瓶</button>
-      </div>
-    </div>
-    <div id="calcWrap">${bottleCalcHtml(b)}</div>`;
-  const volInput = $('calcVol'); let keepConc = true;
-  const refresh = () => {
-    const v = Math.max(10, Number(volInput.value) || b.volumeMl);
-    const eff = keepConc ? scaleBottle(b, v) : { ...b, volumeMl: v };
-    $('calcWrap').innerHTML = bottleCalcHtml(b, keepConc ? v : null);
-    if (!keepConc) $('calcWrap').innerHTML = bottleCalcHtml(eff);
-    bindCalc(b, keepConc);
-    // 称量表同步
-    if (keepConc) renderDetailKeepVol(b, v);
-  };
-  function bindCalc(bb, kc) {
-    const vi = $('calcVol'); if (!vi) return;
-    vi.value = volInput.value;
-    $('modeKeep').classList.toggle('on', kc); $('modeConc').classList.toggle('on', !kc);
-    $('modeKeep').onclick = () => { keepConc = true; refresh(); };
-    $('modeConc').onclick = () => { keepConc = false; refresh(); };
-    const ca = $('calcAdditives'); if (ca) { ca.checked = calcIncludeAdditives; ca.onchange = () => { calcIncludeAdditives = ca.checked; refresh(); }; }
-    vi.onchange = refresh;
-  }
-  bindCalc(b, true);
-}
-function renderDetailKeepVol(b, v) {
-  const eff = scaleBottle(b, v); const m = ingMap();
-  const rows = eff.items.map(it => { const g = m[it.ingredientId] || {}; return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')}</div></td><td class="r">${fmtW(it.amount, it.unit)}</td><td class="small">${esc(it.method || '')}</td></tr>`; }).join('');
-  const addRows = eff.additives.map(it => { const g = m[it.ingredientId] || {}; return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')} · ${esc(g.purpose || '添加剂')}</div></td><td class="r">${fmtW(it.amount, it.unit)}</td><td class="small">${esc(it.method || '')}</td></tr>`; }).join('');
-  const tbl = document.querySelector('#bottleDetail table'); if (tbl) tbl.innerHTML = `<tr><th>原料</th><th class="r">称量（${v} mL 定容）</th><th>配制</th></tr>` + rows + addRows;
-}
-function weekDates() {
-  const now = new Date(); const dow = now.getDay();
-  const mon = new Date(now); mon.setDate(now.getDate() - ((dow + 6) % 7));
-  return Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
-}
-const dateStr = d => d.toLocaleDateString('sv-SE');
-function renderWeek() {
-  const r = activeRecipe(); if (!r) return;
-  const t = tank(); const dates = weekDates(); const today = dateStr(new Date());
-  $('weekLabel').textContent = `${dateStr(dates[0])} — ${dateStr(dates[6])}`;
-  $('weekGrid').innerHTML = dates.map(d => {
-    const wd = d.getDay(); const ds = dateStr(d);
-    const tasks = r.bottles.filter(b => b.enabled && b.days.includes(wd) && b.doseMl > 0).map(b => {
-      const key = `${r.id}|${ds}|${b.id}`; const done = !!USER.checks[key];
-      return `<button class="task ${done ? 'done' : ''}" data-check="${esc(key)}"><span class="box">${done ? '✓' : ''}</span><span class="tt">${esc(b.nameZh)}</span><span class="amt">${fmt(effDoseMl(b, t), 2)} mL</span></button>`;
-    });
-    if (wd === 0) {
-      const key = `${r.id}|${ds}|wc`; const done = !!USER.checks[key];
-      tasks.push(`<button class="task ${done ? 'done' : ''}" data-check="${esc(key)}"><span class="box">${done ? '✓' : ''}</span><span class="tt">换水 ${t.wcVolumeL} L + 矿化</span></button>`);
-    }
-    return `<div class="day ${ds === today ? 'today' : ''}"><div class="dn">${DAY_NAMES[wd]} ${ds.slice(5)}</div>${tasks.join('') || '<div class="small faint" style="padding:6px">休息</div>'}</div>`;
-  }).join('');
-  document.querySelectorAll('[data-check]').forEach(el => el.onclick = () => {
-    const k = el.dataset.check;
-    if (USER.checks[k]) delete USER.checks[k]; else USER.checks[k] = new Date().toISOString();
-    saveUser(); renderWeek();
-  });
+  const r = activeRecipe();
+  applyBg();
+  $('footCredit').textContent = `Formula designed by ${r.author} · ${r.versionLabel}`;
 }
 function renderRecipe() { renderHero(); renderStage(); renderDetail(); renderWeek(); }
 </script>
@@ -3559,7 +3424,7 @@ async function demoSync() {
   if (conflicts.length) showConflicts(conflicts, merged, finish); else finish(merged);
 }
 function demoRemoteEdit() {
-  const remote = JSON.parse(localStorage.getItem(LS_REMOTE) || 'null') || syncPayload();
+  const remote = JSON.parse(localStorage.getItem(LS_REMOTE) || 'null') || JSON.parse(JSON.stringify(syncPayload()));
   remote.water = [{ id: uid('w'), date: dateStr(new Date()), tds: 128, ec: null, gh: 2.1, kh: 0, ph: 6.4, no3: 4, po4: 1.8, fe: null, temp: 24.5, wcL: 30, note: '另一台设备录入' }, ...(remote.water || [])];
   const r0 = (remote.recipes || [])[0] || (USER.recipes[0] && JSON.parse(JSON.stringify(USER.recipes[0])));
   if (r0) { r0.changeNotes = (r0.changeNotes || '') + '（另一台设备修改）'; if (!remote.recipes.length) remote.recipes = [r0]; }
