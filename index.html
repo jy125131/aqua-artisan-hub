@@ -206,17 +206,17 @@ body,.brand,.bottle .role,em,.ingredients td:nth-child(2),.ingredients small,.wo
 .bottle-wrap{display:flex;align-items:center;justify-content:center;width:100%}
 .bottle-canvas{height:100%;aspect-ratio:360/680;display:block;touch-action:none}
 
-.bottle-wrap{width:30%;max-width:76px;height:auto}
-.bottle-wrap{width:auto;height:clamp(190px,min(19vw,26vh),288px);max-width:none}
-.bottle-wrap{height:24vw}
-.bottle-wrap{height:37vw;width:100%}
+.bottle-wrap{width:30%;max-width:98.8px;height:auto}
+.bottle-wrap{width:auto;height:clamp(247px,min(24.7vw,33.8vh),374.4px);max-width:none}
+.bottle-wrap{height:31.2vw}
+.bottle-wrap{height:48.1vw;width:100%}
 
-.habitat .bottle-wrap{height:clamp(136px,18vh,180px);margin-bottom:4px}
-.habitat .bottle-wrap{height:clamp(116px,17.5vh,144px)}
-.habitat .bottle-wrap{height:clamp(130px,20vw,162px)}
-.habitat .bottle-wrap{height:clamp(98px,29vw,128px);margin-bottom:2px}
-.ai-set .bottle-wrap{height:90px}
-.archive .bottle-wrap{height:92px}
+.habitat .bottle-wrap{height:clamp(176.8px,23.4vh,234px);margin-bottom:5.2px}
+.habitat .bottle-wrap{height:clamp(150.8px,22.8vh,187.2px)}
+.habitat .bottle-wrap{height:clamp(169px,26vw,210.6px)}
+.habitat .bottle-wrap{height:clamp(127.4px,37.7vw,166.4px);margin-bottom:2.6px}
+.ai-set .bottle-wrap{height:117px}
+.archive .bottle-wrap{height:119.6px}
 </style>
 <header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="鱼缸设置" title="鱼缸设置" onclick="settings()"></button></div></div></header>
 <main><div id="app"></div><footer><div>数据保存在本机，可通过设置同步至私有仓库</div></footer><div class="credit" id="credit" aria-live="polite"></div></main>
@@ -1279,7 +1279,7 @@ const OFF_W = 360;
         scene = new THREE.Scene();
 
         camera = new THREE.PerspectiveCamera(24, OFF_W / OFF_H, 0.1, 40);
-        camera.position.set(0, 1.36, 9.8);
+        camera.position.set(0, 1.30, 8.8);
         camera.lookAt(0, 0.35, 0);
 
         const hemi = new THREE.HemisphereLight(0xf6fffc, 0x0d2a24, 0.78);
