@@ -88,7 +88,7 @@ nav.main button.on{color:var(--ink);background:var(--surface2);font-weight:600}
 .hero .kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;opacity:.85}
 .hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.15;margin:10px 0 6px;font-weight:700}
 .hero .sub{font-size:15px;opacity:.88;max-width:640px}
-.credit{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px}
+.credit{position:absolute;right:20px;bottom:14px;display:flex;align-items:center;gap:9px;font-size:12.5px;opacity:.92}
 .credit .mark{width:30px;height:30px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.08em}
 .hero-stats{display:flex;gap:clamp(18px,4vw,48px);margin-top:30px;flex-wrap:wrap}
 .hstat .v{font-size:clamp(24px,3.4vw,34px);font-weight:650;line-height:1.1}
@@ -204,6 +204,9 @@ nav.bottom{display:none}
     <div class="wordmark">AQUA ARTISAN<small>水草液肥配方</small></div>
     <nav class="main" id="navMain"></nav>
     <div class="top-actions">
+      <button class="btn" id="aiBtn" title="AI 协作：复制生成要求 / 粘贴导入">AI 协作</button>
+      <button class="icon-btn" id="ingBtn" title="原料库" aria-label="原料库">⚗</button>
+      <button class="icon-btn" id="setBtn" title="鱼缸与数据设置" aria-label="设置">⚙</button>
       <button class="icon-btn" id="syncBtn" title="跨设备同步" aria-label="跨设备同步"><span class="sync-dot" id="syncDot"></span></button>
       <button class="icon-btn" id="themeBtn" title="切换深浅模式" aria-label="切换深浅模式">◐</button>
     </div>
@@ -243,7 +246,7 @@ nav.bottom{display:none}
     <form id="waterForm" class="wform"></form>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 10px">
       <button class="btn primary" id="waterSave" type="button">保存记录</button>
-      <button class="btn" id="aiImportBtn" type="button">粘贴 AI 配方</button>
+      <button class="btn" id="aiImportBtn" type="button">AI 协作</button>
       <button class="btn" id="waterExport" type="button">导出水质 JSON</button>
     </div>
     <div id="waterHints"></div>
@@ -268,32 +271,7 @@ nav.bottom{display:none}
     <div id="compareBox"><p class="small">在上方勾选至少两个版本后，这里会生成统一基准的比较表。</p></div>
   </section>
 
-  <!-- 原料库 -->
-  <section class="view" id="view-ingredients">
-    <div class="sec-head"><h2>原料库</h2><span class="en">Ingredients</span><span class="sp"></span>
-      <button class="btn" id="newIngBtn">＋ 新增原料</button></div>
-    <p class="sec-note">有效含量按原料实际标签维护；未知成分的原料会标注「无法计算」，计算器不会擅自推算。</p>
-    <div class="tbl-wrap"><table id="ingTable"></table></div>
-  </section>
 
-  <!-- 设置 -->
-  <section class="view" id="view-settings">
-    <div class="sec-head"><h2>鱼缸与数据</h2><span class="en">Tank &amp; Data</span></div>
-    <div class="detail" style="margin-top:6px">
-      <div>
-        <h3 style="font-size:16px;margin-bottom:12px">鱼缸资料</h3>
-        <div id="tankForm"></div>
-        <button class="btn primary" id="tankSave">保存鱼缸资料</button>
-      </div>
-      <div>
-        <h3 style="font-size:16px;margin-bottom:12px">同步与备份</h3>
-        <div id="syncPanel"></div>
-        <hr class="hair">
-        <h3 style="font-size:16px;margin-bottom:12px">背景照片</h3>
-        <div id="bgPanel"></div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <nav class="bottom" id="navBottom"></nav>
@@ -371,6 +349,7 @@ const FALLBACK_DATA = {
   },
   {
    "id": "ing-kcl",
+   "owned": false,
    "nameZh": "氯化钾",
    "nameEn": "Potassium chloride",
    "formula": "KCl",
@@ -406,6 +385,7 @@ const FALLBACK_DATA = {
   },
   {
    "id": "ing-cacl2-2h2o",
+   "owned": false,
    "nameZh": "二水氯化钙",
    "nameEn": "Calcium chloride dihydrate",
    "formula": "CaCl2·2H2O",
@@ -442,6 +422,7 @@ const FALLBACK_DATA = {
   },
   {
    "id": "ing-idha-fe",
+   "owned": false,
    "nameZh": "IDHA 螯合铁",
    "nameEn": "Fe-IDHA",
    "formula": "IDHA-Fe",
@@ -527,12 +508,14 @@ const FALLBACK_DATA = {
    "formula": "C6H7KO2",
    "hydrate": "—",
    "purityPct": 100,
-   "fractions": {},
+   "fractions": {
+    "K": 0.2603
+   },
    "calculable": true,
    "unit": "g",
    "purpose": "防腐剂（E202）",
    "restrictions": [],
-   "note": "防腐剂，不计营养元素；需酸性环境激活"
+   "note": "防腐剂；其钾为附带来源，默认不计入营养增量，可在计算器中勾选计入；需酸性环境激活"
   },
   {
    "id": "ing-citric",
@@ -566,6 +549,7 @@ const FALLBACK_DATA = {
   },
   {
    "id": "ing-k2hpo4",
+   "owned": false,
    "nameZh": "磷酸氢二钾",
    "nameEn": "Dipotassium phosphate",
    "formula": "K2HPO4",
@@ -586,6 +570,7 @@ const FALLBACK_DATA = {
   },
   {
    "id": "ing-cuso4-5h2o",
+   "owned": false,
    "nameZh": "五水硫酸铜",
    "nameEn": "Copper sulfate pentahydrate",
    "formula": "CuSO4·5H2O",
@@ -2426,15 +2411,16 @@ const SPECIES_LABEL = {NO3:'NO₃',N:'N',PO4:'PO₄',P:'P',K:'K',Fe:'Fe',Mn:'Mn'
 const uid = p => (p||'id') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 const toGrams = (amount, unit) => unit === 'mg' ? amount/1000 : unit === 'kg' ? amount*1000 : amount;
 const round = (n, d=3) => { const k = 10**d; return Math.round(n*k)/k; };
+function fmtW(amount, unit) { if (unit === 'mg') return fmt(amount, 2) + ' mg'; return (amount >= 100 ? amount.toFixed(1) : amount.toFixed(3)) + ' g'; }
 function fmt(n, d) {
   if (n === null || n === undefined || !isFinite(n)) return '—';
   if (d === undefined) d = Math.abs(n) >= 100 ? 1 : Math.abs(n) >= 10 ? 2 : Math.abs(n) >= 1 ? 2 : Math.abs(n) >= 0.1 ? 3 : 4;
   return Number(n.toFixed(d)).toString();
 }
 /* 每毫升母液含有的有效元素 mg/mL；无法计算的原料单列 */
-function elemPerMl(bottle, ingMap) {
+function elemPerMl(bottle, ingMap, includeAdditives = false) {
   const out = {}; const unknown = [];
-  for (const it of bottle.items) {
+  for (const it of includeAdditives ? [...bottle.items, ...bottle.additives] : bottle.items) {
     const g = ingMap[it.ingredientId];
     if (!g) { unknown.push(it.ingredientId); continue; }
     if (!g.calculable) { unknown.push(g.id); continue; }
@@ -2449,19 +2435,19 @@ function effDoseMl(bottle, tank) {
   if (bottle.purpose === 'remin') return bottle.doseMl * (tank.wcVolumeL / (bottle.doseBasisL || tank.wcVolumeL));
   return bottle.doseMl * (sysL / (bottle.doseBasisL || sysL));
 }
-function dosePpm(bottle, ingMap, tank) {
+function dosePpm(bottle, ingMap, tank, includeAdditives = false) {
   const sysL = tank.netVolumeL + (tank.filterWaterL || 0);
-  const { values, unknown } = elemPerMl(bottle, ingMap);
+  const { values, unknown } = elemPerMl(bottle, ingMap, includeAdditives);
   const dose = effDoseMl(bottle, tank);
   const per = {}, weekly = {};
   for (const [sp, v] of Object.entries(values)) { per[sp] = v * dose / sysL; weekly[sp] = per[sp] * bottle.days.length; }
   return { per, weekly, unknown, effDose: dose };
 }
-function recipeWeekly(recipe, ingMap, tank) {
+function recipeWeekly(recipe, ingMap, tank, includeAdditives = false) {
   const tot = {}; const unknown = new Set();
   for (const b of recipe.bottles) {
     if (!b.enabled || b.purpose === 'reserve' || b.purpose === 'trial') continue;
-    const r = dosePpm(b, ingMap, tank);
+    const r = dosePpm(b, ingMap, tank, includeAdditives);
     for (const [sp, v] of Object.entries(r.weekly)) tot[sp] = (tot[sp] || 0) + v;
     r.unknown.forEach(u => unknown.add(u));
   }
@@ -2492,18 +2478,20 @@ function scaleBottle(bottle, newVolumeMl) {
   return b;
 }
 /* 微量原料计量液方案：<0.10 g 自动生成，计量液体积计入定容 */
-function stockPlan(bottle) {
+function stockPlan(bottle, stocks) {
   const plans = []; let stockMl = 0;
   for (const it of bottle.items) {
     const g = toGrams(it.amount, it.unit);
     if (g >= 0.1) continue;
     const needMg = g * 1000;
+    const defined = (stocks || []).find(st => st.materialId === it.ingredientId && st.targetBottleId === bottle.id);
     const concs = [0.1, 0.2, 0.5, 1, 2, 5, 10];
     let conc = concs.find(c => needMg / c <= 10 && needMg / c >= 0.5) || concs[concs.length - 1];
     if (needMg / conc > 10) conc = needMg / 10;
+    let stockVol = conc * 100 / 1000 >= 0.1 ? 100 : 10;
+    let stockGrams = conc * stockVol / 1000;
+    if (defined && defined.volumeMl > 0) { conc = defined.grams * 1000 / defined.volumeMl; stockVol = defined.volumeMl; stockGrams = defined.grams; }
     const pipette = needMg / conc;
-    const stockVol = conc * 100 / 1000 >= 0.1 ? 100 : 10;
-    const stockGrams = conc * stockVol / 1000;
     plans.push({ itemId: it.id, ingredientId: it.ingredientId, needMg, concMgMl: conc, pipetteMl: pipette, stockGrams, stockVolMl: stockVol });
     stockMl += pipette;
   }
@@ -2744,6 +2732,247 @@ function resolveConflict(merged, conflict, choice) {
   }
   return merged;
 }
+
+/* ===== AAR 1.0 交换协议 ===== */
+const ATOMIC = { H:1.008, C:12.011, N:14.007, O:15.999, Na:22.990, Mg:24.305, P:30.974, S:32.06, Cl:35.45, K:39.098, Ca:40.078, Mn:54.938, Fe:55.845, Zn:65.38, Mo:95.95, B:10.81, Cu:63.546 };
+function parseFormulaCounts(formula) {
+  let f = String(formula || '').replace(/·/g, '.').replace(/\s+/g, '');
+  if (!f || /[^A-Za-z0-9.()]/.test(f)) return null;
+  const counts = {};
+  function addGroup(str, mult) {
+    let i = 0;
+    while (i < str.length) {
+      if (str[i] === '(') {
+        let depth = 1, j = i + 1;
+        while (j < str.length && depth) { if (str[j] === '(') depth++; if (str[j] === ')') depth--; j++; }
+        if (depth) return false;
+        const inner = str.slice(i + 1, j - 1);
+        let num = ''; while (j < str.length && /\d/.test(str[j])) num += str[j++];
+        if (!addGroup(inner, mult * (num ? +num : 1))) return false;
+        i = j;
+      } else if (/[A-Z]/.test(str[i])) {
+        let el = str[i++]; if (i < str.length && /[a-z]/.test(str[i])) el += str[i++];
+        let num = ''; while (i < str.length && /\d/.test(str[i])) num += str[i++];
+        if (!ATOMIC[el]) return false;
+        counts[el] = (counts[el] || 0) + (num ? +num : 1) * mult;
+      } else return false;
+    }
+    return true;
+  }
+  for (const part of f.split('.')) {
+    const m = part.match(/^(\d*)(.*)$/);
+    if (!m[2] || !addGroup(m[2], m[1] ? +m[1] : 1)) return null;
+  }
+  return counts;
+}
+function fractionsFromFormula(formula) {
+  const c = parseFormulaCounts(formula);
+  if (!c) return null;
+  let M = 0; for (const [el, n] of Object.entries(c)) M += ATOMIC[el] * n;
+  const fr = {};
+  const direct = { N:'N', P:'P', K:'K', Fe:'Fe', Mn:'Mn', B:'B', Zn:'Zn', Mo:'Mo', Ca:'Ca', Mg:'Mg', Cl:'Cl', Cu:'Cu' };
+  for (const [el, sp] of Object.entries(direct)) if (c[el]) fr[sp] = ATOMIC[el] * c[el] / M;
+  const norm = String(formula).replace(/·/g, '.');
+  if (c.N && /NO3/.test(norm)) fr.NO3 = fr.N * 62.005 / 14.007;
+  if (c.P && /PO4/.test(norm)) fr.PO4 = fr.P * 94.971 / 30.974;
+  return fr;
+}
+function stripFences(text) {
+  let t = String(text || '').trim();
+  const m = t.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if (m) t = m[1].trim();
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a > 0 || (b >= 0 && b < t.length - 1)) t = t.slice(a, b + 1);
+  return t;
+}
+/* AAR -> 内部配方，含四层校验。返回 {recipe, newIngs, errors:{block:[], draftOnly:[], notes:[]}} */
+function aarToRecipe(text, ingMap) {
+  const errors = { block: [], draftOnly: [], notes: [] };
+  let data;
+  try { data = JSON.parse(stripFences(text)); } catch (e) { errors.block.push('JSON 解析失败：' + e.message); return { errors }; }
+  if (data.schema !== 'aqua-artisan-recipe') errors.block.push('schema 必须为 "aqua-artisan-recipe"');
+  if (!/^1\./.test(String(data.schemaVersion || ''))) errors.block.push('不支持的 schemaVersion：' + data.schemaVersion);
+  const R = data.recipe || {};
+  for (const k of ['name', 'version', 'author']) if (!R[k]) errors.block.push('recipe 缺少必填字段 ' + k);
+  if (!Array.isArray(data.materials) || !data.materials.length) errors.block.push('materials 缺失或为空');
+  if (!Array.isArray(data.bottles) || !data.bottles.length) errors.block.push('bottles 缺失或为空');
+  if (errors.block.length) return { errors };
+  const matIds = new Set();
+  for (const mt of data.materials) {
+    if (!mt.id || matIds.has(mt.id)) errors.block.push('原料 ID 缺失或重复：' + (mt.id || '(空)'));
+    matIds.add(mt.id);
+    if (!mt.name) errors.block.push(`原料 ${mt.id} 缺少名称`);
+  }
+  const bottleIds = new Set();
+  for (const b of data.bottles) {
+    if (!b.id || bottleIds.has(b.id)) errors.block.push('分瓶 ID 缺失或重复：' + (b.id || '(空)'));
+    bottleIds.add(b.id);
+    if (!(Number(b.volumeMl) > 0)) errors.block.push(`分瓶 ${b.id} 定容体积非法`);
+    if (!b.grams || typeof b.grams !== 'object') errors.block.push(`分瓶 ${b.id} 缺少 grams`);
+    else for (const [mid, g] of Object.entries(b.grams)) {
+      if (!matIds.has(mid)) errors.block.push(`分瓶 ${b.id} 引用了不存在的原料 ${mid}`);
+      if (typeof g !== 'number' || !isFinite(g) || g < 0) errors.block.push(`分瓶 ${b.id} 原料 ${mid} 用量非法（必须为非负数字）`);
+      else if (g === 0) errors.notes.push(`分瓶 ${b.id} 原料 ${mid} 用量为 0，已忽略`);
+    }
+    for (const d of b.days || []) if (!Number.isInteger(d) || d < 1 || d > 7) errors.block.push(`分瓶 ${b.id} 星期值非法：${d}（应为 1–7）`);
+  }
+  for (const t of data.tiers || []) for (const bid of Object.keys(t.doseMl || {})) if (!bottleIds.has(bid)) errors.block.push(`档位 ${t.id} 引用了不存在的分瓶 ${bid}`);
+  for (const st of data.stocks || []) {
+    if (!matIds.has(st.materialId)) errors.block.push(`计量液 ${st.id} 引用了不存在的原料 ${st.materialId}`);
+    if (!bottleIds.has(st.targetBottleId)) errors.block.push(`计量液 ${st.id} 引用了不存在的分瓶 ${st.targetBottleId}`);
+    if (!(Number(st.grams) > 0) || !(Number(st.volumeMl) > 0)) errors.block.push(`计量液 ${st.id} 参数非法`);
+  }
+  if (errors.block.length) return { errors };
+  // 原料匹配：先按化学式/名称匹配本地库，否则按 assayPct 或化学式理论值新建
+  const byFormula = {}, byName = {};
+  for (const g of Object.values(ingMap)) { byFormula[normFormula(g.formula)] = g; byName[g.nameZh] = g; }
+  const newIngs = []; const matToIng = {};
+  for (const mt of data.materials) {
+    const hit = byFormula[normFormula(mt.formula)] || byName[mt.name];
+    if (hit) {
+      matToIng[mt.id] = hit.id;
+      if (mt.assayPct) for (const [sp, pct] of Object.entries(mt.assayPct)) {
+        const local = (hit.fractions || {})[sp];
+        if (local !== undefined && Math.abs(local * 100 - pct) > 0.6) errors.draftOnly.push(`原料 ${mt.name} 的 ${sp} 含量（${pct}%）与本地原料库（${round(local * 100, 2)}%）不一致，请确认以哪边为准`);
+      }
+      continue;
+    }
+    let fractions = null, calculable = true;
+    if (mt.assayPct) { fractions = {}; for (const [sp, pct] of Object.entries(mt.assayPct)) fractions[sp] = pct / 100; }
+    else { fractions = fractionsFromFormula(mt.formula); if (fractions) errors.notes.push(`原料 ${mt.name} 未提供有效含量，已按化学式理论纯度计算（假设）`); }
+    if (!fractions) { calculable = false; fractions = {}; errors.draftOnly.push(`原料 ${mt.name} 无法识别且无有效含量，已标记为无法计算`); }
+    const nid = uid('ing');
+    newIngs.push({ id: nid, nameZh: mt.name, nameEn: mt.englishName || '', formula: mt.formula || '', hydrate: '', purityPct: 100, fractions, calculable, unit: 'g', purpose: mt.purpose || 'AI 导入', restrictions: [], owned: false, note: '由 AAR 导入新建，请在原料库确认含量与库存' });
+    matToIng[mt.id] = nid;
+  }
+  const m2 = { ...ingMap }; newIngs.forEach(g => m2[g.id] = g);
+  const ADD = new Set(['ing-sorbate', 'ing-citric']);
+  const defaultTier = (data.tiers || []).find(t => t.id === R.defaultTierId) || (data.tiers || [])[0];
+  const sysL = (data.reference && data.reference.systemL) || 84;
+  const bottles = data.bottles.map(b => {
+    const bid = uid('b'); const items = [], additives = [];
+    for (const [mid, g] of Object.entries(b.grams)) {
+      if (g === 0) continue;
+      const rec = { id: uid('it'), ingredientId: matToIng[mid], amount: g, unit: 'g', method: '' };
+      (ADD.has(rec.ingredientId) ? additives : items).push(rec);
+    }
+    const label = Array.isArray(b.label) ? b.label.join(' · ') : '';
+    const dose = defaultTier && defaultTier.doseMl ? Number(defaultTier.doseMl[b.id] || 0) : 0;
+    return {
+      id: bid, aarId: b.id, nameZh: b.name || b.id, nameEn: b.englishName || '', color: b.color || '#7fb8a4',
+      elementMark: label, labelEn: ({ N: 'NITROGEN', P: 'PHOSPHATE', K: 'POTASSIUM', Fe: 'MINERAL', Mg: 'MAGNESIUM', Ca: 'CALCIUM', BFA: 'FULVIC' })[(b.label || [])[0]] || (b.englishName || '').toUpperCase().replace(/[^A-Z]/g, ''),
+      volumeMl: Number(b.volumeMl), doseMl: dose, doseBasisL: b.basis === 'replacement' ? ((data.reference && data.reference.replacementL) || 30) : sysL,
+      days: (b.days || []).map(d => d === 7 ? 0 : d), purpose: b.basis === 'replacement' ? 'remin' : b.basis === 'manual' ? 'reserve' : 'tank',
+      enabled: b.enabled !== false, prep: (b.preparation || []).join('；') + (b.notes ? ' ' + b.notes : ''), storage: b.storage || '',
+      shelfMonths: 12, shelfVerified: b.shelfLifeVerified === true, items, additives,
+    };
+  });
+  const stocks = (data.stocks || []).map(st => ({ id: uid('st'), materialId: matToIng[st.materialId], grams: Number(st.grams), volumeMl: Number(st.volumeMl), targetBottleId: (bottles.find(b => b.aarId === st.targetBottleId) || {}).id }));
+  for (const st of stocks) {
+    const b = bottles.find(x => x.id === st.targetBottleId);
+    if (b) { const need = b.items.find(i => i.ingredientId === st.materialId); if (need) { const pip = need.amount * 1000 / (st.grams * 1000 / st.volumeMl); if (pip > b.volumeMl) errors.draftOnly.push(`分瓶 ${b.nameZh} 计量液取液量 ${round(pip, 1)} mL 超过定容体积`); } }
+  }
+  const tiers = (data.tiers || []).map(t => ({ id: t.id, name: t.name || t.id, desc: t.description || '', doses: Object.fromEntries(Object.entries(t.doseMl || {}).map(([bid, ml]) => { const b = bottles.find(x => x.aarId === bid); return b ? [b.id, { doseMl: Number(ml), days: b.days }] : null; }).filter(Boolean)) }));
+  const recipe = {
+    id: uid('r'), name: R.name, versionLabel: R.version, author: R.author, createdAt: R.createdAt || new Date().toISOString().slice(0, 10),
+    status: 'draft', rationale: R.description || '', changeNotes: '由 AAR 导入生成（内部 ID 已重新分配，不覆盖已有版本）',
+    systemVolumeL: sysL, wcVolumeL: (data.reference && data.reference.replacementL) || 30,
+    defaultTierId: defaultTier ? defaultTier.id : null, tiers, bottles, stocks,
+  };
+  bottles.forEach(b => delete b.aarId);
+  return { recipe, newIngs, errors, reference: data.reference || null, safety: data.safety || null };
+}
+/* 内部配方 -> AAR 1.0 */
+function recipeToAar(recipe, ingMap, tank) {
+  const matIdOf = {}; const materials = [];
+  const slug = g => (g.formula || g.nameZh).toLowerCase().replace(/[^a-z0-9]/g, '') || g.id;
+  for (const b of recipe.bottles) for (const it of [...b.items, ...b.additives]) {
+    if (matIdOf[it.ingredientId]) continue;
+    const g = ingMap[it.ingredientId]; if (!g) continue;
+    let mid = slug(g); let n = 2; while (materials.some(m => m.id === mid)) mid = slug(g) + (n++);
+    matIdOf[it.ingredientId] = mid;
+    const assay = {};
+    for (const sp of ['Fe', 'B']) if (g.fractions && g.fractions[sp] !== undefined && ['ing-dtpa-fe', 'ing-idha-fe', 'ing-solubor'].includes(g.id)) assay[sp] = round(g.fractions[sp] * 100, 2);
+    materials.push({ id: mid, name: g.nameZh, formula: g.formula, ...(Object.keys(assay).length ? { assayPct: assay } : {}), ...(g.purpose && /防腐|酸度|调理/.test(g.purpose) ? { purpose: g.purpose } : {}) });
+  }
+  const bidOf = {}; recipe.bottles.forEach((b, i) => bidOf[b.id] = 'b' + (i + 1));
+  return {
+    schema: 'aqua-artisan-recipe', schemaVersion: '1.0',
+    recipe: { id: recipe.id, name: recipe.name, version: recipe.versionLabel, author: recipe.author, createdAt: recipe.createdAt, status: 'draft', description: recipe.rationale || '', defaultTierId: recipe.defaultTierId || 'lean' },
+    reference: { tankNetL: tank.netVolumeL, filterWaterL: tank.filterWaterL || 0, systemL: tank.netVolumeL + (tank.filterWaterL || 0), replacementL: tank.wcVolumeL, waterSource: 'RO', targetGH: tank.targetGh, targetCaMgRatio: tank.caMgRatio, co2: true, light: 'medium', livestock: tank.fauna || [] },
+    materials,
+    bottles: recipe.bottles.map(b => ({
+      id: bidOf[b.id], name: b.nameZh, englishName: b.nameEn || '', label: b.elementMark ? b.elementMark.split(' · ') : [], color: b.color,
+      volumeMl: b.volumeMl, basis: b.purpose === 'remin' ? 'replacement' : b.purpose === 'reserve' ? 'manual' : 'tank',
+      days: b.days.map(d => d === 0 ? 7 : d).sort((x, y) => x - y), enabled: b.enabled,
+      grams: Object.fromEntries([...b.items, ...b.additives].map(it => [matIdOf[it.ingredientId], round(toGrams(it.amount, it.unit), 4)])),
+      storage: b.storage || '', shelfLifeVerified: !!b.shelfVerified, ...(b.prep ? { notes: b.prep } : {}),
+    })),
+    stocks: (recipe.stocks || []).map((st, i) => ({ id: 'stock-' + (i + 1), materialId: matIdOf[st.materialId], grams: st.grams, volumeMl: st.volumeMl, targetBottleId: bidOf[st.targetBottleId] })),
+    tiers: recipe.tiers && recipe.tiers.length ? recipe.tiers.map(t => ({ id: t.id, name: t.name, description: t.desc || '', doseMl: Object.fromEntries(Object.entries(t.doses).map(([bid, d]) => [bidOf[bid], d.doseMl])) }))
+      : [{ id: 'lean', name: '默认档', doseMl: Object.fromEntries(recipe.bottles.map(b => [bidOf[b.id], b.doseMl])) }],
+    safety: { firstMineralization: 'measured-gh-difference', requireMeasuredGH: true, allowCopperAddition: false, autoActivate: false, warnings: ['不得由 TDS 推算 GH、KH、NO3 或 PO4', '白标黄腐酸默认关闭'] },
+  };
+}
+/* 生成「AI 配方生成要求」提示词 */
+function buildAiPrompt({ goal, tank, water, recipe, ingMap, weekly }) {
+  const sysL = tank.netVolumeL + (tank.filterWaterL || 0);
+  const cutoff = new Date(); cutoff.setMonth(cutoff.getMonth() - 3);
+  const recent = water.filter(w => w.date >= cutoff.toISOString().slice(0, 10)).slice().reverse();
+  const waterText = recent.length ? recent.map(w => [w.date, 'TDS ' + (w.tds ?? '—'), 'GH ' + (w.gh ?? '—'), 'KH ' + (w.kh ?? '—'), 'pH ' + (w.ph ?? '—'), 'NO3 ' + (w.no3 ?? '—'), 'PO4 ' + (w.po4 ?? '—'), '水温 ' + (w.temp ?? '—'), w.note || ''].join(' · ')).join('\n') : '（暂无水质记录）';
+  const owned = Object.values(ingMap).filter(g => g.owned !== false).map(g => `- ${g.nameZh}（${g.formula}）${g.calculable ? '' : '：成分无法计算'}`).join('\n');
+  const aar = JSON.stringify(recipeToAar(recipe, ingMap, tank), null, 1);
+  return `你是一位水草缸液肥配方设计师。请为我的水草缸设计新配方，并严格按 Aqua Artisan Recipe JSON（AAR 1.0）格式输出，我会把你的 JSON 直接粘贴回网站导入。
+
+【本次目标】
+${goal || '（请根据水质记录与当前配方，提出改进版配方）'}
+
+【我的鱼缸】
+- 尺寸 ${tank.lengthCm}×${tank.widthCm}×${tank.heightCm} cm，缸内净水 ${tank.netVolumeL} L，滤筒实际容水 ${tank.filterWaterL || 0} L，系统总水量 ${sysL} L
+- 每周换水 ${tank.wcVolumeL} L，全 RO 水（RO 出水 TDS 约 ${tank.roTdsPpm ?? '—'} ppm）
+- 光照：${tank.lighting}；CO₂：${tank.co2}；底床：${tank.substrate}
+- 生物：${(tank.fauna || []).join('、')}
+- 目标 GH ${tank.targetGh} °dGH，Ca:Mg 质量比 ${tank.caMgRatio}:1
+
+【近三个月水质记录】
+${waterText}
+
+【当前配方（${recipe.versionLabel}）理论周增量】
+${Object.entries(weekly).filter(([, v]) => v).map(([sp, v]) => `${sp} ${round(v, 3)} mg/L/周`).join(' · ')}
+
+【我手头有的原料】
+${owned}
+（如需新原料请在 safety.warnings 中注明需要购买）
+
+【当前配方 AAR JSON（供参考结构与数值）】
+${aar}
+
+【化学红线（必须遵守）】
+1. 钙盐（CaCl2·2H2O）严禁与硫酸盐（MgSO4·7H2O、K2SO4）配入同一浓缩瓶。
+2. 氯化钙浓缩液严禁添加柠檬酸。
+3. 磷源只能用 KH2PO4，严禁 K2HPO4。
+4. 缸内有黑壳虾，严禁添加硫酸铜等铜盐。
+5. 单瓶用量 <0.10 g 的微量盐必须给出计量液方案（stocks），计量液体积计入定容。
+6. 铁与磷分瓶并错日投加。
+7. 首次补矿按实测 GH 差值计算；不得由 TDS 推算 GH/KH/NO3/PO4。
+8. 白标生化黄腐酸鱼虾适用性未确认，保留配方但 enabled 必须为 false。
+9. 不得仅凭底泥使用年限断言吸附能力耗尽；磷档位按实测 PO4 条件触发。
+
+【AAR 1.0 格式要求】
+- 顶层字段：schema（固定 "aqua-artisan-recipe"）、schemaVersion（"1.0"）、recipe、reference、materials、bottles、stocks、tiers、safety。
+- recipe：id、name、version、author（填你的 AI 名称）、createdAt（YYYY-MM-DD）、status 固定 "draft"、description、defaultTierId。
+- materials：每种原料 {id, name（中文名）, formula}；螯合铁/混合原料必须用 assayPct 给出有效含量百分数（如 {"Fe": 11}），不得凭商品名推定含量。
+- bottles：每瓶 {id, name, englishName, label（元素符号数组）, color（#RRGGBB）, volumeMl, basis（tank=系统水量 / replacement=换水量 / manual=手动）, days（ISO 星期，1=周一…7=周日）, enabled, grams（键为原料 id，值为克数）, storage}。
+- stocks：计量液 {id, materialId, grams, volumeMl, targetBottleId}。
+- tiers：档位 {id, name, description, doseMl（键为分瓶 id，值为参考水量下单次投加 mL）}。
+- safety：{firstMineralization: "measured-gh-difference", requireMeasuredGH: true, allowCopperAddition: false, autoActivate: false, warnings: [...]}。
+- 所有计算数字用 JSON Number；单位：质量 g、体积 mL、水量 L；禁止注释与尾随逗号。
+- 不要输出你计算的营养增量，网站会根据原料重量、化学式与有效含量自行复算；如需说明请写进 description。
+
+【输出要求】
+只输出一个 JSON 代码块，不要附加解释文字。`;
+}
+
 /*CORE-END*/
 </script>
 
@@ -2827,7 +3056,7 @@ function genericBottleSvg(b) {
 }
 
 /* ===== 渲染：导航与主题 ===== */
-const VIEWS = [['recipe','配方'],['water','水质'],['versions','版本'],['ingredients','原料库'],['settings','设置']];
+const VIEWS = [['recipe','配方'],['water','水质'],['versions','版本']];
 let curView = 'recipe';
 function renderNav() {
   $('navMain').innerHTML = VIEWS.map(([v, n]) => `<button class="${v === curView ? 'on' : ''}" data-view="${v}">${n}</button>`).join('');
@@ -2841,8 +3070,7 @@ function switchView(v) {
   if (v === 'recipe') renderRecipe();
   if (v === 'water') renderWater();
   if (v === 'versions') renderVersions();
-  if (v === 'ingredients') renderIngredients();
-  if (v === 'settings') renderSettings();
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function applyTheme() {
@@ -2864,7 +3092,7 @@ function renderHero() {
   const t = tank(); const wk = recipeWeekly(r, ingMap(), t);
   $('heroTitle').textContent = r.name;
   $('heroSub').textContent = `${r.versionLabel} · 系统水量 ${fmt(systemL(), 0)} L（缸净 ${t.netVolumeL} L + 滤筒 ${t.filterWaterL || 0} L）· 每周换水 ${t.wcVolumeL} L 全 RO`;
-  $('heroCredit').innerHTML = `<span class="mark">${esc(authorMark(r.author))}</span><span>配方设计 · ${esc(r.author || '—')}</span><span class="status ${r.status}">${STATUS_LABEL[r.status] || r.status}</span>`;
+  $('heroCredit').innerHTML = `<span class="mark">${esc(authorMark(r.author))}</span><span>Formula designed by ${esc(r.author || '—')} · ${esc(r.versionLabel)}</span>`;
   const show = ['NO3','PO4','K','Fe','Mg','Ca'];
   $('heroStats').innerHTML = show.map(sp => `<div class="hstat"><div class="v tnum">${fmt(wk.weekly[sp] ?? 0)}</div><div class="k">${SPECIES_LABEL[sp]} <span class="u">ppm / 周</span></div></div>`).join('');
   $('recipeNote').textContent = r.rationale || '';
@@ -2887,11 +3115,14 @@ function renderStage() {
   });
   if (window.__rigMount) window.__rigMount(r.bottles.map(b => ({ id: b.id, el: document.querySelector(`[data-bottle="${b.id}"] .bottle-visual`), data: { key: b.id, name: b.nameZh, role: b.elementMark, label: b.labelEn, color: b.color, fa: b.labelEn === 'FULVIC' } })));
 }
+let calcIncludeAdditives = false;
+function setCalcVol(v) { const el = $('calcVol'); if (el) { el.value = v; el.dispatchEvent(new Event('change')); } }
 function bottleCalcHtml(b, volOverride) {
   const t = tank(); const m = ingMap();
   const bb = volOverride ? scaleBottle(b, volOverride) : b;
-  const r = dosePpm(bb, m, t); const life = bottleLife(bb, t); const rec = recommendedVolume(bb, t);
-  const perRows = SPECIES.filter(sp => r.per[sp]).map(sp => `<tr><td>${SPECIES_LABEL[sp]}</td><td class="r">${fmt(r.per[sp])}</td><td class="r">${fmt(r.weekly[sp])}</td></tr>`).join('');
+  const r = dosePpm(bb, m, t, calcIncludeAdditives); const life = bottleLife(bb, t); const rec = recommendedVolume(bb, t);
+  const perRows = SPECIES.filter(sp => r.per[sp]).map(sp => `<tr><td>${SPECIES_LABEL[sp]}</td><td class="r">${fmt(r.per[sp])}</td><td class="r">${fmt(r.weekly[sp])}</td></tr>`).join('') +
+    (r.per.K ? `<tr><td class="faint">K₂O 等效</td><td class="r faint">${fmt(r.per.K * 94.196 / 78.196)}</td><td class="r faint">${fmt(r.weekly.K * 94.196 / 78.196)}</td></tr>` : '');
   return `<div class="calc-box">
     <h4>自动计算</h4>
     <div class="field"><label>配制定容（mL）</label>
@@ -2899,7 +3130,9 @@ function bottleCalcHtml(b, volOverride) {
         <input type="number" id="calcVol" value="${bb.volumeMl}" min="10" step="10" style="width:110px">
         <span class="seg"><button id="modeKeep" class="on">保持浓度</button><button id="modeConc">只改定容</button></span>
       </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">${[20,50,100,250,500,1000].map(v => `<button class="chip" onclick="setCalcVol(${v})">${v} mL</button>`).join('')}</div>
       <div class="small" id="calcVolNote">保持浓度：原料按比例换算，投加效果不变。只改定容：原料不变，浓度随之改变。</div>
+      <label style="margin-top:8px"><input type="checkbox" id="calcAdditives" style="min-height:auto"> 计入防腐剂等附带元素来源（如山梨酸钾的钾）</label>
     </div>
     <dl class="kv">
       <dt>单次投加（当前系统）</dt><dd>${fmt(r.effDose, 2)} mL</dd>
@@ -2916,17 +3149,17 @@ function renderDetail() {
   const r = activeRecipe(); const b = r && r.bottles.find(x => x.id === selBottleId);
   if (!b) { $('bottleDetail').innerHTML = ''; return; }
   const m = ingMap(); const t = tank();
-  const sp = stockPlan(b);
+  const sp = stockPlan(b, r.stocks);
   const itemRows = b.items.map(it => {
     const g = m[it.ingredientId] || {};
     const plan = sp.plans.find(p => p.itemId === it.id);
     return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')}</div></td>
-      <td class="r">${fmt(it.amount, it.unit === 'mg' ? 2 : 3)} ${it.unit}</td>
+      <td class="r">${fmtW(it.amount, it.unit)}</td>
       <td class="small">${plan ? `计量液：${fmt(plan.stockGrams, 3)} g 定容 ${plan.stockVolMl} mL（${fmt(plan.concMgMl, 2)} mg/mL），吸取 ${fmt(plan.pipetteMl, 2)} mL` : esc(it.method || '')}</td></tr>`;
   }).join('');
   const addRows = b.additives.map(it => {
     const g = m[it.ingredientId] || {};
-    return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')} · ${esc(g.purpose || '添加剂')}</div></td><td class="r">${fmt(it.amount, 3)} ${it.unit}</td><td class="small">${esc(it.method || '')}</td></tr>`;
+    return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')} · ${esc(g.purpose || '添加剂')}</div></td><td class="r">${fmtW(it.amount, it.unit)}</td><td class="small">${esc(it.method || '')}</td></tr>`;
   }).join('');
   $('bottleDetail').innerHTML = `
     <div>
@@ -2958,14 +3191,15 @@ function renderDetail() {
     $('modeKeep').classList.toggle('on', kc); $('modeConc').classList.toggle('on', !kc);
     $('modeKeep').onclick = () => { keepConc = true; refresh(); };
     $('modeConc').onclick = () => { keepConc = false; refresh(); };
+    const ca = $('calcAdditives'); if (ca) { ca.checked = calcIncludeAdditives; ca.onchange = () => { calcIncludeAdditives = ca.checked; refresh(); }; }
     vi.onchange = refresh;
   }
   bindCalc(b, true);
 }
 function renderDetailKeepVol(b, v) {
   const eff = scaleBottle(b, v); const m = ingMap();
-  const rows = eff.items.map(it => { const g = m[it.ingredientId] || {}; return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')}</div></td><td class="r">${fmt(it.amount, it.unit === 'mg' ? 2 : 3)} ${it.unit}</td><td class="small">${esc(it.method || '')}</td></tr>`; }).join('');
-  const addRows = eff.additives.map(it => { const g = m[it.ingredientId] || {}; return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')} · ${esc(g.purpose || '添加剂')}</div></td><td class="r">${fmt(it.amount, 3)} ${it.unit}</td><td class="small">${esc(it.method || '')}</td></tr>`; }).join('');
+  const rows = eff.items.map(it => { const g = m[it.ingredientId] || {}; return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')}</div></td><td class="r">${fmtW(it.amount, it.unit)}</td><td class="small">${esc(it.method || '')}</td></tr>`; }).join('');
+  const addRows = eff.additives.map(it => { const g = m[it.ingredientId] || {}; return `<tr><td>${esc(g.nameZh || it.ingredientId)}<div class="small">${formulaHtml(g.formula || '')} · ${esc(g.purpose || '添加剂')}</div></td><td class="r">${fmtW(it.amount, it.unit)}</td><td class="small">${esc(it.method || '')}</td></tr>`; }).join('');
   const tbl = document.querySelector('#bottleDetail table'); if (tbl) tbl.innerHTML = `<tr><th>原料</th><th class="r">称量（${v} mL 定容）</th><th>配制</th></tr>` + rows + addRows;
 }
 function weekDates() {
@@ -3001,7 +3235,7 @@ function renderRecipe() { renderHero(); renderStage(); renderDetail(); renderWee
 
 <script>
 /* ===== 水质 ===== */
-const WATER_FIELDS = [['date','日期','date'],['tds','TDS ppm'],['ec','EC μS/cm'],['gh','GH °dGH'],['kh','KH °dKH'],['ph','pH'],['no3','NO₃ mg/L'],['po4','PO₄ mg/L'],['fe','Fe mg/L'],['temp','水温 °C'],['wcL','换水 L'],['note','备注','text']];
+const WATER_FIELDS = [['date','日期','date'],['tds','TDS ppm'],['ec','EC μS/cm'],['gh','GH °dGH'],['kh','KH °dKH'],['ph','pH'],['no3','NO₃ mg/L'],['po4','PO₄ mg/L'],['fe','Fe mg/L'],['k','K mg/L'],['co2','CO₂ mg/L'],['temp','水温 °C'],['wcL','换水 L'],['note','备注','text']];
 let editingWaterId = null;
 function renderWater() {
   $('waterForm').innerHTML = WATER_FIELDS.map(([k, label, type]) => `<div class="field"><label>${label}</label><input id="wf-${k}" type="${type || 'number'}" ${type ? '' : 'step="any" min="0"'} value="${k === 'date' ? dateStr(new Date()) : ''}"></div>`).join('');
@@ -3009,7 +3243,7 @@ function renderWater() {
   $('trendMetric').value = 'tds';
   $('trendMetric').onchange = renderTrend;
   $('waterSave').onclick = saveWater;
-  $('aiImportBtn').onclick = openAiImport;
+  $('aiImportBtn').onclick = () => openAiDialog('paste');
   $('waterExport').onclick = () => download('water-log.json', JSON.stringify({ schemaVersion: 2, entries: USER.water }, null, 1));
   renderWaterTable(); renderTrend(); renderGhBox(); renderWaterHints();
 }
@@ -3020,6 +3254,7 @@ function saveWater() {
     e[k] = type ? v : numOrNull(v);
   }
   if (!e.date) return toast('请填写日期');
+  e.recipeVersion = activeRecipe().versionLabel;
   const i = USER.water.findIndex(x => x.id === e.id);
   if (i >= 0) USER.water[i] = e; else USER.water.push(e);
   USER.water.sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -3028,8 +3263,9 @@ function saveWater() {
 }
 function renderWaterTable() {
   const rows = USER.water.map(w => `<tr>${WATER_FIELDS.map(([k]) => `<td class="${k === 'date' || k === 'note' ? '' : 'r'}">${w[k] === null || w[k] === undefined ? '—' : esc(w[k])}</td>`).join('')}
+    <td class="small">${esc(w.recipeVersion || '—')}</td>
     <td style="white-space:nowrap"><button class="btn ghost" onclick="editWater('${w.id}')">编辑</button><button class="btn ghost danger" onclick="delWater('${w.id}')">删除</button></td></tr>`).join('');
-  $('waterTable').innerHTML = `<tr>${WATER_FIELDS.map(([, l]) => `<th>${l}</th>`).join('')}<th></th></tr>` + (rows || '<tr><td colspan="13" class="small">暂无记录</td></tr>');
+  $('waterTable').innerHTML = `<tr>${WATER_FIELDS.map(([, l]) => `<th>${l}</th>`).join('')}<th>当时配方</th><th></th></tr>` + (rows || '<tr><td colspan="15" class="small">暂无记录</td></tr>');
 }
 function editWater(id) {
   const w = USER.water.find(x => x.id === id); if (!w) return;
@@ -3113,6 +3349,14 @@ function renderVersions() {
   renderCompare();
 }
 function activateRecipe(id) {
+  const target = recipeById(id);
+  if (target) {
+    const v = validateRecipe(target, ingMap(), tank());
+    const m = ingMap();
+    const unknown = target.bottles.flatMap(b => b.items).some(it => m[it.ingredientId] && !m[it.ingredientId].calculable);
+    if (v.errs.length) return toast('存在化学红线错误，不能启用：' + v.errs[0]);
+    if (target.blockedActivate || unknown) return toast('该配方含未确认原料或未解决的导入问题，禁止启用，请先在编辑器中处理');
+  }
   USER.activeRecipeId = id;
   for (const r of USER.recipes) if (r.status === 'active' && r.id !== id) r.status = 'archived';
   const u = USER.recipes.find(r => r.id === id); if (u) u.status = 'active';
@@ -3163,6 +3407,12 @@ function renderCompare() {
     }).join('');
   })();
   const bottleRows = cmp.map(c => `<tr><td>${esc(c.versionLabel)}</td><td class="r">${c.bottles.filter(b => b.enabled).length} / ${c.bottles.length}</td><td class="r">${fmt(c.bottles.reduce((s, b) => s + (b.enabled ? b.effDose * b.days.length : 0), 0), 1)} mL</td><td>${c.bottles.map(b => `${esc(b.nameZh)} ${b.volumeMl}mL`).join('、')}</td></tr>`).join('');
+  const metaRows = sel.map(r => {
+    const origin = r.originId ? (recipeById(r.originId) || {}).versionLabel : null;
+    const pres = [...new Set(r.bottles.flatMap(b => b.additives.map(it => (m[it.ingredientId] || {}).nameZh)))].filter(Boolean).join('、') || '无';
+    const stor = [...new Set(r.bottles.map(b => b.storage).filter(Boolean))].join('；') || '—';
+    return `<tr><td>${esc(r.versionLabel)}</td><td>${esc(r.author)}</td><td>${esc(pres)}</td><td class="small">${esc(stor)}</td><td class="small">${esc(r.changeNotes || '')}${origin ? `<div>基于 ${esc(origin)} 修订</div>` : ''}</td></tr>`;
+  }).join('');
   $('compareBox').innerHTML = `
     <h3 style="font-size:15px;margin:8px 0">每周营养增量（统一 ${basis} L）</h3>
     <div class="tbl-wrap"><table><tr><th>成分 ppm/周</th>${cmp.map(c => `<th class="r">${esc(c.versionLabel)}</th>`).join('')}</tr>${spRows}</table></div>
@@ -3170,6 +3420,8 @@ function renderCompare() {
     <div class="tbl-wrap"><table><tr><th>原料</th>${cmp.map(c => `<th class="r">${esc(c.versionLabel)}</th>`).join('')}</tr>${ingRows}</table></div>
     <h3 style="font-size:15px;margin:18px 0 8px">瓶组概览</h3>
     <div class="tbl-wrap"><table><tr><th>版本</th><th class="r">启用瓶</th><th class="r">周投加总量</th><th>定容</th></tr>${bottleRows}</table></div>
+    <h3 style="font-size:15px;margin:18px 0 8px">设计者与保存方案</h3>
+    <div class="tbl-wrap"><table><tr><th>版本</th><th>设计者</th><th>防腐/抗氧化</th><th>保存</th><th>变更说明</th></tr>${metaRows}</table></div>
     ${cmp.some(c => c.unknown.length) ? '<div class="warn-note">部分版本含无法计算的原料，比较未计入其成分。</div>' : ''}`;
 }
 
@@ -3178,7 +3430,7 @@ function renderIngredients() {
   const m = ingMap();
   $('ingTable').innerHTML = `<tr><th>原料</th><th>化学式</th><th>有效成分</th><th>纯度</th><th>用途 / 限制</th><th></th></tr>` +
     Object.values(m).map(g => `<tr>
-      <td>${esc(g.nameZh)}<div class="small">${esc(g.nameEn || '')}${g.hydrate ? ' · ' + esc(g.hydrate) : ''}</div></td>
+      <td>${esc(g.nameZh)}${g.owned === false ? ' <span class="warn-t small">未拥有</span>' : ''}<div class="small">${esc(g.nameEn || '')}${g.hydrate ? ' · ' + esc(g.hydrate) : ''}</div></td>
       <td>${formulaHtml(g.formula || '')}</td>
       <td>${g.calculable ? Object.entries(g.fractions || {}).map(([sp, f]) => `${SPECIES_LABEL[sp]} ${fmt(f * 100, 2)}%`).join('、') || '—' : '<span class="warn-t">无法计算</span>'}</td>
       <td class="r">${g.purityPct ?? '—'}%</td>
@@ -3203,21 +3455,35 @@ function openIngEditor(id) {
     </div>
     <div class="field"><label>元素质量分数（格式 K:0.4487, NO3:0.6133；纯物质基准）</label><input id="ig-frac" value="${esc(fracText)}"></div>
     <div class="field"><label>用途</label><input id="ig-purpose" value="${esc(g.purpose)}"></div>
+    <div class="field"><label>当前是否拥有</label><select id="ig-owned"><option value="1" ${g.owned !== false ? 'selected' : ''}>已拥有</option><option value="0" ${g.owned === false ? 'selected' : ''}>未拥有（需购买）</option></select></div>
     <div class="field"><label>备注</label><input id="ig-note" value="${esc(g.note)}"></div>`,
     [{ label: '保存', primary: true, fn: () => {
       const fractions = {};
       for (const part of $('ig-frac').value.split(',')) { const mm = part.trim().match(/^([A-Za-z0-9]+)\s*:\s*([\d.]+)$/); if (mm) fractions[mm[1]] = Number(mm[2]); }
-      const rec = { ...g, nameZh: $('ig-nameZh').value.trim(), nameEn: $('ig-nameEn').value.trim(), formula: $('ig-formula').value.trim(), hydrate: $('ig-hydrate').value.trim(), purityPct: numOrNull($('ig-purity').value), calculable: $('ig-calc').value === '1', fractions, purpose: $('ig-purpose').value.trim(), note: $('ig-note').value.trim() };
+      const rec = { ...g, nameZh: $('ig-nameZh').value.trim(), nameEn: $('ig-nameEn').value.trim(), formula: $('ig-formula').value.trim(), hydrate: $('ig-hydrate').value.trim(), purityPct: numOrNull($('ig-purity').value), calculable: $('ig-calc').value === '1', fractions, purpose: $('ig-purpose').value.trim(), note: $('ig-note').value.trim(), owned: $('ig-owned').value === '1' };
       if (!rec.nameZh) return toast('请填写中文名称');
       const i = USER.ingredients.findIndex(x => x.id === rec.id);
       if (i >= 0) USER.ingredients[i] = rec; else USER.ingredients.push(rec);
-      saveUser('原料已保存'); closeDlg(); renderIngredients(); renderRecipe();
+      saveUser('原料已保存'); closeDlg(); openIngredients(); renderRecipe();
     } }, { label: '取消', fn: closeDlg }]);
 }
 </script>
 
 <script>
 /* ===== 设置 / 同步 / 备份 ===== */
+function openSettings() {
+  openDlg('鱼缸与数据', `<div class="detail" style="margin-top:0">
+      <div><h3 style="font-size:16px;margin-bottom:12px">鱼缸资料</h3><div id="tankForm"></div><button class="btn primary" id="tankSave">保存鱼缸资料</button></div>
+      <div><h3 style="font-size:16px;margin-bottom:12px">同步与备份</h3><div id="syncPanel"></div><hr class="hair"><h3 style="font-size:16px;margin-bottom:12px">背景照片</h3><div id="bgPanel"></div></div>
+    </div>`, [{ label: '关闭', fn: closeDlg }]);
+  renderSettings();
+}
+function openIngredients() {
+  openDlg('原料库', `<p class="sec-note">有效含量按原料实际标签维护；未知成分的原料会标注「无法计算」，计算器不会擅自推算。更新原料库不会改变历史配方快照。</p>
+    <div style="margin-bottom:10px"><button class="btn" id="newIngBtn">＋ 新增原料</button></div>
+    <div class="tbl-wrap"><table id="ingTable"></table></div>`, [{ label: '关闭', fn: closeDlg }]);
+  renderIngredients();
+}
 function renderSettings() {
   const t = tank();
   const fields = [['name','鱼缸名称','text'],['lengthCm','长 cm'],['widthCm','宽 cm'],['heightCm','高 cm'],['netVolumeL','缸内净水量 L'],['filterNominalL','滤筒标称容量 L'],['filterWaterL','滤筒实际容水量 L'],['wcVolumeL','每周换水量 L'],['roTdsPpm','RO 出水 TDS ppm'],['roGh','RO 出水 GH °dGH'],['targetGh','目标 GH °dGH'],['caMgRatio','Ca:Mg 质量比'],['lighting','光照','text'],['co2','CO₂','text'],['substrate','底床','text']];
@@ -3261,7 +3527,7 @@ function applyMerged(merged) {
   USER.recipes = merged.recipes; USER.ingredients = merged.ingredients; USER.water = merged.water;
   USER.checks = merged.checks; USER.activeRecipeId = merged.activeRecipeId; USER.tank = merged.tank;
   USER.syncBase = JSON.parse(JSON.stringify(syncPayload()));
-  saveUser(); renderRecipe(); renderSettings();
+  saveUser(); renderRecipe(); if ($('tankForm')) renderSettings();
 }
 function showConflicts(conflicts, merged, onDone) {
   pendingConflicts = conflicts; pendingMerged = merged;
@@ -3411,39 +3677,64 @@ function openB3D(bottleId) {
 }
 function closeB3D() { $('b3d').close(); $('b3dmv').src = ''; if (window.__rigFullscreenStop) window.__rigFullscreenStop(); }
 
-/* ===== AI 粘贴导入 ===== */
-function openAiImport() {
-  const example = JSON.stringify({ name: '示例配方', versionLabel: 'V6.0', author: 'ChatGPT', systemVolumeL: 84, wcVolumeL: 30, bottles: [{ nameZh: '氮肥', volumeMl: 500, doseMl: 2, days: [1, 3, 5], items: [{ ingredient: '硝酸钾', amount: 81.5, unit: 'g' }] }] }, null, 1);
-  openDlg('粘贴 AI 配方', `<p class="small">把 AI 生成的结构化配方 JSON 粘贴到这里。系统会识别原料与用量、做化学红线校验并显示与当前配方的差异，确认后保存为草稿，不会直接写入使用中的配方。</p>
-    <textarea id="aiText" rows="12" placeholder='${esc(example)}'></textarea><div id="aiResult"></div>`,
-    [{ label: '识别并校验', primary: true, fn: () => {
-      const res = parseAiImport($('aiText').value, ingMap());
-      if (res.error) { $('aiResult').innerHTML = `<div class="msg err">${esc(res.error)}</div>`; return; }
-      const m = { ...ingMap() }; res.newIngs.forEach(g => m[g.id] = g);
-      const v = validateRecipe(res.recipe, m, tank());
-      const wkNew = recipeWeekly(res.recipe, m, tank()).weekly;
-      const wkOld = recipeWeekly(activeRecipe(), ingMap(), tank()).weekly;
-      const diffRows = SPECIES.filter(sp => wkNew[sp] || wkOld[sp]).map(sp => `<tr><td>${SPECIES_LABEL[sp]}</td><td class="r">${fmt(wkOld[sp] || 0)}</td><td class="r">${fmt(wkNew[sp] || 0)}</td></tr>`).join('');
-      $('aiResult').innerHTML = `
-        ${res.issues.map(i => `<div class="msg warn">${esc(i)}</div>`).join('')}
-        ${v.errs.map(e => `<div class="msg err">${esc(e)}</div>`).join('')}
-        ${v.warns.map(e => `<div class="msg warn">${esc(e)}</div>`).join('')}
-        <h4 style="margin:12px 0 6px">与当前配方（${esc(activeRecipe().versionLabel)}）周量对比 ppm/周</h4>
-        <table><tr><th>成分</th><th class="r">当前</th><th class="r">导入</th></tr>${diffRows}</table>
-        <p class="small">导入配方：${esc(res.recipe.versionLabel)} · ${esc(res.recipe.name)} · ${res.recipe.bottles.length} 瓶</p>`;
-      $('aiResult').dataset.payload = JSON.stringify(res);
-      const foot = $('dlgFoot');
-      if (!foot.querySelector('[data-ai-save]')) {
-        const btn = document.createElement('button'); btn.className = 'btn primary'; btn.textContent = '保存为草稿'; btn.dataset.aiSave = '1';
-        btn.onclick = () => {
-          const data = JSON.parse($('aiResult').dataset.payload);
-          data.newIngs.forEach(g => USER.ingredients.push(g));
-          USER.recipes.push(data.recipe);
-          saveUser('已保存为草稿，请在版本页确认后启用'); closeDlg(); switchView('versions');
-        };
-        foot.prepend(btn);
-      }
-    } }, { label: '取消', fn: closeDlg }]);
+/* ===== AI 协作：复制生成要求 / 粘贴导入 ===== */
+function openAiDialog(tab) {
+  openDlg('AI 协作', `
+    <div class="seg" style="margin-bottom:14px"><button id="aiTabCopy" class="${tab === 'copy' ? 'on' : ''}">复制 AI 配方生成要求</button><button id="aiTabPaste" class="${tab === 'paste' ? 'on' : ''}">粘贴 AI 配方</button></div>
+    <div id="aiCopyPane" ${tab === 'copy' ? '' : 'hidden'}>
+      <p class="small">把下面这段发给任何 AI（GPT、Gemini、Muse…），它会按本网站的 AAR 1.0 协议输出配方；把它的 JSON 粘贴回「粘贴 AI 配方」即可导入。你不需要记住任何格式。</p>
+      <div class="field"><label>本次目标（可修改）</label><input id="aiGoal" value="这是我最近三个月的水质记录和当前使用的 ${esc(activeRecipe().versionLabel)} 配方，请根据水草生长情况帮我设计下一版配方，并按照 Aqua Artisan 的格式输出。"></div>
+      <textarea id="aiPrompt" rows="14" readonly></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" id="aiCopyBtn">复制生成要求</button><button class="btn" id="aiCopyAarBtn">只复制当前配方 AAR</button></div>
+    </div>
+    <div id="aiPastePane" ${tab === 'paste' ? '' : 'hidden'}>
+      <p class="small">粘贴 AI 输出的 AAR JSON（可带 Markdown 代码围栏）。系统会做格式、配方、独立计算、预览四层校验，确认后保存为草稿，绝不自动启用或覆盖现行配方。</p>
+      <textarea id="aiText" rows="12" placeholder="在此粘贴 AAR JSON…"></textarea><div id="aiResult"></div>
+    </div>`,
+    [{ label: '识别并校验', primary: true, fn: aiValidate }, { label: '关闭', fn: closeDlg }]);
+  const gen = () => { $('aiPrompt').value = buildAiPrompt({ goal: $('aiGoal').value, tank: tank(), water: USER.water, recipe: activeRecipe(), ingMap: ingMap(), weekly: recipeWeekly(activeRecipe(), ingMap(), tank()).weekly }); };
+  gen();
+  $('aiGoal').oninput = gen;
+  $('aiTabCopy').onclick = () => openAiDialog('copy');
+  $('aiTabPaste').onclick = () => openAiDialog('paste');
+  $('aiCopyBtn').onclick = async () => { try { await navigator.clipboard.writeText($('aiPrompt').value); toast('已复制，粘贴给任意 AI 即可'); } catch (e) { $('aiPrompt').select(); document.execCommand('copy'); toast('已复制'); } };
+  $('aiCopyAarBtn').onclick = async () => { const txt = JSON.stringify(recipeToAar(activeRecipe(), ingMap(), tank()), null, 1); try { await navigator.clipboard.writeText(txt); toast('当前配方 AAR 已复制'); } catch (e) { toast('复制失败，请手动选择'); } };
+}
+function aiValidate() {
+  if ($('aiPastePane').hidden) { openAiDialog('paste'); return; }
+  const res = aarToRecipe($('aiText').value, ingMap());
+  const box = $('aiResult');
+  const e = res.errors;
+  let html = e.block.map(x => `<div class="msg err">阻止保存：${esc(x)}</div>`).join('')
+    + e.draftOnly.map(x => `<div class="msg warn">可存草稿但禁止启用：${esc(x)}</div>`).join('')
+    + e.notes.map(x => `<div class="msg ok">${esc(x)}</div>`).join('');
+  if (res.recipe) {
+    const m = { ...ingMap() }; res.newIngs.forEach(g => m[g.id] = g);
+    const v = validateRecipe(res.recipe, m, tank());
+    html += v.errs.map(x => `<div class="msg err">配伍错误：${esc(x)}</div>`).join('') + v.warns.map(x => `<div class="msg warn">${esc(x)}</div>`).join('');
+    const wkNew = recipeWeekly(res.recipe, m, tank()).weekly;
+    const wkOld = recipeWeekly(activeRecipe(), ingMap(), tank()).weekly;
+    const diffRows = SPECIES.filter(sp => wkNew[sp] || wkOld[sp]).map(sp => `<tr class="${Math.abs((wkNew[sp] || 0) - (wkOld[sp] || 0)) > 0.001 ? 'diff' : ''}"><td>${SPECIES_LABEL[sp]}</td><td class="r">${fmt(wkOld[sp] || 0)}</td><td class="r">${fmt(wkNew[sp] || 0)}</td></tr>`).join('');
+    const sameName = allRecipes().find(r => r.versionLabel === res.recipe.versionLabel);
+    html += `<h4 style="margin:12px 0 6px">导入预览：${esc(res.recipe.versionLabel)} · ${esc(res.recipe.name)}（${res.recipe.bottles.length} 瓶，设计者 ${esc(res.recipe.author)}）</h4>
+      ${sameName ? `<div class="msg warn">已有同名版本 ${esc(sameName.versionLabel)}：导入将另存为新草稿并重新分配内部 ID，原版本不会被覆盖。</div>` : ''}
+      <table><tr><th>成分 ppm/周</th><th class="r">当前 ${esc(activeRecipe().versionLabel)}</th><th class="r">导入配方</th></tr>${diffRows}</table>
+      <p class="small">分瓶：${res.recipe.bottles.map(b => esc(b.nameZh) + (b.enabled ? '' : '（停用）')).join('、')}</p>`;
+    box.dataset.payload = JSON.stringify(res);
+    const foot = $('dlgFoot');
+    if (!foot.querySelector('[data-ai-save]')) {
+      const btn = document.createElement('button'); btn.className = 'btn primary'; btn.textContent = '保存为草稿'; btn.dataset.aiSave = '1';
+      btn.onclick = () => {
+        const data = JSON.parse(box.dataset.payload);
+        data.newIngs.forEach(g => USER.ingredients.push(g));
+        data.recipe.blockedActivate = data.errors.draftOnly.length > 0;
+        USER.recipes.push(data.recipe);
+        saveUser('已保存为草稿，请在版本页确认后启用'); closeDlg(); switchView('versions');
+      };
+      foot.prepend(btn);
+    }
+  }
+  box.innerHTML = html;
 }
 </script>
 
@@ -3506,6 +3797,7 @@ function renderEditor() {
       <input type="number" step="any" data-ed-item="${bi}:${ii}:amount" value="${it.amount}">
       <select data-ed-item="${bi}:${ii}:unit" style="flex:none"><option ${it.unit === 'g' ? 'selected' : ''}>g</option><option ${it.unit === 'mg' ? 'selected' : ''}>mg</option></select>
       <input type="text" data-ed-item="${bi}:${ii}:method" value="${esc(it.method || '')}" placeholder="配制说明">
+      <button class="btn ghost" onclick="edReplaceItem(${bi},${ii})">等量替换</button>
       <button class="btn ghost danger" onclick="edDelItem(${bi},${ii},'items')">删</button></div>`).join('')}
     <button class="btn" onclick="edAddItem(${bi},'items')">＋ 添加原料</button>
     <label style="margin-top:12px">防腐剂 / 抗氧化剂</label>
@@ -3578,6 +3870,24 @@ function edDelBottle(bi) { if (!confirm('删除这个分瓶？')) return; ED.dra
 function edAddBottle() { ED.draft.bottles.push(blankBottle()); renderEditor(); }
 function edAddItem(bi, list) { ED.draft.bottles[bi][list].push({ id: uid('it'), ingredientId: list === 'additives' ? 'ing-sorbate' : 'ing-kno3', amount: 1, unit: 'g', method: '' }); renderEditor(); }
 function edDelItem(bi, ii, list) { ED.draft.bottles[bi][list].splice(ii, 1); renderEditor(); }
+function edReplaceItem(bi, ii) {
+  const it = ED.draft.bottles[bi].items[ii]; const m = ingMap(); const from = m[it.ingredientId];
+  if (!from) return;
+  const shared = Object.keys(from.fractions || {});
+  const cands = Object.values(m).filter(g => g.id !== from.id && shared.some(sp => (g.fractions || {})[sp]));
+  if (!cands.length) return toast('没有可等量替换的同元素原料');
+  openDlg('等量替换原料', `<p class="small">按目标元素含量等量换算（${esc(from.nameZh)} → 新原料），替换后请重新检查稳定性与配伍。</p>
+    <div class="field"><label>替换为</label><select id="repIng">${cands.map(g => `<option value="${g.id}">${esc(g.nameZh)}（${esc(g.formula)}）</option>`).join('')}</select></div>
+    <div class="field"><label>按哪种元素等量</label><select id="repSp">${shared.map(sp => `<option value="${sp}">${SPECIES_LABEL[sp]}</option>`).join('')}</select></div>`,
+    [{ label: '替换', primary: true, fn: () => {
+      const to = m[$('repIng').value]; const sp = $('repSp').value;
+      const fFrom = (from.fractions[sp] || 0) * (from.purityPct ?? 100) / 100;
+      const fTo = (to.fractions[sp] || 0) * (to.purityPct ?? 100) / 100;
+      if (!fFrom || !fTo) return toast('该元素在两种原料中含量不完整，无法换算');
+      it.amount = round(it.amount * fFrom / fTo, 4); it.ingredientId = to.id;
+      closeDlg(); renderEditor(); toast(`已按 ${SPECIES_LABEL[sp]} 等量替换为 ${to.nameZh}：${fmtW(it.amount, it.unit)}`);
+    } }, { label: '取消', fn: () => { closeDlg(); renderEditor(); } }]);
+}
 function edScale(bi) {
   const v = Number($('edScale-' + bi).value);
   if (!v || v <= 0) return toast('请输入新定容');
@@ -3603,6 +3913,10 @@ function edSave(mode) {
   const i = USER.recipes.findIndex(x => x.id === rec.id);
   if (i >= 0) USER.recipes[i] = rec; else USER.recipes.push(rec);
   if (mode === 'activate') {
+    const m2 = ingMap();
+    const unknown = rec.bottles.flatMap(b => b.items).some(it => m2[it.ingredientId] && !m2[it.ingredientId].calculable);
+    if (unknown) return toast('含无法计算的原料，禁止启用；可先保存草稿并在原料库补全含量');
+    rec.blockedActivate = false;
     USER.activeRecipeId = rec.id;
     for (const r of USER.recipes) if (r.status === 'active' && r.id !== rec.id) r.status = 'archived';
     selBottleId = null;
@@ -3679,8 +3993,11 @@ async function init() {
   if (!USER.activeRecipeId) { const a = DB.recipes.find(r => r.status === 'active'); if (a) USER.activeRecipeId = a.id; }
   renderNav(); applyTheme(); applyBg(); renderRecipe(); updateSyncDot();
   $('themeBtn').onclick = () => { USER.settings.theme = USER.settings.theme === 'dark' ? 'light' : 'dark'; saveUser(); applyTheme(); };
-  $('syncBtn').onclick = () => { if (DEMO) demoSync(); else if (syncToken) realSync(); else switchView('settings'); };
+  $('syncBtn').onclick = () => { if (DEMO) demoSync(); else if (syncToken) realSync(); else openSettings(); };
   $('newRecipeBtn').onclick = newRecipeFlow; $('newRecipeBtn2').onclick = newRecipeFlow;
+  $('aiBtn').onclick = () => openAiDialog('copy');
+  $('ingBtn').onclick = openIngredients;
+  $('setBtn').onclick = openSettings;
   $('editRecipeBtn').onclick = () => openEditor(activeRecipe().id);
   window.__rigReady = () => renderStage();
   if (window.__rigMount) renderStage();

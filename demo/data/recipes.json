@@ -58,6 +58,7 @@
   },
   {
    "id": "ing-kcl",
+   "owned": false,
    "nameZh": "氯化钾",
    "nameEn": "Potassium chloride",
    "formula": "KCl",
@@ -93,6 +94,7 @@
   },
   {
    "id": "ing-cacl2-2h2o",
+   "owned": false,
    "nameZh": "二水氯化钙",
    "nameEn": "Calcium chloride dihydrate",
    "formula": "CaCl2·2H2O",
@@ -129,6 +131,7 @@
   },
   {
    "id": "ing-idha-fe",
+   "owned": false,
    "nameZh": "IDHA 螯合铁",
    "nameEn": "Fe-IDHA",
    "formula": "IDHA-Fe",
@@ -214,12 +217,14 @@
    "formula": "C6H7KO2",
    "hydrate": "—",
    "purityPct": 100,
-   "fractions": {},
+   "fractions": {
+    "K": 0.2603
+   },
    "calculable": true,
    "unit": "g",
    "purpose": "防腐剂（E202）",
    "restrictions": [],
-   "note": "防腐剂，不计营养元素；需酸性环境激活"
+   "note": "防腐剂；其钾为附带来源，默认不计入营养增量，可在计算器中勾选计入；需酸性环境激活"
   },
   {
    "id": "ing-citric",
@@ -253,6 +258,7 @@
   },
   {
    "id": "ing-k2hpo4",
+   "owned": false,
    "nameZh": "磷酸氢二钾",
    "nameEn": "Dipotassium phosphate",
    "formula": "K2HPO4",
@@ -273,6 +279,7 @@
   },
   {
    "id": "ing-cuso4-5h2o",
+   "owned": false,
    "nameZh": "五水硫酸铜",
    "nameEn": "Copper sulfate pentahydrate",
    "formula": "CuSO4·5H2O",

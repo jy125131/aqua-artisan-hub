@@ -1,0 +1,307 @@
+{
+  "schema": "aqua-artisan-recipe",
+  "schemaVersion": "1.0",
+  "recipe": {
+    "id": "muse-v52-import-example",
+    "name": "84 L 系统瘦肥版",
+    "version": "V5.2",
+    "author": "Muse",
+    "sourceVersion": "v5_2",
+    "createdAt": "2026-12-19",
+    "status": "draft",
+    "description": "老水草泥、根肥与水体独立施肥方案",
+    "defaultTierId": "lean"
+  },
+  "reference": {
+    "tankNetL": 75,
+    "filterWaterL": 9,
+    "systemL": 84,
+    "replacementL": 30,
+    "waterSource": "RO",
+    "targetGH": 4.2,
+    "targetCaMgRatio": 3,
+    "co2": true,
+    "light": "medium",
+    "livestock": ["黑壳虾", "宝莲灯"]
+  },
+  "materials": [
+    {
+      "id": "kno3",
+      "name": "硝酸钾",
+      "formula": "KNO3"
+    },
+    {
+      "id": "kh2po4",
+      "name": "磷酸二氢钾",
+      "formula": "KH2PO4"
+    },
+    {
+      "id": "k2so4",
+      "name": "硫酸钾",
+      "formula": "K2SO4"
+    },
+    {
+      "id": "dtpaFe11",
+      "name": "DTPA 螯合铁",
+      "formula": "DTPA-Fe",
+      "assayPct": {
+        "Fe": 11
+      }
+    },
+    {
+      "id": "mn1",
+      "name": "一水硫酸锰",
+      "formula": "MnSO4·H2O"
+    },
+    {
+      "id": "solubor",
+      "name": "速乐硼",
+      "formula": "Solubor",
+      "assayPct": {
+        "B": 20.5
+      }
+    },
+    {
+      "id": "zn7",
+      "name": "七水硫酸锌",
+      "formula": "ZnSO4·7H2O"
+    },
+    {
+      "id": "mo2",
+      "name": "二水钼酸钠",
+      "formula": "Na2MoO4·2H2O"
+    },
+    {
+      "id": "mg7",
+      "name": "七水硫酸镁",
+      "formula": "MgSO4·7H2O"
+    },
+    {
+      "id": "ca2",
+      "name": "二水氯化钙",
+      "formula": "CaCl2·2H2O"
+    },
+    {
+      "id": "sorbate",
+      "name": "山梨酸钾",
+      "formula": "C6H7KO2",
+      "purpose": "preservative"
+    },
+    {
+      "id": "citric",
+      "name": "柠檬酸",
+      "formula": "C6H8O7",
+      "purpose": "acidifier"
+    },
+    {
+      "id": "bfa95",
+      "name": "生化黄腐酸",
+      "formula": "BFA",
+      "assayPct": {
+        "BFA": 95
+      },
+      "grade": "白标",
+      "purpose": "conditioner"
+    }
+  ],
+  "bottles": [
+    {
+      "id": "n",
+      "name": "纯氮主肥",
+      "englishName": "Nitrogen",
+      "label": ["N", "K"],
+      "color": "#849FC2",
+      "volumeMl": 500,
+      "basis": "tank",
+      "days": [1, 3, 5],
+      "enabled": true,
+      "grams": {
+        "kno3": 81.5,
+        "sorbate": 0.2,
+        "citric": 0.15
+      },
+      "storage": "室温避光"
+    },
+    {
+      "id": "p",
+      "name": "独立磷肥",
+      "englishName": "Phosphate",
+      "label": ["P", "K"],
+      "color": "#82BFD2",
+      "volumeMl": 500,
+      "basis": "tank",
+      "days": [1, 3, 5],
+      "enabled": true,
+      "grams": {
+        "kh2po4": 7.16,
+        "sorbate": 0.2
+      },
+      "storage": "室温避光"
+    },
+    {
+      "id": "k",
+      "name": "纯钾主力",
+      "englishName": "Potassium",
+      "label": ["K"],
+      "color": "#70B79B",
+      "volumeMl": 500,
+      "basis": "tank",
+      "days": [1, 3, 5],
+      "enabled": true,
+      "grams": {
+        "k2so4": 33.43,
+        "sorbate": 0.2,
+        "citric": 0.15
+      },
+      "preparation": [
+        "使用温 RO 水溶解主料",
+        "完全溶清后冷却",
+        "加入其他原料并定容"
+      ],
+      "storage": "室温避光"
+    },
+    {
+      "id": "trace",
+      "name": "无铜微量元素",
+      "englishName": "Trace Elements",
+      "label": ["Fe", "Mn", "B", "Zn", "Mo"],
+      "color": "#C69D5E",
+      "volumeMl": 500,
+      "basis": "tank",
+      "days": [2, 4, 6],
+      "enabled": true,
+      "grams": {
+        "dtpaFe11": 9.09,
+        "mn1": 0.92,
+        "solubor": 0.57,
+        "zn7": 0.26,
+        "mo2": 0.02,
+        "sorbate": 0.2,
+        "citric": 0.25
+      },
+      "targetPH": {
+        "min": 4.5,
+        "max": 5.5
+      },
+      "storage": "棕色瓶避光冷藏",
+      "shelfLifeVerified": false
+    },
+    {
+      "id": "mg",
+      "name": "镁矿化液",
+      "englishName": "Magnesium",
+      "label": ["Mg"],
+      "color": "#94BCAD",
+      "volumeMl": 500,
+      "basis": "replacement",
+      "days": [7],
+      "enabled": true,
+      "grams": {
+        "mg7": 50.7,
+        "sorbate": 0.2,
+        "citric": 0.15
+      },
+      "storage": "室温避光"
+    },
+    {
+      "id": "ca",
+      "name": "钙矿化液",
+      "englishName": "Calcium",
+      "label": ["Ca"],
+      "color": "#9EB7C0",
+      "volumeMl": 500,
+      "basis": "replacement",
+      "days": [7],
+      "enabled": true,
+      "grams": {
+        "ca2": 55.02
+      },
+      "storage": "室温避光",
+      "notes": "独立配制，不添加柠檬酸，不与硫酸盐浓缩液混装"
+    },
+    {
+      "id": "bio",
+      "name": "生物调理液",
+      "englishName": "Bio-Conditioner",
+      "label": ["BFA"],
+      "color": "#85400F",
+      "volumeMl": 1000,
+      "basis": "tank",
+      "days": [2, 4, 6],
+      "enabled": false,
+      "grams": {
+        "bfa95": 25,
+        "sorbate": 1
+      },
+      "storage": "避光，保存期限待验证",
+      "notes": "保留原设计剂量。白标鱼虾适用性待确认，暂不入缸"
+    }
+  ],
+  "stocks": [
+    {
+      "id": "stock-mo",
+      "materialId": "mo2",
+      "grams": 0.2,
+      "volumeMl": 100,
+      "targetBottleId": "trace"
+    }
+  ],
+  "tiers": [
+    {
+      "id": "transition",
+      "name": "过渡档",
+      "durationDays": 14,
+      "description": "原方案过渡阶段，磷肥暂停",
+      "doseMl": {
+        "n": 1.7,
+        "p": 0,
+        "k": 9,
+        "trace": 1.7,
+        "mg": 19,
+        "ca": 19,
+        "bio": 5
+      }
+    },
+    {
+      "id": "lean",
+      "name": "瘦肥档",
+      "description": "长期维护参考档",
+      "doseMl": {
+        "n": 1.7,
+        "p": 1.7,
+        "k": 9,
+        "trace": 1.7,
+        "mg": 19,
+        "ca": 19,
+        "bio": 5
+      }
+    },
+    {
+      "id": "boost",
+      "name": "增量档",
+      "description": "水草生长旺盛阶段的候选档位",
+      "doseMl": {
+        "n": 2.5,
+        "p": 3.4,
+        "k": 9.5,
+        "trace": 2.2,
+        "mg": 19,
+        "ca": 19,
+        "bio": 5
+      }
+    }
+  ],
+  "safety": {
+    "firstMineralization": "measured-gh-difference",
+    "requireMeasuredGH": true,
+    "allowCopperAddition": false,
+    "autoActivate": false,
+    "warnings": [
+      "滤筒实际容水量需要确认",
+      "DTPA-Fe 原料库存及含量需要确认",
+      "白标黄腐酸默认关闭",
+      "保存稳定性尚未验证",
+      "不得由 TDS 推算 GH、KH、NO3 或 PO4"
+    ]
+  }
+}
