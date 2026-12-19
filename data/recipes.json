@@ -1,713 +1,1081 @@
 {
-  "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13",
-  "activeDefaultVersion": "v5_1",
-  "tankProfile": {
-    "name": "60×40×40 RO 慢生绿草缸",
-    "dimensionsCm": {
-      "length": 60,
-      "width": 40,
-      "height": 40
-    },
-    "grossVolumeL": 96,
-    "netVolumeL": 75,
-    "waterSource": "100% RO 纯水",
-    "substrate": "水草泥（弱酸性 pH 5.8–6.6，具 CEC 阳离子交换能力）",
-    "lighting": "中等光照",
-    "co2": "稳定供应 CO₂",
-    "flora": [
-      "黑木蕨",
-      "小水榕",
-      "细叶皇冠",
-      "牛毛",
-      "南美叉柱花（重点修复）"
-    ],
-    "fauna": [
-      "黑壳虾",
-      "宝莲灯"
-    ],
-    "latestMeasurements": {
-      "roTdsPpm": 14,
-      "tankTdsPpm": 117,
-      "note": "TDS 不能单独推算 GH、钙镁或硝酸盐。历史聊天记录中的 NO₃ 50 mg/L、PO₄ 0.5 mg/L、GH 7、pH 7、TDS 145–149 尚未核实测量日期，不代表当前水质。"
-    }
+ "schemaVersion": "1.0.0",
+ "updatedAt": "2026-12-19",
+ "activeDefaultVersion": "v5_2",
+ "tankProfile": {
+  "name": "60×40×40 RO 慢生绿草缸",
+  "dimensionsCm": {
+   "length": 60,
+   "width": 40,
+   "height": 40
   },
-  "safetyInvariants": [
-    "严禁将钙盐（CaCl₂·2H₂O）与硫酸盐（MgSO₄·7H₂O / K₂SO₄）配入同一浓缩瓶，防止生成硫酸钙（CaSO₄）沉淀。",
-    "瓶 5B（CaCl₂·2H₂O）严禁添加柠檬酸，防止生成难溶柠檬酸钙沉淀。",
-    "磷肥严禁使用碱性磷酸氢二钾（K₂HPO₄），仅使用弱酸性磷酸二氢钾（KH₂PO₄）。",
-    "微量元素（铁/锰/锌）与磷肥必须物理分瓶，建议错日投加，避免局部高浓度生成磷酸铁沉淀。",
-    "观赏虾缸（黑壳虾）坚持无铜配方；微量盐（<0.1 g）严禁在 0.01 g 电子秤上直称，必须使用母液二次稀释法。",
-    "蒸发补水一律使用 100% 纯 RO 水；仅在换水时按新水量矿化钙镁。"
+  "grossVolumeL": 96,
+  "netVolumeL": 75,
+  "waterSource": "100% RO 纯水",
+  "substrate": "水草泥（2020 年开缸未更换，营养/CEC/缓冲已耗竭，惰性使用 + 根肥）",
+  "lighting": "中等光照",
+  "co2": "稳定供应 CO₂",
+  "flora": [
+   "黑木蕨",
+   "小水榕",
+   "细叶皇冠",
+   "牛毛",
+   "南美叉柱花（重点修复）"
   ],
-  "versions": {
-    "v5_1": {
-      "id": "v5_1",
-      "badge": "V5.1 · 试配保守版",
-      "title": "《水草液肥配方》V5.1（Codex 75 L 试配版）",
-      "author": "Codex / GPT",
-      "status": "小批量试配（100 mL 定容，无防腐剂，暂不常规加氮）",
-      "bottleVolumeMl": 100,
-      "preservative": "无（首次小批量试配，未验证保质期与微生物稳定性；C 瓶低温避光，出现浑浊/絮状/异味停用）",
-      "summary": "基于可能存在历史硝酸盐累积的保守假设，常规仅投加钾+硼钼（A瓶）、磷（B瓶）与铁锰锌（C瓶），氮肥（D瓶）作检测后备用；采用四份 1 mg/mL 计量液解决 0.01 g 家用秤称量精度问题。",
-      "bottles": [
-        {
-          "code": "A 瓶",
-          "name": "钾肥（含硼、钼）",
-          "role": "K / B / Mo",
-          "volumeMl": 100,
-          "storage": "洁净避光容器，室温保存",
-          "ingredients": [
-            {
-              "name": "硫酸钾",
-              "formula": "K₂SO₄",
-              "amount": "5.00 g",
-              "method": "温水溶解，冷却后定容"
-            },
-            {
-              "name": "速乐硼",
-              "formula": "Solubor (~20.5% B)",
-              "amount": "7.50 mg",
-              "method": "取 1 mg/mL 计量液 7.50 mL"
-            },
-            {
-              "name": "二水钼酸钠",
-              "formula": "Na₂MoO₄·2H₂O",
-              "amount": "0.50 mg",
-              "method": "取 1 mg/mL 计量液 0.50 mL"
-            }
-          ],
-          "notes": "计量液体积计入最终 100 mL 定容体积。"
-        },
-        {
-          "code": "B 瓶",
-          "name": "磷肥",
-          "role": "PO₄³⁻ / K",
-          "volumeMl": 100,
-          "storage": "洁净避光容器，室温保存",
-          "ingredients": [
-            {
-              "name": "磷酸二氢钾",
-              "formula": "KH₂PO₄",
-              "amount": "0.32 g",
-              "method": "RO 水溶解定容至 100 mL"
-            }
-          ],
-          "notes": "与 C 瓶错日投加，避免高浓度磷铁结合。"
-        },
-        {
-          "code": "C 瓶",
-          "name": "无铜微肥",
-          "role": "Fe / Mn / Zn",
-          "volumeMl": 100,
-          "storage": "低温避光保存（4°C 冷藏）",
-          "ingredients": [
-            {
-              "name": "IDHA 螯合铁（Fe 8.5%）",
-              "formula": "IDHA-Fe",
-              "amount": "0.26 g",
-              "method": "RO 水先溶主料"
-            },
-            {
-              "name": "一水硫酸锰",
-              "formula": "MnSO₄·H₂O",
-              "amount": "20.00 mg",
-              "method": "取 1 mg/mL 计量液 20.00 mL"
-            },
-            {
-              "name": "七水硫酸锌",
-              "formula": "ZnSO₄·7H₂O",
-              "amount": "2.50 mg",
-              "method": "取 1 mg/mL 计量液 2.50 mL"
-            }
-          ],
-          "notes": "无防腐剂版本，需密切观察是否出现絮状物或浑浊。"
-        },
-        {
-          "code": "D 瓶",
-          "name": "备用氮肥（暂不常规投加）",
-          "role": "NO₃⁻ / K",
-          "volumeMl": 100,
-          "storage": "测得低 NO₃ 后按需现配",
-          "ingredients": [
-            {
-              "name": "硝酸钾",
-              "formula": "KNO₃",
-              "amount": "2.45 g",
-              "method": "RO 水溶解定容至 100 mL"
-            }
-          ],
-          "notes": "每 5 mL 对 75 L 理论增 NO₃⁻ 约 1.00 mg/L、K 约 0.63 mg/L。先实测当前 NO₃ 再决定启用。"
-        }
-      ],
-      "stockSolutions": [
-        {
-          "name": "速乐硼计量液",
-          "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）",
-          "take": "7.50 mL",
-          "target": "A 瓶"
-        },
-        {
-          "name": "二水钼酸钠计量液",
-          "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）",
-          "take": "0.50 mL",
-          "target": "A 瓶"
-        },
-        {
-          "name": "一水硫酸锰计量液",
-          "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）",
-          "take": "20.00 mL",
-          "target": "C 瓶"
-        },
-        {
-          "name": "七水硫酸锌计量液",
-          "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）",
-          "take": "2.50 mL",
-          "target": "C 瓶"
-        }
-      ],
-      "tiers": [
-        {
-          "id": "v5_w12",
-          "name": "前两周试配起步档",
-          "desc": "低剂量安全试水，观察黑壳虾、宝莲灯与南美叉柱花新叶反应",
-          "weeklyPpm": {
-            "NO3": 0.0,
-            "PO4": 0.3,
-            "K": 6.11,
-            "Fe": 0.029
-          },
-          "schedule": [
-            {
-              "day": "周一",
-              "task": "A 瓶 10 mL + B 瓶 5 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周二",
-              "task": "C 瓶 5 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周三",
-              "task": "停肥观察（监测 CO₂ 与虾状态）",
-              "type": "rest"
-            },
-            {
-              "day": "周四",
-              "task": "A 瓶 10 mL + B 瓶 5 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周五",
-              "task": "C 瓶 5 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周六",
-              "task": "停肥观察",
-              "type": "rest"
-            },
-            {
-              "day": "周日",
-              "task": "常规换水 + 按实测 GH 矿化新水",
-              "type": "wc"
-            }
-          ]
-        },
-        {
-          "id": "v5_ref",
-          "name": "后续参考增量档",
-          "desc": "仅在观察与水质测试确认需要提量后逐步切换",
-          "weeklyPpm": {
-            "NO3": 0.0,
-            "PO4": 0.6,
-            "K": 6.23,
-            "Fe": 0.059,
-            "Mn": 0.0173,
-            "B": 0.0041,
-            "Zn": 0.0015,
-            "Mo": 0.00053
-          },
-          "schedule": [
-            {
-              "day": "周一",
-              "task": "A 瓶 10 mL + B 瓶 10 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周二",
-              "task": "C 瓶 10 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周三",
-              "task": "停肥观察（如测 NO₃ 偏低可评估 D 瓶）",
-              "type": "rest"
-            },
-            {
-              "day": "周四",
-              "task": "A 瓶 10 mL + B 瓶 10 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周五",
-              "task": "C 瓶 10 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周六",
-              "task": "停肥观察",
-              "type": "rest"
-            },
-            {
-              "day": "周日",
-              "task": "常规换水 + 按实测 GH 矿化新水",
-              "type": "wc"
-            }
-          ]
-        }
-      ],
-      "remineralization": {
-        "method": "USGS 硬度折算（干粉直溶换水桶）",
-        "caCl2_g_per_10L_per_dGH": 0.17,
-        "mgSO4_g_per_10L_per_dGH": 0.156,
-        "note": "基于新水接近 0 dGH；先测缸水与新水 GH/KH/NO₃/PO₄，不要仅凭 TDS 对整缸直接补钙镁。"
+  "fauna": [
+   "黑壳虾",
+   "宝莲灯"
+  ],
+  "latestMeasurements": {
+   "roTdsPpm": 15,
+   "tankTdsPpm": 130,
+   "note": "2026-12-19 实测：RO 出水 TDS 约 15，缸水 TDS 常年 110–130；换水为全 RO 每周约 30 L，系统总水量 84 L（缸净 75 + 滤筒 9）。GH/KH/NO₃/PO₄ 待测。"
+  }
+ },
+ "safetyInvariants": [
+  "严禁将钙盐（CaCl₂·2H₂O）与硫酸盐（MgSO₄·7H₂O / K₂SO₄）配入同一浓缩瓶，防止生成硫酸钙（CaSO₄）沉淀。",
+  "瓶 5B（CaCl₂·2H₂O）严禁添加柠檬酸，防止生成难溶柠檬酸钙沉淀。",
+  "磷肥严禁使用碱性磷酸氢二钾（K₂HPO₄），仅使用弱酸性磷酸二氢钾（KH₂PO₄）。",
+  "微量元素（铁/锰/锌）与磷肥必须物理分瓶，建议错日投加，避免局部高浓度生成磷酸铁沉淀。",
+  "观赏虾缸（黑壳虾）坚持无铜配方；微量盐（<0.1 g）严禁在 0.01 g 电子秤上直称，必须使用母液二次稀释法。",
+  "蒸发补水一律使用 100% 纯 RO 水；仅在换水时按新水量矿化钙镁。"
+ ],
+ "versions": {
+  "v5_1": {
+   "id": "v5_1",
+   "badge": "V5.1 · 试配保守版",
+   "title": "《水草液肥配方》V5.1（Codex 75 L 试配版）",
+   "author": "Codex / GPT",
+   "status": "小批量试配（100 mL 定容，无防腐剂，暂不常规加氮）",
+   "bottleVolumeMl": 100,
+   "preservative": "无（首次小批量试配，未验证保质期与微生物稳定性；C 瓶低温避光，出现浑浊/絮状/异味停用）",
+   "summary": "基于可能存在历史硝酸盐累积的保守假设，常规仅投加钾+硼钼（A瓶）、磷（B瓶）与铁锰锌（C瓶），氮肥（D瓶）作检测后备用；采用四份 1 mg/mL 计量液解决 0.01 g 家用秤称量精度问题。",
+   "bottles": [
+    {
+     "code": "A 瓶",
+     "name": "钾肥（含硼、钼）",
+     "role": "K / B / Mo",
+     "volumeMl": 100,
+     "storage": "洁净避光容器，室温保存",
+     "ingredients": [
+      {
+       "name": "硫酸钾",
+       "formula": "K₂SO₄",
+       "amount": "5.00 g",
+       "method": "温水溶解，冷却后定容"
       },
-      "limits": [
-        "母液长期稳定性、鱼虾耐受性与植物生长效果尚未实测，须从低剂量起步。",
-        "未主动添加铜，不能保证极长期微量元素供应完全无缺口。",
-        "未加防腐剂，剩余 1 mg/mL 计量液不建议长期留存。",
-        "叶片症状不能单独作为某一元素缺乏的唯一证据，需结合测试剂确认。"
-      ]
-    },
-    "v4_1": {
-      "id": "v4_1",
-      "badge": "V4.1 · 方案 B 正式版",
-      "title": "《水草液肥配方》V4.1 正式版（方案 B 独立分瓶体系）",
-      "author": "Gemini / Aqua Artisan",
-      "status": "长期运行定稿（500 mL 定容，含山梨酸钾 pH 激活防腐 + 滴定泵兼容）",
-      "bottleVolumeMl": 500,
-      "preservative": "全系 0.4 g/L 山梨酸钾（0.20 g / 500 mL）配合柠檬酸控酸（瓶 4 终液控 pH 4.5–5.5，避开 4°C 冷藏析出白絮）",
-      "summary": "N / P / K / 微肥四瓶完全解耦 + 独立 5A/5B 液态钙镁矿化，按「每 100 L 加 1 mL = 规整 ppm」标定；高钾保护南美叉柱花与阴性草老叶，内置 EC/TDS 漂移换水闭环与后期 4 头滴定泵无缝接入。",
-      "bottles": [
-        {
-          "code": "瓶 1 (N-Pro)",
-          "name": "纯氮主肥",
-          "role": "NO₃⁻ +1.33 / K +0.84 ppm (per mL @75L)",
-          "volumeMl": 500,
-          "storage": "pH 3.5–4.5，室温避光（163 g/L，5°C 以上不结晶）",
-          "ingredients": [
-            {
-              "name": "硝酸钾",
-              "formula": "KNO₃",
-              "amount": "81.50 g",
-              "method": "RO 水定容 500 mL"
-            },
-            {
-              "name": "山梨酸钾",
-              "formula": "E202",
-              "amount": "0.20 g",
-              "method": "先溶于 350 mL RO 水"
-            },
-            {
-              "name": "柠檬酸",
-              "formula": "C₆H₈O₇",
-              "amount": "0.15 g",
-              "method": "激活山梨酸抑霉"
-            }
-          ],
-          "notes": "与瓶 2 等体积投加天然锁定 NO₃⁻ : PO₄³⁻ = 10 : 1。"
-        },
-        {
-          "code": "瓶 2 (P-Control)",
-          "name": "独立磷肥",
-          "role": "PO₄³⁻ +0.133 / K +0.055 ppm (per mL @75L)",
-          "volumeMl": 500,
-          "storage": "天然 pH 4.4–4.7，室温避光",
-          "ingredients": [
-            {
-              "name": "磷酸二氢钾",
-              "formula": "KH₂PO₄",
-              "amount": "7.16 g",
-              "method": "严禁用碱性 K₂HPO₄"
-            },
-            {
-              "name": "山梨酸钾",
-              "formula": "E202",
-              "amount": "0.20 g",
-              "method": "若实测 pH >4.8 可补 0.05 g 柠檬酸"
-            }
-          ],
-          "notes": "专用于单独点射抑制绿斑藻（GSA）。"
-        },
-        {
-          "code": "瓶 3 (K-Boost)",
-          "name": "纯钾主力",
-          "role": "K +0.40 ppm (per mL @75L)",
-          "volumeMl": 500,
-          "storage": "45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）",
-          "ingredients": [
-            {
-              "name": "硫酸钾",
-              "formula": "K₂SO₄",
-              "amount": "33.43 g",
-              "method": "温水完全溶清后冷却定容"
-            },
-            {
-              "name": "山梨酸钾",
-              "formula": "E202",
-              "amount": "0.20 g",
-              "method": "防腐"
-            },
-            {
-              "name": "柠檬酸",
-              "formula": "C₆H₈O₇",
-              "amount": "0.15 g",
-              "method": "控酸激活防腐"
-            }
-          ],
-          "notes": "南美叉柱花与阴性草老叶护航核心瓶，独立补钾不连带增氮。"
-        },
-        {
-          "code": "瓶 4 (Trace-V4.1)",
-          "name": "无铜护虾微肥",
-          "role": "Fe +0.027 / Mn +0.0080 ppm (per mL @75L)",
-          "volumeMl": 500,
-          "storage": "实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完",
-          "ingredients": [
-            {
-              "name": "IDHA 螯合铁（8.5%）",
-              "formula": "IDHA-Fe",
-              "amount": "11.76 g",
-              "method": "单独溶于 200 mL 水作溶液 B"
-            },
-            {
-              "name": "一水硫酸锰",
-              "formula": "MnSO₄·H₂O",
-              "amount": "0.92 g",
-              "method": "顺序溶于溶液 A"
-            },
-            {
-              "name": "速乐硼",
-              "formula": "Solubor (~21% B)",
-              "amount": "0.57 g",
-              "method": "顺序溶于溶液 A"
-            },
-            {
-              "name": "七水硫酸锌",
-              "formula": "ZnSO₄·7H₂O",
-              "amount": "0.26 g",
-              "method": "顺序溶于溶液 A"
-            },
-            {
-              "name": "二水钼酸钠",
-              "formula": "Na₂MoO₄·2H₂O",
-              "amount": "0.020 g",
-              "method": "0.20 g/100 mL 母液吸取 10.0 mL"
-            },
-            {
-              "name": "山梨酸钾 + 柠檬酸",
-              "formula": "E202 + C₆H₈O₇",
-              "amount": "0.20 g + 0.15–0.25 g",
-              "method": "合并定容后实测 pH 调至 4.5–5.5"
-            }
-          ],
-          "notes": "元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。"
-        },
-        {
-          "code": "瓶 5A (Mg-Only)",
-          "name": "RO 镁矿化液",
-          "role": "Mg +0.10 ppm / 100L (每 10 mL 升 0.23 dGH)",
-          "volumeMl": 500,
-          "storage": "室温避光",
-          "ingredients": [
-            {
-              "name": "七水硫酸镁",
-              "formula": "MgSO₄·7H₂O",
-              "amount": "50.70 g",
-              "method": "RO 水定容 500 mL"
-            },
-            {
-              "name": "山梨酸钾 + 柠檬酸",
-              "formula": "E202 + C₆H₈O₇",
-              "amount": "0.20 g + 0.15 g",
-              "method": "常规防腐"
-            }
-          ],
-          "notes": "严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。"
-        },
-        {
-          "code": "瓶 5B (Ca-Only)",
-          "name": "RO 钙矿化液",
-          "role": "Ca +0.30 ppm / 100L (每 10 mL 升 0.42 dGH)",
-          "volumeMl": 500,
-          "storage": "常温纯水溶解（微放热），室温避光",
-          "ingredients": [
-            {
-              "name": "二水氯化钙",
-              "formula": "CaCl₂·2H₂O",
-              "amount": "55.02 g",
-              "method": "严禁加柠檬酸！"
-            }
-          ],
-          "notes": "与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。"
-        }
-      ],
-      "stockSolutions": [
-        {
-          "name": "二水钼酸钠母液（可用 10 瓶）",
-          "prep": "0.20 g 定容至 100 mL RO 水（2 mg/mL）",
-          "take": "10.0 mL",
-          "target": "瓶 4 (Trace-V4.1)"
-        }
-      ],
-      "tiers": [
-        {
-          "id": "v4_lean",
-          "name": "档位 1：瘦肥修复档（起步默认）",
-          "desc": "水草泥仍有底肥 + 重点修复南美叉柱花与稳态抑藻",
-          "weeklyPpm": {
-            "NO3": 6.0,
-            "PO4": 0.6,
-            "K": 13.6,
-            "Fe": 0.12
-          },
-          "schedule": [
-            {
-              "day": "周一",
-              "task": "瓶 1: 1.5 mL · 瓶 2: 1.5 mL · 瓶 3: 8.0 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周二",
-              "task": "瓶 4 (微肥): 1.5 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周三",
-              "task": "瓶 1: 1.5 mL · 瓶 2: 1.5 mL · 瓶 3: 8.0 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周四",
-              "task": "瓶 4 (微肥): 1.5 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周五",
-              "task": "瓶 1: 1.5 mL · 瓶 2: 1.5 mL · 瓶 3: 8.0 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周六",
-              "task": "瓶 4 (微肥): 1.5 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周日",
-              "task": "换水 1/3 (25 L) + 瓶 5A 16 mL & 瓶 5B 16 mL",
-              "type": "wc"
-            }
-          ]
-        },
-        {
-          "id": "v4_balanced",
-          "name": "档位 2：均衡稳产档",
-          "desc": "老泥肥力衰减或牛毛/南美叉柱花成片茂盛暴长期",
-          "weeklyPpm": {
-            "NO3": 10.0,
-            "PO4": 1.0,
-            "K": 16.3,
-            "Fe": 0.16
-          },
-          "schedule": [
-            {
-              "day": "周一",
-              "task": "瓶 1: 2.5 mL · 瓶 2: 2.5 mL · 瓶 3: 8.0 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周二",
-              "task": "瓶 4 (微肥): 2.0 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周三",
-              "task": "瓶 1: 2.5 mL · 瓶 2: 2.5 mL · 瓶 3: 8.0 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周四",
-              "task": "瓶 4 (微肥): 2.0 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周五",
-              "task": "瓶 1: 2.5 mL · 瓶 2: 2.5 mL · 瓶 3: 8.0 mL",
-              "type": "macro"
-            },
-            {
-              "day": "周六",
-              "task": "瓶 4 (微肥): 2.0 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周日",
-              "task": "换水 1/3 (25 L) + 瓶 5A 16 mL & 瓶 5B 16 mL",
-              "type": "wc"
-            }
-          ]
-        },
-        {
-          "id": "v4_doser",
-          "name": "4 头滴定泵日滴定（档位 1 / 档位 2）",
-          "desc": "开灯前 30 分钟滴大量元素；开灯后 2 小时错峰滴微肥",
-          "weeklyPpm": {
-            "NO3": 6.0,
-            "PO4": 0.6,
-            "K": 13.6,
-            "Fe": 0.12
-          },
-          "schedule": [
-            {
-              "day": "每日 (档位1)",
-              "task": "开灯前: 瓶1 0.65 mL / 瓶2 0.65 mL / 瓶3 3.45 mL ｜ 开灯后2h: 瓶4 0.65 mL",
-              "type": "macro"
-            },
-            {
-              "day": "每日 (档位2)",
-              "task": "开灯前: 瓶1 1.10 mL / 瓶2 1.10 mL / 瓶3 3.45 mL ｜ 开灯后2h: 瓶4 0.85 mL",
-              "type": "micro"
-            },
-            {
-              "day": "周日",
-              "task": "换水 1/3 (25 L) + 瓶 5A 16 mL & 瓶 5B 16 mL + 复核 EC/TDS",
-              "type": "wc"
-            }
-          ]
-        }
-      ],
-      "remineralization": {
-        "method": "Ca : Mg = 3 : 1 精准配比（目标 4.0–4.5 dGH）",
-        "bottleMl_per_10L_per_dGH": 1.5385,
-        "caCl2_g_per_10L_per_dGH": 0.1692,
-        "mgSO4_g_per_10L_per_dGH": 0.1558,
-        "note": "25 L 新水加瓶 5A 16.0 mL + 瓶 5B 16.0 mL ≈ 4.16 dGH（Ca 19.2 / Mg 6.4 ppm）。"
+      {
+       "name": "速乐硼",
+       "formula": "Solubor (~20.5% B)",
+       "amount": "7.50 mg",
+       "method": "取 1 mg/mL 计量液 7.50 mL"
+      },
+      {
+       "name": "二水钼酸钠",
+       "formula": "Na₂MoO₄·2H₂O",
+       "amount": "0.50 mg",
+       "method": "取 1 mg/mL 计量液 0.50 mL"
       }
+     ],
+     "notes": "计量液体积计入最终 100 mL 定容体积。"
+    },
+    {
+     "code": "B 瓶",
+     "name": "磷肥",
+     "role": "PO₄³⁻ / K",
+     "volumeMl": 100,
+     "storage": "洁净避光容器，室温保存",
+     "ingredients": [
+      {
+       "name": "磷酸二氢钾",
+       "formula": "KH₂PO₄",
+       "amount": "0.32 g",
+       "method": "RO 水溶解定容至 100 mL"
+      }
+     ],
+     "notes": "与 C 瓶错日投加，避免高浓度磷铁结合。"
+    },
+    {
+     "code": "C 瓶",
+     "name": "无铜微肥",
+     "role": "Fe / Mn / Zn",
+     "volumeMl": 100,
+     "storage": "低温避光保存（4°C 冷藏）",
+     "ingredients": [
+      {
+       "name": "IDHA 螯合铁（Fe 8.5%）",
+       "formula": "IDHA-Fe",
+       "amount": "0.26 g",
+       "method": "RO 水先溶主料"
+      },
+      {
+       "name": "一水硫酸锰",
+       "formula": "MnSO₄·H₂O",
+       "amount": "20.00 mg",
+       "method": "取 1 mg/mL 计量液 20.00 mL"
+      },
+      {
+       "name": "七水硫酸锌",
+       "formula": "ZnSO₄·7H₂O",
+       "amount": "2.50 mg",
+       "method": "取 1 mg/mL 计量液 2.50 mL"
+      }
+     ],
+     "notes": "无防腐剂版本，需密切观察是否出现絮状物或浑浊。"
+    },
+    {
+     "code": "D 瓶",
+     "name": "备用氮肥（暂不常规投加）",
+     "role": "NO₃⁻ / K",
+     "volumeMl": 100,
+     "storage": "测得低 NO₃ 后按需现配",
+     "ingredients": [
+      {
+       "name": "硝酸钾",
+       "formula": "KNO₃",
+       "amount": "2.45 g",
+       "method": "RO 水溶解定容至 100 mL"
+      }
+     ],
+     "notes": "每 5 mL 对 75 L 理论增 NO₃⁻ 约 1.00 mg/L、K 约 0.63 mg/L。先实测当前 NO₃ 再决定启用。"
     }
+   ],
+   "stockSolutions": [
+    {
+     "name": "速乐硼计量液",
+     "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）",
+     "take": "7.50 mL",
+     "target": "A 瓶"
+    },
+    {
+     "name": "二水钼酸钠计量液",
+     "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）",
+     "take": "0.50 mL",
+     "target": "A 瓶"
+    },
+    {
+     "name": "一水硫酸锰计量液",
+     "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）",
+     "take": "20.00 mL",
+     "target": "C 瓶"
+    },
+    {
+     "name": "七水硫酸锌计量液",
+     "prep": "0.10 g 定容至 100 mL RO 水（1 mg/mL）",
+     "take": "2.50 mL",
+     "target": "C 瓶"
+    }
+   ],
+   "tiers": [
+    {
+     "id": "v5_w12",
+     "name": "前两周试配起步档",
+     "desc": "低剂量安全试水，观察黑壳虾、宝莲灯与南美叉柱花新叶反应",
+     "weeklyPpm": {
+      "NO3": 0.0,
+      "PO4": 0.3,
+      "K": 6.11,
+      "Fe": 0.029
+     },
+     "schedule": [
+      {
+       "day": "周一",
+       "task": "A 瓶 10 mL + B 瓶 5 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周二",
+       "task": "C 瓶 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周三",
+       "task": "停肥观察（监测 CO₂ 与虾状态）",
+       "type": "rest"
+      },
+      {
+       "day": "周四",
+       "task": "A 瓶 10 mL + B 瓶 5 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周五",
+       "task": "C 瓶 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周六",
+       "task": "停肥观察",
+       "type": "rest"
+      },
+      {
+       "day": "周日",
+       "task": "常规换水 + 按实测 GH 矿化新水",
+       "type": "wc"
+      }
+     ]
+    },
+    {
+     "id": "v5_ref",
+     "name": "后续参考增量档",
+     "desc": "仅在观察与水质测试确认需要提量后逐步切换",
+     "weeklyPpm": {
+      "NO3": 0.0,
+      "PO4": 0.6,
+      "K": 6.23,
+      "Fe": 0.059,
+      "Mn": 0.0173,
+      "B": 0.0041,
+      "Zn": 0.0015,
+      "Mo": 0.00053
+     },
+     "schedule": [
+      {
+       "day": "周一",
+       "task": "A 瓶 10 mL + B 瓶 10 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周二",
+       "task": "C 瓶 10 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周三",
+       "task": "停肥观察（如测 NO₃ 偏低可评估 D 瓶）",
+       "type": "rest"
+      },
+      {
+       "day": "周四",
+       "task": "A 瓶 10 mL + B 瓶 10 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周五",
+       "task": "C 瓶 10 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周六",
+       "task": "停肥观察",
+       "type": "rest"
+      },
+      {
+       "day": "周日",
+       "task": "常规换水 + 按实测 GH 矿化新水",
+       "type": "wc"
+      }
+     ]
+    }
+   ],
+   "remineralization": {
+    "method": "USGS 硬度折算（干粉直溶换水桶）",
+    "caCl2_g_per_10L_per_dGH": 0.17,
+    "mgSO4_g_per_10L_per_dGH": 0.156,
+    "note": "基于新水接近 0 dGH；先测缸水与新水 GH/KH/NO₃/PO₄，不要仅凭 TDS 对整缸直接补钙镁。"
+   },
+   "limits": [
+    "母液长期稳定性、鱼虾耐受性与植物生长效果尚未实测，须从低剂量起步。",
+    "未主动添加铜，不能保证极长期微量元素供应完全无缺口。",
+    "未加防腐剂，剩余 1 mg/mL 计量液不建议长期留存。",
+    "叶片症状不能单独作为某一元素缺乏的唯一证据，需结合测试剂确认。"
+   ]
   },
-  "ecTdsRules": [
+  "v4_1": {
+   "id": "v4_1",
+   "badge": "V4.1 · 方案 B 正式版",
+   "title": "《水草液肥配方》V4.1 正式版（方案 B 独立分瓶体系）",
+   "author": "Gemini / Aqua Artisan",
+   "status": "长期运行定稿（500 mL 定容，含山梨酸钾 pH 激活防腐 + 滴定泵兼容）",
+   "bottleVolumeMl": 500,
+   "preservative": "全系 0.4 g/L 山梨酸钾（0.20 g / 500 mL）配合柠檬酸控酸（瓶 4 终液控 pH 4.5–5.5，避开 4°C 冷藏析出白絮）",
+   "summary": "N / P / K / 微肥四瓶完全解耦 + 独立 5A/5B 液态钙镁矿化，按「每 100 L 加 1 mL = 规整 ppm」标定；高钾保护南美叉柱花与阴性草老叶，内置 EC/TDS 漂移换水闭环与后期 4 头滴定泵无缝接入。",
+   "bottles": [
     {
-      "level": "normal",
-      "label": "正常吸收区",
-      "ecRange": "+0 ~ +40 μS/cm",
-      "tdsRange": "+0 ~ +20 ppm",
-      "status": "养分吸收与投加动态平衡，无多余盐分堆积",
-      "action": "维持当前档位，每周常规换水 1/3（25 L）并矿化。"
+     "code": "瓶 1 (N-Pro)",
+     "name": "纯氮主肥",
+     "role": "NO₃⁻ +1.33 / K +0.84 ppm (per mL @75L)",
+     "volumeMl": 500,
+     "storage": "pH 3.5–4.5，室温避光（163 g/L，5°C 以上不结晶）",
+     "ingredients": [
+      {
+       "name": "硝酸钾",
+       "formula": "KNO₃",
+       "amount": "81.50 g",
+       "method": "RO 水定容 500 mL"
+      },
+      {
+       "name": "山梨酸钾",
+       "formula": "E202",
+       "amount": "0.20 g",
+       "method": "先溶于 350 mL RO 水"
+      },
+      {
+       "name": "柠檬酸",
+       "formula": "C₆H₈O₇",
+       "amount": "0.15 g",
+       "method": "激活山梨酸抑霉"
+      }
+     ],
+     "notes": "与瓶 2 等体积投加天然锁定 NO₃⁻ : PO₄³⁻ = 10 : 1。"
     },
     {
-      "level": "warn",
-      "label": "轻度累积预警",
-      "ecRange": "+40 ~ +80 μS/cm",
-      "tdsRange": "+20 ~ +40 ppm",
-      "status": "慢生阴性草吸收偏缓，或底床仍持续释肥",
-      "action": "正常执行每周换水；观察绿尘/丝藻苗头，必要时下调 N/P 15%–20%。"
+     "code": "瓶 2 (P-Control)",
+     "name": "独立磷肥",
+     "role": "PO₄³⁻ +0.133 / K +0.055 ppm (per mL @75L)",
+     "volumeMl": 500,
+     "storage": "天然 pH 4.4–4.7，室温避光",
+     "ingredients": [
+      {
+       "name": "磷酸二氢钾",
+       "formula": "KH₂PO₄",
+       "amount": "7.16 g",
+       "method": "严禁用碱性 K₂HPO₄"
+      },
+      {
+       "name": "山梨酸钾",
+       "formula": "E202",
+       "amount": "0.20 g",
+       "method": "若实测 pH >4.8 可补 0.05 g 柠檬酸"
+      }
+     ],
+     "notes": "专用于单独点射抑制绿斑藻（GSA）。"
     },
     {
-      "level": "danger",
-      "label": "强制换水红线",
-      "ecRange": "> +100 μS/cm",
-      "tdsRange": "> +50 ~ +60 ppm",
-      "status": "游离无机盐显著过剩（核心换水阈值）",
-      "action": "立即执行 40%–50%（30–37.5 L）换水重置并矿化；下周大量元素下调 20%–30%。"
+     "code": "瓶 3 (K-Boost)",
+     "name": "纯钾主力",
+     "role": "K +0.40 ppm (per mL @75L)",
+     "volumeMl": 500,
+     "storage": "45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）",
+     "ingredients": [
+      {
+       "name": "硫酸钾",
+       "formula": "K₂SO₄",
+       "amount": "33.43 g",
+       "method": "温水完全溶清后冷却定容"
+      },
+      {
+       "name": "山梨酸钾",
+       "formula": "E202",
+       "amount": "0.20 g",
+       "method": "防腐"
+      },
+      {
+       "name": "柠檬酸",
+       "formula": "C₆H₈O₇",
+       "amount": "0.15 g",
+       "method": "控酸激活防腐"
+      }
+     ],
+     "notes": "南美叉柱花与阴性草老叶护航核心瓶，独立补钾不连带增氮。"
     },
     {
-      "level": "drop",
-      "label": "反向跌落异常",
-      "ecRange": "< -30 μS/cm",
-      "tdsRange": "< -15 ppm",
-      "status": "水草泥 CEC 强力吸附钙镁，或误补纯 RO 未矿化",
-      "action": "立即实测 GH；若 GH < 3.0，用钙镁盐/5A+5B 补回 4.0–4.5 dGH。"
+     "code": "瓶 4 (Trace-V4.1)",
+     "name": "无铜护虾微肥",
+     "role": "Fe +0.027 / Mn +0.0080 ppm (per mL @75L)",
+     "volumeMl": 500,
+     "storage": "实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完",
+     "ingredients": [
+      {
+       "name": "IDHA 螯合铁（8.5%）",
+       "formula": "IDHA-Fe",
+       "amount": "11.76 g",
+       "method": "单独溶于 200 mL 水作溶液 B"
+      },
+      {
+       "name": "一水硫酸锰",
+       "formula": "MnSO₄·H₂O",
+       "amount": "0.92 g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "name": "速乐硼",
+       "formula": "Solubor (~21% B)",
+       "amount": "0.57 g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "name": "七水硫酸锌",
+       "formula": "ZnSO₄·7H₂O",
+       "amount": "0.26 g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "name": "二水钼酸钠",
+       "formula": "Na₂MoO₄·2H₂O",
+       "amount": "0.020 g",
+       "method": "0.20 g/100 mL 母液吸取 10.0 mL"
+      },
+      {
+       "name": "山梨酸钾 + 柠檬酸",
+       "formula": "E202 + C₆H₈O₇",
+       "amount": "0.20 g + 0.15–0.25 g",
+       "method": "合并定容后实测 pH 调至 4.5–5.5"
+      }
+     ],
+     "notes": "元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。"
+    },
+    {
+     "code": "瓶 5A (Mg-Only)",
+     "name": "RO 镁矿化液",
+     "role": "Mg +0.10 ppm / 100L (每 10 mL 升 0.23 dGH)",
+     "volumeMl": 500,
+     "storage": "室温避光",
+     "ingredients": [
+      {
+       "name": "七水硫酸镁",
+       "formula": "MgSO₄·7H₂O",
+       "amount": "50.70 g",
+       "method": "RO 水定容 500 mL"
+      },
+      {
+       "name": "山梨酸钾 + 柠檬酸",
+       "formula": "E202 + C₆H₈O₇",
+       "amount": "0.20 g + 0.15 g",
+       "method": "常规防腐"
+      }
+     ],
+     "notes": "严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。"
+    },
+    {
+     "code": "瓶 5B (Ca-Only)",
+     "name": "RO 钙矿化液",
+     "role": "Ca +0.30 ppm / 100L (每 10 mL 升 0.42 dGH)",
+     "volumeMl": 500,
+     "storage": "常温纯水溶解（微放热），室温避光",
+     "ingredients": [
+      {
+       "name": "二水氯化钙",
+       "formula": "CaCl₂·2H₂O",
+       "amount": "55.02 g",
+       "method": "严禁加柠檬酸！"
+      }
+     ],
+     "notes": "与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。"
     }
-  ],
-  "diagnostics": [
+   ],
+   "stockSolutions": [
     {
-      "id": "k_def",
-      "symptom": "老叶针孔穿孔、叶缘发黄破损脱落",
-      "targetPlant": "南美叉柱花 / 黑木蕨 / 小水榕",
-      "cause": "典型缺钾（K）——南美叉柱花高度嗜钾",
-      "v5Action": "优先核查是否处于前两周低剂量期；确认 A 瓶正常投加（必要时评估每周额外补 K）。",
-      "v4Action": "保持瓶 1/2/4 不变，单独将瓶 3 (K-Boost) 提至 10.0 mL/次（周总 K ~16.0 ppm），观察新叶 14 天。"
-    },
-    {
-      "id": "ca_mg_def",
-      "symptom": "新叶卷曲、扭曲畸形、叶尖白化发脆",
-      "targetPlant": "南美叉柱花 / 细叶皇冠",
-      "cause": "RO 水钙镁矿化不足或水草泥 CEC 吸走二价离子",
-      "v5Action": "立即测试缸水与新水 GH/KH，按 10 L 换水桶钙镁表逐步矿化新水，忌仅凭 TDS 盲补。",
-      "v4Action": "实测缸内 GH，严格执行瓶 5A + 5B 等体积矿化，将缸水与新水稳在 4.0–4.5 dGH（Ca:Mg = 3:1）。"
-    },
-    {
-      "id": "gsa",
-      "symptom": "缸壁或小水榕/细叶皇冠老叶长绿斑藻（GSA）",
-      "targetPlant": "小水榕 / 细叶皇冠 / 缸壁",
-      "cause": "磷（PO₄³⁻）相对不足，N:P 比例失衡",
-      "v5Action": "结合 PO₄ 实测结果，从前两周 B 瓶 5 mL 过渡至后续参考量 10 mL。",
-      "v4Action": "其他瓶不变，每周额外用瓶 2 (P-Control) 点射 2.5–3.5 mL（+0.33–0.47 ppm PO₄³⁻），连用 2 周。"
-    },
-    {
-      "id": "leggy",
-      "symptom": "茎节瘦长徒长、下部掉叶仅剩顶芽",
-      "targetPlant": "南美叉柱花",
-      "cause": "底层照度被遮挡或底部水流死角导致 CO₂ 供给不足",
-      "v5Action": "优先排查非营养因素：修剪遮光老叶，改善前景水流与 CO₂ 扩散，打顶重插健康顶芽。",
-      "v4Action": "疏剪遮光黑木蕨/皇冠老叶，调整出水口轻扫前景；剪取健康顶芽重插至亮处。"
-    },
-    {
-      "id": "fe_def",
-      "symptom": "顶芽发黄脉绿（缺铁失绿）或整株停滞",
-      "targetPlant": "南美叉柱花 / 牛毛",
-      "cause": "微肥不足、pH 偏高影响 IDHA-Fe 活性，或底床板结",
-      "v5Action": "核查 pH（IDHA-Fe 偏好弱酸），按观察逐步将 C 瓶从 5 mL 过渡到 10 mL，并检查根系。",
-      "v4Action": "确认缸水 pH ≤ 6.6，将瓶 4 调至 2.0 mL/次；若无起色拔株检查根系是否发黑腐烂。"
+     "name": "二水钼酸钠母液（可用 10 瓶）",
+     "prep": "0.20 g 定容至 100 mL RO 水（2 mg/mL）",
+     "take": "10.0 mL",
+     "target": "瓶 4 (Trace-V4.1)"
     }
-  ],
-  "upgradeRoadmap": [
+   ],
+   "tiers": [
     {
-      "module": "瓶 4 铁源升级 A（主流首选）",
-      "current": "IDHA-Fe (8.5%) 11.76 g（稳态上限 pH ~6.5）",
-      "upgrade": "DTPA-Fe (11%) 9.09 g（其余微肥与防腐不变）",
-      "benefit": "有效 pH 窗口扩至 7.5，兼容老泥失效或弱 CO₂，不黄水",
-      "dosingImpact": "含铁量完全一致（+0.027 ppm/mL），原施肥表零改动"
+     "id": "v4_lean",
+     "name": "档位 1：瘦肥修复档（起步默认）",
+     "desc": "水草泥仍有底肥 + 重点修复南美叉柱花与稳态抑藻",
+     "weeklyPpm": {
+      "NO3": 6.0,
+      "PO4": 0.6,
+      "K": 13.6,
+      "Fe": 0.12
+     },
+     "schedule": [
+      {
+       "day": "周一",
+       "task": "瓶 1: 1.5 mL · 瓶 2: 1.5 mL · 瓶 3: 8.0 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周二",
+       "task": "瓶 4 (微肥): 1.5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周三",
+       "task": "瓶 1: 1.5 mL · 瓶 2: 1.5 mL · 瓶 3: 8.0 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周四",
+       "task": "瓶 4 (微肥): 1.5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周五",
+       "task": "瓶 1: 1.5 mL · 瓶 2: 1.5 mL · 瓶 3: 8.0 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周六",
+       "task": "瓶 4 (微肥): 1.5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周日",
+       "task": "换水 1/3 (25 L) + 瓶 5A 16 mL & 瓶 5B 16 mL",
+       "type": "wc"
+      }
+     ]
     },
     {
-      "module": "瓶 4 铁源升级 B（高 pH 复配）",
-      "current": "IDHA-Fe (8.5%) 11.76 g",
-      "upgrade": "DTPA-Fe (11%) 7.73 g + EDDHA-Fe (6%) 2.50 g",
-      "benefit": "85%+15% 复配，EDDHA 稳定至 pH 9.0+，根治中性水体缺铁",
-      "dosingImpact": "投加量零改动；EDDHA 略带琥珀/粉橙色但不影响草态"
+     "id": "v4_balanced",
+     "name": "档位 2：均衡稳产档",
+     "desc": "老泥肥力衰减或牛毛/南美叉柱花成片茂盛暴长期",
+     "weeklyPpm": {
+      "NO3": 10.0,
+      "PO4": 1.0,
+      "K": 16.3,
+      "Fe": 0.16
+     },
+     "schedule": [
+      {
+       "day": "周一",
+       "task": "瓶 1: 2.5 mL · 瓶 2: 2.5 mL · 瓶 3: 8.0 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周二",
+       "task": "瓶 4 (微肥): 2.0 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周三",
+       "task": "瓶 1: 2.5 mL · 瓶 2: 2.5 mL · 瓶 3: 8.0 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周四",
+       "task": "瓶 4 (微肥): 2.0 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周五",
+       "task": "瓶 1: 2.5 mL · 瓶 2: 2.5 mL · 瓶 3: 8.0 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周六",
+       "task": "瓶 4 (微肥): 2.0 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周日",
+       "task": "换水 1/3 (25 L) + 瓶 5A 16 mL & 瓶 5B 16 mL",
+       "type": "wc"
+      }
+     ]
     },
     {
-      "module": "瓶 4 铁源升级 C（速效+长效）",
-      "current": "IDHA-Fe (8.5%) 11.76 g",
-      "upgrade": "DTPA-Fe (11%) 6.36 g + 二水葡糖酸亚铁 2.61 g",
-      "benefit": "二价铁（Fe²⁺）免还原酶极速吸收 + DTPA 缓释",
-      "dosingImpact": "投加量零改动；须避光冷藏并在 1–2 个月内用完"
-    },
-    {
-      "module": "瓶 3 钾源升级（2 倍浓缩高溶）",
-      "current": "纯 K₂SO₄ 33.43 g（+0.40 ppm K / mL）",
-      "upgrade": "K₂SO₄ 25.00 g + 氯化钾 KCl 35.81 g（+0.80 ppm K / mL）",
-      "benefit": "2 倍浓缩，冬季绝不结晶，周氯离子负荷仅 ~5.5 ppm",
-      "dosingImpact": "瓶 3 用量直接减半（8.0 mL → 4.0 mL/次；滴定泵 1.7 mL/日）"
-    },
-    {
-      "module": "瓶 3 纯 KCl 极速版",
-      "current": "纯 K₂SO₄ 33.43 g",
-      "upgrade": "纯氯化钾 KCl 57.20 g（+0.80 ppm K / mL）",
-      "benefit": "冷水即溶、成本极低；换水镁盐已提供充足硫酸根",
-      "dosingImpact": "用量直接减半（4.0 mL/次）；周带入 ~8.7 ppm Cl⁻，保持常规换水"
+     "id": "v4_doser",
+     "name": "4 头滴定泵日滴定（档位 1 / 档位 2）",
+     "desc": "开灯前 30 分钟滴大量元素；开灯后 2 小时错峰滴微肥",
+     "weeklyPpm": {
+      "NO3": 6.0,
+      "PO4": 0.6,
+      "K": 13.6,
+      "Fe": 0.12
+     },
+     "schedule": [
+      {
+       "day": "每日 (档位1)",
+       "task": "开灯前: 瓶1 0.65 mL / 瓶2 0.65 mL / 瓶3 3.45 mL ｜ 开灯后2h: 瓶4 0.65 mL",
+       "type": "macro"
+      },
+      {
+       "day": "每日 (档位2)",
+       "task": "开灯前: 瓶1 1.10 mL / 瓶2 1.10 mL / 瓶3 3.45 mL ｜ 开灯后2h: 瓶4 0.85 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周日",
+       "task": "换水 1/3 (25 L) + 瓶 5A 16 mL & 瓶 5B 16 mL + 复核 EC/TDS",
+       "type": "wc"
+      }
+     ]
     }
-  ]
+   ],
+   "remineralization": {
+    "method": "Ca : Mg = 3 : 1 精准配比（目标 4.0–4.5 dGH）",
+    "bottleMl_per_10L_per_dGH": 1.5385,
+    "caCl2_g_per_10L_per_dGH": 0.1692,
+    "mgSO4_g_per_10L_per_dGH": 0.1558,
+    "note": "25 L 新水加瓶 5A 16.0 mL + 瓶 5B 16.0 mL ≈ 4.16 dGH（Ca 19.2 / Mg 6.4 ppm）。"
+   }
+  },
+  "v5_2": {
+   "id": "v5_2",
+   "badge": "V5.2 · 84 L 系统版",
+   "title": "《水草液肥配方》V5.2（84 L 系统瘦肥版）",
+   "author": "Muse / Aqua Artisan",
+   "status": "长期运行版（500 mL 定容，原料以现存 V3.2 库存为准，仅二水氯化钙需新购）",
+   "bottleVolumeMl": 500,
+   "preservative": "全系 0.4 g/L 山梨酸钾（0.20 g / 500 mL）配合柠檬酸控酸（瓶 4 终液控 pH 4.5–5.5）",
+   "summary": "针对本缸实际系统标定：缸净水 75 L + 9 L 滤筒 = 84 L，每周换水 30 L 全 RO（有效换水率 36%），底床为 2020 年老水草泥惰性使用 + 根肥。沿 V4.1 瘦肥架构（氮/磷/钾/微肥分瓶解耦、大量与微量错日、5A/5B 钙镁矿化），原料全部采用 V3.2 现存库存（DTPA 螯合铁替代 IDHA），每 mL 的 ppm 按 84 L 重算；根肥承担根区营养，水体磷走低量。",
+   "bottles": [
+    {
+     "code": "瓶 1 (N-Pro)",
+     "name": "纯氮主肥",
+     "role": "NO₃⁻ +1.19 / K +0.75 ppm (per mL @84L)",
+     "volumeMl": 500,
+     "storage": "室温避光（163 g/L，5°C 以上不结晶）",
+     "ingredients": [
+      {
+       "name": "硝酸钾",
+       "formula": "KNO₃",
+       "amount": "81.50 g",
+       "method": "RO 水定容 500 mL"
+      },
+      {
+       "name": "山梨酸钾",
+       "formula": "E202",
+       "amount": "0.20 g",
+       "method": "先溶于 350 mL RO 水"
+      },
+      {
+       "name": "柠檬酸",
+       "formula": "C₆H₈O₇",
+       "amount": "0.15 g",
+       "method": "激活山梨酸抑霉"
+      }
+     ],
+     "notes": "与瓶 2 等体积投加锁定 NO₃⁻ : PO₄³⁻ ≈ 10 : 1。"
+    },
+    {
+     "code": "瓶 2 (P-Control)",
+     "name": "独立磷肥",
+     "role": "PO₄³⁻ +0.119 / K +0.049 ppm (per mL @84L)",
+     "volumeMl": 500,
+     "storage": "天然 pH 4.4–4.7，室温避光",
+     "ingredients": [
+      {
+       "name": "磷酸二氢钾",
+       "formula": "KH₂PO₄",
+       "amount": "7.16 g",
+       "method": "严禁用碱性 K₂HPO₄"
+      },
+      {
+       "name": "山梨酸钾",
+       "formula": "E202",
+       "amount": "0.20 g",
+       "method": "若实测 pH >4.8 可补 0.05 g 柠檬酸"
+      }
+     ],
+     "notes": "老泥已不吸磷，磷残留全在水体；绿斑藻复发时先查 CO₂ 与光照，再升量。"
+    },
+    {
+     "code": "瓶 3 (K-Boost)",
+     "name": "纯钾主力",
+     "role": "K +0.357 ppm (per mL @84L)",
+     "volumeMl": 500,
+     "storage": "45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）",
+     "ingredients": [
+      {
+       "name": "硫酸钾",
+       "formula": "K₂SO₄",
+       "amount": "33.43 g",
+       "method": "温水完全溶清后冷却定容"
+      },
+      {
+       "name": "山梨酸钾",
+       "formula": "E202",
+       "amount": "0.20 g",
+       "method": "防腐"
+      },
+      {
+       "name": "柠檬酸",
+       "formula": "C₆H₈O₇",
+       "amount": "0.15 g",
+       "method": "控酸激活防腐"
+      }
+     ],
+     "notes": "独立补钾不连带增氮；本缸实测钾不缺，维持量即可，勿用氯化钾替代作主钾源。"
+    },
+    {
+     "code": "瓶 4 (Trace-DTPA)",
+     "name": "无铜护虾微肥（DTPA 版）",
+     "role": "Fe +0.024 / Mn +0.0071 / B +0.0029 / Zn +0.0014 / Mo +0.0002 ppm (per mL @84L)",
+     "volumeMl": 500,
+     "storage": "实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完",
+     "ingredients": [
+      {
+       "name": "DTPA 螯合铁（11%）",
+       "formula": "DTPA-Fe",
+       "amount": "9.09 g",
+       "method": "单独溶于 200 mL 水作溶液 B（有效 pH 窗口至 7.5）"
+      },
+      {
+       "name": "一水硫酸锰",
+       "formula": "MnSO₄·H₂O",
+       "amount": "0.92 g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "name": "速乐硼",
+       "formula": "Solubor (~21% B)",
+       "amount": "0.57 g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "name": "七水硫酸锌",
+       "formula": "ZnSO₄·7H₂O",
+       "amount": "0.26 g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "name": "二水钼酸钠",
+       "formula": "Na₂MoO₄·2H₂O",
+       "amount": "0.020 g",
+       "method": "0.20 g/100 mL 母液吸取 10.0 mL"
+      },
+      {
+       "name": "山梨酸钾 + 柠檬酸",
+       "formula": "E202 + C₆H₈O₇",
+       "amount": "0.20 g + 0.25 g",
+       "method": "合并定容后实测 pH 调至 4.5–5.5"
+      }
+     ],
+     "notes": "元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。与瓶 2 错日投加，避免磷酸铁沉淀。"
+    },
+    {
+     "code": "瓶 5A (Mg-Only)",
+     "name": "RO 镁矿化液",
+     "role": "每 mL 含 Mg 10.0 mg（每 10 mL 升 0.27 dGH @84L）",
+     "volumeMl": 500,
+     "storage": "室温避光",
+     "ingredients": [
+      {
+       "name": "七水硫酸镁",
+       "formula": "MgSO₄·7H₂O",
+       "amount": "50.70 g",
+       "method": "RO 水定容 500 mL"
+      },
+      {
+       "name": "山梨酸钾 + 柠檬酸",
+       "formula": "E202 + C₆H₈O₇",
+       "amount": "0.20 g + 0.15 g",
+       "method": "常规防腐"
+      }
+     ],
+     "notes": "严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。"
+    },
+    {
+     "code": "瓶 5B (Ca-Only)",
+     "name": "RO 钙矿化液",
+     "role": "每 mL 含 Ca 30.0 mg（每 10 mL 升 0.50 dGH @84L）",
+     "volumeMl": 500,
+     "storage": "常温纯水溶解（微放热），室温避光",
+     "ingredients": [
+      {
+       "name": "二水氯化钙",
+       "formula": "CaCl₂·2H₂O",
+       "amount": "55.02 g",
+       "method": "严禁加柠檬酸！（此原料需新购，V3.2 库存无钙盐）"
+      }
+     ],
+     "notes": "与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。"
+    },
+    {
+     "code": "瓶 6 (Bio-Conditioner)",
+     "name": "生物调理液",
+     "role": "黄腐酸调理（沿用 V3.2 No.5）",
+     "volumeMl": 1000,
+     "storage": "室温避光",
+     "ingredients": [
+      {
+       "name": "95% 生化黄腐酸",
+       "formula": "BFA",
+       "amount": "25.0 g",
+       "method": "RO 水定容 1000 mL"
+      },
+      {
+       "name": "山梨酸钾",
+       "formula": "E202",
+       "amount": "1.0 g",
+       "method": "防腐"
+      }
+     ],
+     "notes": "每周 3 次、每次 5 mL，与微肥同日投加；水色微黄属正常。"
+    }
+   ],
+   "stockSolutions": [
+    {
+     "name": "二水钼酸钠母液（可用 10 瓶）",
+     "prep": "0.20 g 定容至 100 mL RO 水（2 mg/mL）",
+     "take": "10.0 mL",
+     "target": "瓶 4 (Trace-DTPA)"
+    }
+   ],
+   "tiers": [
+    {
+     "id": "v52_transition",
+     "name": "过渡档（切换后前 2 周）",
+     "desc": "磷停投让历史残留自然下降；若实测 PO₄ < 2 ppm 可跳过本档直接进瘦肥档",
+     "weeklyPpm": {
+      "NO3": 6.1,
+      "PO4": 0.0,
+      "K": 13.9,
+      "Fe": 0.123
+     },
+     "schedule": [
+      {
+       "day": "周一",
+       "task": "瓶 1: 1.7 mL · 瓶 3: 9 mL（瓶 2 停投）",
+       "type": "macro"
+      },
+      {
+       "day": "周二",
+       "task": "瓶 4 (微肥): 1.7 mL · 瓶 6: 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周三",
+       "task": "瓶 1: 1.7 mL · 瓶 3: 9 mL（瓶 2 停投）",
+       "type": "macro"
+      },
+      {
+       "day": "周四",
+       "task": "瓶 4 (微肥): 1.7 mL · 瓶 6: 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周五",
+       "task": "瓶 1: 1.7 mL · 瓶 3: 9 mL（瓶 2 停投）",
+       "type": "macro"
+      },
+      {
+       "day": "周六",
+       "task": "瓶 4 (微肥): 1.7 mL · 瓶 6: 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周日",
+       "task": "换水 30 L（全 RO）+ 新水加瓶 5A 19 mL & 瓶 5B 19 mL；GH<3 时另分 3 天补 5A/5B 各 55 mL",
+       "type": "wc"
+      }
+     ]
+    },
+    {
+     "id": "v52_lean",
+     "name": "瘦肥档（长期默认）",
+     "desc": "根肥供根区、水体瘦肥供全缸；南美叉柱花与黑木蕨修复维护",
+     "weeklyPpm": {
+      "NO3": 6.1,
+      "PO4": 0.61,
+      "K": 13.9,
+      "Fe": 0.123,
+      "Mn": 0.036,
+      "B": 0.014,
+      "Zn": 0.007,
+      "Mo": 0.001
+     },
+     "schedule": [
+      {
+       "day": "周一",
+       "task": "瓶 1: 1.7 mL · 瓶 2: 1.7 mL · 瓶 3: 9 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周二",
+       "task": "瓶 4 (微肥): 1.7 mL · 瓶 6: 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周三",
+       "task": "瓶 1: 1.7 mL · 瓶 2: 1.7 mL · 瓶 3: 9 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周四",
+       "task": "瓶 4 (微肥): 1.7 mL · 瓶 6: 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周五",
+       "task": "瓶 1: 1.7 mL · 瓶 2: 1.7 mL · 瓶 3: 9 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周六",
+       "task": "瓶 4 (微肥): 1.7 mL · 瓶 6: 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周日",
+       "task": "换水 30 L（全 RO）+ 新水加瓶 5A 19 mL & 瓶 5B 19 mL + 复核 TDS",
+       "type": "wc"
+      }
+     ]
+    },
+    {
+     "id": "v52_boost",
+     "name": "增量档（茂盛期/绿斑藻预案）",
+     "desc": "NO₃ 残留 <3 ppm 或绿斑藻复发且 CO₂/光照已排查时启用",
+     "weeklyPpm": {
+      "NO3": 8.9,
+      "PO4": 1.2,
+      "K": 16.3,
+      "Fe": 0.159
+     },
+     "schedule": [
+      {
+       "day": "周一",
+       "task": "瓶 1: 2.5 mL · 瓶 2: 3.4 mL · 瓶 3: 9.5 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周二",
+       "task": "瓶 4 (微肥): 2.2 mL · 瓶 6: 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周三",
+       "task": "瓶 1: 2.5 mL · 瓶 2: 3.4 mL · 瓶 3: 9.5 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周四",
+       "task": "瓶 4 (微肥): 2.2 mL · 瓶 6: 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周五",
+       "task": "瓶 1: 2.5 mL · 瓶 2: 3.4 mL · 瓶 3: 9.5 mL",
+       "type": "macro"
+      },
+      {
+       "day": "周六",
+       "task": "瓶 4 (微肥): 2.2 mL · 瓶 6: 5 mL",
+       "type": "micro"
+      },
+      {
+       "day": "周日",
+       "task": "换水 30 L（全 RO）+ 新水加瓶 5A 19 mL & 瓶 5B 19 mL + 复核 TDS",
+       "type": "wc"
+      }
+     ]
+    }
+   ],
+   "remineralization": {
+    "method": "Ca : Mg = 3 : 1 精准配比（目标 4.2 dGH，Ca 19.2 / Mg 6.4 ppm）",
+    "bottleMl_per_10L_per_dGH": 1.5385,
+    "caCl2_g_per_10L_per_dGH": 0.1692,
+    "mgSO4_g_per_10L_per_dGH": 0.1558,
+    "note": "30 L 新水加瓶 5A 19 mL + 瓶 5B 19 mL ≈ 4.16 dGH。首次补齐：GH 实测 <3 时分 3 天补 5A/5B 各 55 mL（每天约 18 mL）；GH ≥3 跳过。蒸发补水只用纯 RO。"
+   },
+   "limits": [
+    "本版按 84 L 系统（缸净 75 L + 滤筒 9 L）与每周换水 30 L 标定；换水量或滤筒变更时按比例重算。",
+    "底床为 2020 年老水草泥惰性使用：无营养、无吸附、无缓冲，根区营养靠根肥，水体投加不可断档。",
+    "二水氯化钙（CaCl₂·2H₂O）为唯一需新购原料；钙补齐前叉柱花老叶问题可能持续。",
+    "磷残留与 GH 未实测前按过渡档起步；测得 PO₄/GH/NO₃ 后按微调规则定档（PO₄>3 瓶 2 减半，NO₃<3 升增量档，GH<3.5 矿化加 20%）。",
+    "根肥批次加量时水体磷维持低量不变；根肥含铜成分需避开虾直接接触颗粒。"
+   ]
+  }
+ },
+ "ecTdsRules": [
+  {
+   "level": "normal",
+   "label": "正常吸收区",
+   "ecRange": "+0 ~ +40 μS/cm",
+   "tdsRange": "+0 ~ +20 ppm",
+   "status": "养分吸收与投加动态平衡，无多余盐分堆积",
+   "action": "维持当前档位，每周常规换水 1/3（25 L）并矿化。"
+  },
+  {
+   "level": "warn",
+   "label": "轻度累积预警",
+   "ecRange": "+40 ~ +80 μS/cm",
+   "tdsRange": "+20 ~ +40 ppm",
+   "status": "慢生阴性草吸收偏缓，或底床仍持续释肥",
+   "action": "正常执行每周换水；观察绿尘/丝藻苗头，必要时下调 N/P 15%–20%。"
+  },
+  {
+   "level": "danger",
+   "label": "强制换水红线",
+   "ecRange": "> +100 μS/cm",
+   "tdsRange": "> +50 ~ +60 ppm",
+   "status": "游离无机盐显著过剩（核心换水阈值）",
+   "action": "立即执行 40%–50%（30–37.5 L）换水重置并矿化；下周大量元素下调 20%–30%。"
+  },
+  {
+   "level": "drop",
+   "label": "反向跌落异常",
+   "ecRange": "< -30 μS/cm",
+   "tdsRange": "< -15 ppm",
+   "status": "水草泥 CEC 强力吸附钙镁，或误补纯 RO 未矿化",
+   "action": "立即实测 GH；若 GH < 3.0，用钙镁盐/5A+5B 补回 4.0–4.5 dGH。"
+  }
+ ],
+ "diagnostics": [
+  {
+   "id": "k_def",
+   "symptom": "老叶针孔穿孔、叶缘发黄破损脱落",
+   "targetPlant": "南美叉柱花 / 黑木蕨 / 小水榕",
+   "cause": "典型缺钾（K）——南美叉柱花高度嗜钾",
+   "v5Action": "优先核查是否处于前两周低剂量期；确认 A 瓶正常投加（必要时评估每周额外补 K）。",
+   "v4Action": "保持瓶 1/2/4 不变，单独将瓶 3 (K-Boost) 提至 10.0 mL/次（周总 K ~16.0 ppm），观察新叶 14 天。"
+  },
+  {
+   "id": "ca_mg_def",
+   "symptom": "新叶卷曲、扭曲畸形、叶尖白化发脆",
+   "targetPlant": "南美叉柱花 / 细叶皇冠",
+   "cause": "RO 水钙镁矿化不足或水草泥 CEC 吸走二价离子",
+   "v5Action": "立即测试缸水与新水 GH/KH，按 10 L 换水桶钙镁表逐步矿化新水，忌仅凭 TDS 盲补。",
+   "v4Action": "实测缸内 GH，严格执行瓶 5A + 5B 等体积矿化，将缸水与新水稳在 4.0–4.5 dGH（Ca:Mg = 3:1）。"
+  },
+  {
+   "id": "gsa",
+   "symptom": "缸壁或小水榕/细叶皇冠老叶长绿斑藻（GSA）",
+   "targetPlant": "小水榕 / 细叶皇冠 / 缸壁",
+   "cause": "磷（PO₄³⁻）相对不足，N:P 比例失衡",
+   "v5Action": "结合 PO₄ 实测结果，从前两周 B 瓶 5 mL 过渡至后续参考量 10 mL。",
+   "v4Action": "其他瓶不变，每周额外用瓶 2 (P-Control) 点射 2.5–3.5 mL（+0.33–0.47 ppm PO₄³⁻），连用 2 周。"
+  },
+  {
+   "id": "leggy",
+   "symptom": "茎节瘦长徒长、下部掉叶仅剩顶芽",
+   "targetPlant": "南美叉柱花",
+   "cause": "底层照度被遮挡或底部水流死角导致 CO₂ 供给不足",
+   "v5Action": "优先排查非营养因素：修剪遮光老叶，改善前景水流与 CO₂ 扩散，打顶重插健康顶芽。",
+   "v4Action": "疏剪遮光黑木蕨/皇冠老叶，调整出水口轻扫前景；剪取健康顶芽重插至亮处。"
+  },
+  {
+   "id": "fe_def",
+   "symptom": "顶芽发黄脉绿（缺铁失绿）或整株停滞",
+   "targetPlant": "南美叉柱花 / 牛毛",
+   "cause": "微肥不足、pH 偏高影响 IDHA-Fe 活性，或底床板结",
+   "v5Action": "核查 pH（IDHA-Fe 偏好弱酸），按观察逐步将 C 瓶从 5 mL 过渡到 10 mL，并检查根系。",
+   "v4Action": "确认缸水 pH ≤ 6.6，将瓶 4 调至 2.0 mL/次；若无起色拔株检查根系是否发黑腐烂。"
+  }
+ ],
+ "upgradeRoadmap": [
+  {
+   "module": "瓶 4 铁源升级 A（主流首选）",
+   "current": "IDHA-Fe (8.5%) 11.76 g（稳态上限 pH ~6.5）",
+   "upgrade": "DTPA-Fe (11%) 9.09 g（其余微肥与防腐不变）",
+   "benefit": "有效 pH 窗口扩至 7.5，兼容老泥失效或弱 CO₂，不黄水",
+   "dosingImpact": "含铁量完全一致（+0.027 ppm/mL），原施肥表零改动"
+  },
+  {
+   "module": "瓶 4 铁源升级 B（高 pH 复配）",
+   "current": "IDHA-Fe (8.5%) 11.76 g",
+   "upgrade": "DTPA-Fe (11%) 7.73 g + EDDHA-Fe (6%) 2.50 g",
+   "benefit": "85%+15% 复配，EDDHA 稳定至 pH 9.0+，根治中性水体缺铁",
+   "dosingImpact": "投加量零改动；EDDHA 略带琥珀/粉橙色但不影响草态"
+  },
+  {
+   "module": "瓶 4 铁源升级 C（速效+长效）",
+   "current": "IDHA-Fe (8.5%) 11.76 g",
+   "upgrade": "DTPA-Fe (11%) 6.36 g + 二水葡糖酸亚铁 2.61 g",
+   "benefit": "二价铁（Fe²⁺）免还原酶极速吸收 + DTPA 缓释",
+   "dosingImpact": "投加量零改动；须避光冷藏并在 1–2 个月内用完"
+  },
+  {
+   "module": "瓶 3 钾源升级（2 倍浓缩高溶）",
+   "current": "纯 K₂SO₄ 33.43 g（+0.40 ppm K / mL）",
+   "upgrade": "K₂SO₄ 25.00 g + 氯化钾 KCl 35.81 g（+0.80 ppm K / mL）",
+   "benefit": "2 倍浓缩，冬季绝不结晶，周氯离子负荷仅 ~5.5 ppm",
+   "dosingImpact": "瓶 3 用量直接减半（8.0 mL → 4.0 mL/次；滴定泵 1.7 mL/日）"
+  },
+  {
+   "module": "瓶 3 纯 KCl 极速版",
+   "current": "纯 K₂SO₄ 33.43 g",
+   "upgrade": "纯氯化钾 KCl 57.20 g（+0.80 ppm K / mL）",
+   "benefit": "冷水即溶、成本极低；换水镁盐已提供充足硫酸根",
+   "dosingImpact": "用量直接减半（4.0 mL/次）；周带入 ~8.7 ppm Cl⁻，保持常规换水"
+  }
+ ]
 }
