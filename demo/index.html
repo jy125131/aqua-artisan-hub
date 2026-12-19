@@ -272,7 +272,7 @@ function glass(i,c,b){
 const fa=b===fulvic,print=fa?'BFA':b.role;
 const parts=print.split(' · '),lines=[];
 for(let n=0;n<parts.length;n+=3)lines.push(parts.slice(n,n+3).join(' · '));
-const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:current().b[i].items[0][0]);
+const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:b.items[0]?.[0]);
 return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color:${c}"><defs>
 <linearGradient id="pe${i}"><stop stop-color="#a5a9a8"/><stop offset=".05" stop-color="#dadfdf"/><stop offset=".18" stop-color="#fcfdfd"/><stop offset=".36" stop-color="#f5f7f6"/><stop offset=".7" stop-color="#d7dcdb"/><stop offset=".92" stop-color="#bbc0c0"/><stop offset="1" stop-color="#edf0ef"/></linearGradient>
 <linearGradient id="top${i}" x2="0" y2="1"><stop stop-color="white"/><stop offset=".52" stop-color="#e6e9e8"/><stop offset="1" stop-color="#a7adac"/></linearGradient>
@@ -302,7 +302,7 @@ return `<svg class="glass" viewBox="0 0 160 360" aria-hidden="true" style="color
 
 
 
-window.__rigBottleData=function(i){const list=displayBottles(state.archiveView?null:current());const b=list[i];if(!b)return null;const fa=b===fulvic;const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:current().b[i].items[0][0]);return{name:b.name,role:fa?'BFA':b.role,label:label,fa:fa,color:fa?'#a54c12':colors[i%6],key:JSON.stringify([selectedId(),i,b.name])};};
+window.__rigBottleData=function(i){const list=displayBottles(state.archiveView?null:current());const b=list[i];if(!b)return null;const fa=b===fulvic;const label=fa?'FULVIC':bottleLabel(state.archiveView?[7,3,0,4,8,9][i]:b.items[0]?.[0]);return{name:b.name,role:fa?'BFA':b.role,label:label,fa:fa,color:fa?'#a54c12':colors[i%6],key:JSON.stringify([selectedId(),i,b.name])};};
 
 function bottleLabel(id){return ['POTASSIUM','BORON','MOLYBDENUM','PHOSPHATE','MINERAL','MANGANESE','ZINC','NITROGEN','MAGNESIUM','CALCIUM'][id]||'MINERAL'}
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=n=>+n.toFixed(5);
@@ -460,7 +460,7 @@ let week=new Date(date+'T12:00').getDay(),b=current().b,arr=b.filter(x=>x.days.i
 let list=arr.map(([name,val],i)=>{let id=[state.active,date,i].join('-'),done=state.checks[id];if(done)count++;return `<button class="task ${done?'done':''}" aria-pressed="${!!done}" onclick="state.checks['${id}']=!state.checks['${id}'];save('记录已更新')"><span class="flex"><span class="circle">${done?'✓':''}</span>${esc(name)}</span><span>${val}</span></button>`}).join('');
 return `<section class="${full?'list':'card'}"><div class="row"><h3>${full?date.slice(5)+'　周'+'日一二三四五六'[week]:'今日施肥'}</h3><small class="accent">${count} / ${arr.length} 完成</small></div>${list||'<p class="muted sp">今日无投加</p>'}</section>`}
 let chosen=[],onlyDiff=false;
-function updateCredit(ids){$('credit').innerHTML=ids.map(i=>{let name=i<0?'V4.1':state.versions[i]?.name;if(!name)return '';let google=name==='V4.1',gpt=name==='V5.1',logo=gpt?'https://commons.wikimedia.org/wiki/Special:FilePath/OpenAI_logo_2025_(symbol).svg':'';return `<span class="credit-item">${google?'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></svg>':logo?`<img src="${logo}" alt="OpenAI" width="14" height="14" onerror="this.hidden=true;this.style.display='none'">`:''}<span>${google?'Formula designed by Google Gemini':gpt?'Formula designed by GPT-6.3 Astra':name==='V5.2'?'Formula designed by Muse':'Author not specified'} · ${esc(name)}</span></span>`}).join('')}
+function updateCredit(ids){$('credit').innerHTML=ids.map(i=>{let name=i<0?'V4.1':state.versions[i]?.name;if(!name)return '';let author=state.versions[i]?.author;let google=name==='V4.1',gpt=name==='V5.1',logo=gpt?'https://commons.wikimedia.org/wiki/Special:FilePath/OpenAI_logo_2025_(symbol).svg':'';return `<span class="credit-item">${google?'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></svg>':logo?`<img src="${logo}" alt="OpenAI" width="14" height="14" onerror="this.hidden=true;this.style.display='none'">`:''}<span>${google?'Formula designed by Google Gemini':gpt?'Formula designed by GPT-6.3 Astra':name==='V5.2'?'Formula designed by Muse':author?'Formula designed by '+esc(author):'Author not specified'} · ${esc(name)}</span></span>`}).join('')}
 
 function historyRows(){
 const ids=state.versions.map((_,i)=>i).reverse().concat(-1);
@@ -678,9 +678,15 @@ function aarToPage(text){
   (doc.stocks||[]).forEach(st=>{if(!matIds.has(st.materialId)||!botIds.has(st.targetBottleId)||!(st.grams>0)||!(st.volumeMl>0))res.block.push('计量液定义无效：'+(st.id||'?'))});
   if(res.block.length)return res;
   const norm=s=>String(s||'').replace(/\s/g,'').toLowerCase();
-  const newSalts=[];const idMap={};
+  const newSalts=[],idMap=Object.create(null),additives=new Map();
+  const knownAdditives=new Map([['山梨酸钾','C₆H₇KO₂'],['柠檬酸','C₆H₈O₇']]);
   for(const m of doc.materials){
-    let idx=state.salts.findIndex(x=>norm(x[1])===norm(m.formula)||x[0]===m.name);
+    const formula=knownAdditives.get(m.name);
+    if(formula&&norm(m.formula).normalize('NFKC')===norm(formula).normalize('NFKC')){
+      additives.set(m.id,[m.name,formula]);continue
+    }
+    let idx=state.salts.findIndex(x=>(m.formula&&norm(x[1])===norm(m.formula))||x[0]===m.name);
+    if(formula)res.draftOnly.push(m.name+' 化学式与原料不一致，请复核');
     if(idx>=0){const f=saltFrac(idx);
       if(m.assayPct&&f){for(const k in m.assayPct){if(f[k]!=null&&Math.abs(f[k]*100-m.assayPct[k])>0.6)res.draftOnly.push(m.name+' 有效含量与原料库不一致（导入 '+m.assayPct[k]+'% / 库内 '+(f[k]*100).toFixed(1)+'%），请确认标签')}}
       if(state.salts[idx][3]==='禁用')res.block.push(m.name+' 是禁用原料');
@@ -697,17 +703,18 @@ function aarToPage(text){
   const refSys=(doc.reference&&doc.reference.systemL)||84,refWc=(doc.reference&&doc.reference.replacementL)||30;
   const bottles=doc.bottles.map(bt=>{
     const items=[],add=[];
-    for(const k in bt.grams){const g=bt.grams[k];if(!g)continue;const idx=idMap[k];const mat=doc.materials.find(m=>m.id===k);
-      if(/山梨酸钾/.test(mat.name))add.push(['山梨酸钾','C₆H₇KO₂ · 防腐',+(g*100000/bt.volumeMl).toFixed(2)]);
-      else if(/柠檬酸/.test(mat.name))add.push(['柠檬酸','C₆H₈O₇ · 抗氧',+(g*100000/bt.volumeMl).toFixed(2)]);
+    for(const k in bt.grams){const g=bt.grams[k];if(!g)continue;const idx=idMap[k];
+      if(additives.has(k))add.push([...additives.get(k),+(g*100000/bt.volumeMl).toFixed(6)]);
       else items.push([idx,+(g*100000/bt.volumeMl).toFixed(3)])}
-    const doseMl=(tier.doseMl||{})[bt.id]||0;
-    const d=bt.basis==='replacement'?+(doseMl*75/refSys*30/refWc).toFixed(3):+(doseMl*75/refSys).toFixed(3);
+    const doseMl=bt.enabled===false?0:((tier.doseMl||{})[bt.id]||0);
+    const d=bt.basis==='replacement'?doseMl*75/84*30/refWc:doseMl*75/refSys;
     return {name:bt.name,role:(bt.label||[]).join(' · ')||'自定义',d,days:(bt.days||[]).map(x=>x===7?0:x),vol:bt.volumeMl,items,add};
   });
   // 红线校验
   bottles.forEach(bt=>{const ids=bt.items.map(x=>x[0]);const roles=ids.map(id=>{const s2=newSalts[id-state.salts.length]||saltOf(id);return s2[2]});
     const formulas=ids.map(id=>{const s2=newSalts[id-state.salts.length]||saltOf(id);return s2[1]});
+    if(roles.includes('Ca')&&bt.add.some(([n])=>n==='柠檬酸'))res.block.push(bt.name+'：钙矿化液不可加柠檬酸');
+    if(!ids.length)res.block.push(bt.name+'：缺少主原料');
     if(roles.includes('Ca')&&formulas.some(f=>/SO₄|SO4/.test(f)))res.block.push(bt.name+'：钙盐与硫酸盐同瓶（硫酸钙沉淀）');
     if(roles.includes('P')&&roles.some(x=>['Fe','Mn','Zn','Ca'].includes(x)))res.block.push(bt.name+'：磷与铁/锰/锌/钙同瓶不相容')});
   if(res.block.length)return res;
@@ -747,7 +754,7 @@ function aiSave(){
   const r=window.__aiImport;if(!r||!r.version)return;
   (r.newSalts||[]).forEach(s2=>state.salts.push(s2));
   if(r._frac)for(const k in r._frac)state.saltsFrac[k]=r._frac[k];
-  let name=r.version.name;if(state.versions.some(v=>v.name===name))name=name+'（导入）';r.version.name=name;
+  let name=r.version.name;for(let n=1;state.versions.some(v=>v.name===name);n++)name=r.version.name+'（导入'+(n===1?'':n)+'）';r.version.name=name;
   state.versions.push(r.version);window.__aiImport=null;save('已保存为草稿，未启用');box.close();
 }
 
