@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aqua Artisan · 功能演示（原界面加功能）</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aqua Artisan · 功能演示（原界面加功能）</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#0c0e13;--card:#181b23;--line:#2a2e38;--dim:#a2abbc;--green:#62e4bc;--blue:#85b8ff}
 body{margin:0;background:radial-gradient(ellipse at 45% -40%,#1b2631,transparent 60%),var(--bg);color:#eef1f6;min-height:100vh;font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
@@ -349,7 +349,7 @@ dialog:has(#lit){margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-heigh
 @media(max-width:890px){.usage .dose .flex input{width:100px}.work .measures .volume{display:flex;align-items:center;justify-content:space-between}.work .measures .volume input{width:90px}}
 </style>
 <header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="草缸现状与设置" title="草缸现状与设置" onclick="settings()"></button></div></div></header>
-<main><div id="app"></div><footer><div>数据保存在本机，可通过设置同步至私有仓库</div></footer><div class="credit" id="credit" aria-live="polite"></div></main>
+<main><div id="app"></div><footer><div>演示数据仅保存在此浏览器，与正式站分开</div></footer><div class="credit" id="credit" aria-live="polite"></div></main>
 <dialog id="box"></dialog><div id="toast" hidden role="status"></div>
 <script>
 const raw={"litres":75,"ro":15,"tds":130,"base":{"name":"V5.1","note":"仓库试配版","b":[{"name":"钾肥","role":"K · B · Mo","d":10,"days":[1,4],"vol":40,"items":[[0,5000],[1,7.5],[2,0.5]]},{"name":"磷肥","role":"P · K","d":5,"days":[1,4],"vol":20,"items":[[3,320]]},{"name":"微量元素","role":"Fe · Mn · Zn","d":5,"days":[2,5],"vol":20,"items":[[4,260],[5,20],[6,2.5]]},{"name":"备用氮肥","role":"N · K","d":0,"days":[],"vol":100,"items":[[7,2450]]}]},"v52":{"name":"V5.2","note":"84 L 系统瘦肥版（V3.2 现存原料）","b":[{"name":"纯氮主肥","role":"N · K","d":1.51785714,"days":[1,3,5],"vol":500,"items":[[7,16300]],"add":[["山梨酸钾","C₆H₇KO₂",40],["柠檬酸","C₆H₈O₇",30]]},{"name":"独立磷肥","role":"P · K","d":1.51785714,"days":[1,3,5],"vol":500,"items":[[3,1432]],"add":[["山梨酸钾","C₆H₇KO₂",40]]},{"name":"纯钾主力","role":"K","d":8.03571429,"days":[1,3,5],"vol":500,"items":[[0,6686]],"add":[["山梨酸钾","C₆H₇KO₂",40],["柠檬酸","C₆H₈O₇",30]]},{"name":"无铜护虾微肥","role":"Fe · Mn · Zn","d":1.51785714,"days":[2,4,6],"vol":500,"items":[[10,1818],[5,184],[1,114],[6,52],[2,4]],"add":[["山梨酸钾","C₆H₇KO₂",40],["柠檬酸","C₆H₈O₇",50]]},{"name":"RO 镁矿化液","role":"Mg","d":16.96428571,"days":[0],"vol":500,"items":[[8,10140]],"add":[["山梨酸钾","C₆H₇KO₂",40],["柠檬酸","C₆H₈O₇",30]]},{"name":"RO 钙矿化液","role":"Ca","d":16.96428571,"days":[0],"vol":500,"items":[[9,11004]],"add":[]}],"author":"Muse"},"salts":[["硫酸钾","K₂SO₄","K"],["速乐硼","B 20.5%","B"],["二水钼酸钠","Na₂MoO₄·2H₂O","Mo"],["磷酸二氢钾","KH₂PO₄","P"],["IDHA 螯合铁","IDHA-Fe 8.5%","Fe"],["一水硫酸锰","MnSO₄·H₂O","Mn"],["七水硫酸锌","ZnSO₄·7H₂O","Zn"],["硝酸钾","KNO₃","N"],["七水硫酸镁","MgSO₄·7H₂O","Mg"],["二水氯化钙","CaCl₂·2H₂O","Ca"],["DTPA 螯合铁","DTPA-Fe 11%","Fe"]],"archive":[{"code":"瓶 1 (N-Pro)","name":"纯氮主肥","role":"NO₃⁻ +1.33 / K +0.84 ppm (per mL @75L)","volumeMl":500,"storage":"pH 3.5–4.5，室温避光（163 g/L，5°C 以上不结晶）","ingredients":[{"name":"硝酸钾","formula":"KNO₃","amount":"81.50 g","method":"RO 水定容 500 mL"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"先溶于 350 mL RO 水"},{"name":"柠檬酸","formula":"C₆H₈O₇","amount":"0.15 g","method":"激活山梨酸抑霉"}],"notes":"与瓶 2 等体积投加天然锁定 NO₃⁻ : PO₄³⁻ = 10 : 1。"},{"code":"瓶 2 (P-Control)","name":"独立磷肥","role":"PO₄³⁻ +0.133 / K +0.055 ppm (per mL @75L)","volumeMl":500,"storage":"天然 pH 4.4–4.7，室温避光","ingredients":[{"name":"磷酸二氢钾","formula":"KH₂PO₄","amount":"7.16 g","method":"严禁用碱性 K₂HPO₄"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"若实测 pH >4.8 可补 0.05 g 柠檬酸"}],"notes":"专用于单独点射抑制绿斑藻（GSA）。"},{"code":"瓶 3 (K-Boost)","name":"纯钾主力","role":"K +0.40 ppm (per mL @75L)","volumeMl":500,"storage":"45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）","ingredients":[{"name":"硫酸钾","formula":"K₂SO₄","amount":"33.43 g","method":"温水完全溶清后冷却定容"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"防腐"},{"name":"柠檬酸","formula":"C₆H₈O₇","amount":"0.15 g","method":"控酸激活防腐"}],"notes":"南美叉柱花与阴性草老叶护航核心瓶，独立补钾不连带增氮。"},{"code":"瓶 4 (Trace-V4.1)","name":"无铜护虾微肥","role":"Fe +0.027 / Mn +0.0080 ppm (per mL @75L)","volumeMl":500,"storage":"实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完","ingredients":[{"name":"IDHA 螯合铁（8.5%）","formula":"IDHA-Fe","amount":"11.76 g","method":"单独溶于 200 mL 水作溶液 B"},{"name":"一水硫酸锰","formula":"MnSO₄·H₂O","amount":"0.92 g","method":"顺序溶于溶液 A"},{"name":"速乐硼","formula":"Solubor (~21% B)","amount":"0.57 g","method":"顺序溶于溶液 A"},{"name":"七水硫酸锌","formula":"ZnSO₄·7H₂O","amount":"0.26 g","method":"顺序溶于溶液 A"},{"name":"二水钼酸钠","formula":"Na₂MoO₄·2H₂O","amount":"0.020 g","method":"0.20 g/100 mL 母液吸取 10.0 mL"},{"name":"山梨酸钾 + 柠檬酸","formula":"E202 + C₆H₈O₇","amount":"0.20 g + 0.15–0.25 g","method":"合并定容后实测 pH 调至 4.5–5.5"}],"notes":"元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。"},{"code":"瓶 5A (Mg-Only)","name":"RO 镁矿化液","role":"Mg +0.10 ppm / 100L (每 10 mL 升 0.23 dGH)","volumeMl":500,"storage":"室温避光","ingredients":[{"name":"七水硫酸镁","formula":"MgSO₄·7H₂O","amount":"50.70 g","method":"RO 水定容 500 mL"},{"name":"山梨酸钾 + 柠檬酸","formula":"E202 + C₆H₈O₇","amount":"0.20 g + 0.15 g","method":"常规防腐"}],"notes":"严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。"},{"code":"瓶 5B (Ca-Only)","name":"RO 钙矿化液","role":"Ca +0.30 ppm / 100L (每 10 mL 升 0.42 dGH)","volumeMl":500,"storage":"常温纯水溶解（微放热），室温避光","ingredients":[{"name":"二水氯化钙","formula":"CaCl₂·2H₂O","amount":"55.02 g","method":"严禁加柠檬酸！"}],"notes":"与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。"}]};
@@ -395,22 +395,13 @@ window.__rigBottleData=function(i){const list=displayBottles(state.archiveView?n
 function bottleLabel(id){return ['POTASSIUM','BORON','MOLYBDENUM','PHOSPHATE','MINERAL','MANGANESE','ZINC','NITROGEN','MAGNESIUM','CALCIUM'][id]||'MINERAL'}
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=n=>+n.toFixed(5);
 const key='aqua-artisan-graft-demo',today=new Date().toLocaleDateString('sv-SE'),day=n=>{let d=new Date(today+'T12:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('sv-SE')};
-const syncDefaults={water:[],versions:[structuredClone(raw.base)],litres:raw.litres,ro:raw.ro,checks:{}};
-let state={litres:84,ro:raw.ro,versions:[raw.v52,raw.base],active:0,water:[],checks:{}},page=0,index=0,metric='TDS',timer;
+let state={litres:raw.litres,ro:raw.ro,versions:[structuredClone(raw.base)],active:0,water:[],checks:{}},page=0,index=0,metric='TDS',timer;
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
-// Supply missing additives for matching legacy demo bottles, retaining saved doses.
-for(const v of state.versions){
- if(v.name!==raw.v52.name||v.note!==raw.v52.note)continue;
- for(const b of v.b){
-  const src=raw.v52.b.find(x=>x.name===b.name);
-  if(src&&b.add==null&&JSON.stringify(src.items)===JSON.stringify(b.items))b.add=structuredClone(src.add);
- }
-}
 if(state.wcL==null)state.wcL=30;
 if(!state.salts)state.salts=raw.salts.map(x=>[...x]);
 if(!state.saltsFrac)state.saltsFrac={};
 if(!state.salts.some(x=>x[0]==='磷酸氢二钾'))state.salts.push(['磷酸氢二钾','K₂HPO₄','P','禁用'],['五水硫酸铜','CuSO₄·5H₂O','Cu','禁用']);
-if(!state.versions.some(v=>v.name===raw.v52.name))state.versions.push(raw.v52);
+
 const current=()=>state.versions[state.active],bottle=()=>current().b[index];
 const isRemin=b=>!!(b&&b.items&&b.items.some(([id])=>id===8||id===9));
 const dose=b=>isRemin(b)?num(b.d*84/75*(state.wcL||30)/30):num(b.d*state.litres/raw.litres);
@@ -430,7 +421,18 @@ function displayBottles(v){
 let list=v?v.b:oldBottles;
 return !v||v.name==='V5.1'||v.name==='V5.2'?[...list,fulvic]:list
 }
-function switchAI(){ let i52=state.versions.findIndex(v=>v.name==='V5.2'),i51=state.versions.findIndex(v=>v.name==='V5.1'); let next=state.archiveView?i52:(current().name==='V5.2'?i51:-1); if(next>=0&&state.versions[next]===undefined)return toast('未找到目标版本，请检查版本记录'); page=0;activate(next);scrollTo(0,0) }
+// Local check keys contain version indexes. Only append on an explicit user action.
+function addV52(activateNow=false){
+ let i=state.versions.findIndex(v=>v.name===raw.v52.name);
+ if(i<0)i=state.versions.push(structuredClone(raw.v52))-1;
+ if(activateNow)activate(i);else save('已添加 V5.2，当前配方保持不变');
+}
+function switchAI(){
+ page=0;
+ if(state.archiveView)addV52(true);
+ else activate(current().name==='V5.2'?state.versions.findIndex(v=>v.name==='V5.1'):-1);
+ scrollTo(0,0)
+}
 function mountOrbit(){
  const rack=document.querySelector('.bottles'), buttons=[...rack.querySelectorAll('.bottle')],n=buttons.length;
  let pos=index,frame,drag;
@@ -512,7 +514,7 @@ function renderWork(){
 }
 function render(){
 let toggle=$('recipeSwitch');
-toggle.title=state.archiveView?'切换至 V5.2':(current().name==='V5.2'?'切换至 GPT · V5.1':'切换至 Gemini · V4.1');
+toggle.title=state.archiveView?'切换至 V5.2':(current().name==='V5.2'&&state.versions.some(v=>v.name==='V5.1')?'切换至 GPT · V5.1':'切换至 Gemini · V4.1');
 toggle.setAttribute('aria-label',toggle.title);
 toggle.innerHTML=ic('swap',21);$('ai').innerHTML=ic('ai');$('gear').innerHTML=ic('gear',21);
 $('nav').innerHTML=pages.map((p,i)=>i===2?'':`<button class="${i===page?'active':''}" onclick="go(${i})">${ic(['flask','drop','cal','time'][i])}${p}</button>`).join('');
@@ -635,7 +637,7 @@ function updateCredit(ids){$('credit').innerHTML=ids.map(i=>{let name=i<0?'V4.1'
 
 function historyRows(){
 const ids=state.versions.map((_,i)=>i).reverse().concat(-1);
-return `<section class="card"><div class="row pickbar"><div><h2>配方版本</h2><p class="sub">勾选两版以上对比，首选为基准</p></div><button id="compare" class="primary" onclick="compare()"></button></div>${ids.map(i=>{
+return `<section class="card"><div class="row pickbar"><div><h2>配方版本</h2><p class="sub">勾选两版以上对比，首选为基准</p></div><div class="flex">${state.versions.some(v=>v.name===raw.v52.name)?'':'<button class="link" onclick="addV52()">添加 V5.2</button>'}<button id="compare" class="primary" onclick="compare()"></button></div></div>${ids.map(i=>{
 const t=state.versions[i],title=t?t.name:'V4.1',note=t?t.note:'方案 B · 只读参考';
 return `<div class="row list pickrow"><label><input type="checkbox" value="${i}" ${chosen.includes(i)?'checked':''} onchange="selectRecipe(this)"><span><b>${esc(title)}</b>${i===selectedId()?' <small class="accent">使用中</small>':''}${t&&t.draft?' <small class="muted">草稿'+(t.blocked?' · 禁止启用':'')+'</small>':''}<small class="desc">${esc(note)} · ${displayBottles(t).length} 瓶</small></span></label>${i<0?'<button class="link" onclick="archive()">原方与升级参考</button>':i===selectedId()?'':`<button class="link" onclick="activate(${i})">切换</button>`}</div>`}).join('')}</section>`
 }
@@ -750,42 +752,11 @@ if(roles.includes('P')&&roles.some(x=>['Fe','Mn','Zn','Ca'].includes(x))||roles.
 b.role=roles.join(' · ')}
 draft.name=name;draft.note=$('note').value||'由 '+current().name+' 创建';state.archiveView=false;
 if(window.__saveDraft){draft.draft=true;state.versions.push(draft);save('已保存草稿，未启用')}else{delete draft.draft;state.active=state.versions.push(draft)-1;index=di;save('已保存新版本')}}
-const syncURL='https://api.github.com/repos/jy125131/aqua-artisan-data/contents/aqua-data.json',syncBaseKey='aqua-artisan-graft-demo-base';
-let syncToken='',syncBusy=false;
-function syncDialog(){if(syncToken){syncNow();return}popup('跨设备同步',`<p class="sp">水质记录、配方版本、鱼缸设置与施肥打卡保存在你的私有 GitHub 仓库。每台设备分别连接，完成编辑后点击同步。</p><p class="tip">创建仅限 aqua-artisan-data 仓库、Contents 读写权限的细粒度令牌。令牌只在当前页面内存中使用，关闭页面后需重新输入。</p><p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">在 GitHub 创建令牌 ↗</a></p><label>GitHub 令牌<input id="syncToken" type="password" autocomplete="off" placeholder="粘贴令牌"></label><p class="muted">首次同步会合并本机记录；同一记录在两处均有修改时会停止同步，等待核对。</p>`,()=>{syncToken=$('syncToken').value.trim();if(!syncToken){$('error').textContent='请先输入令牌';return}box.close();syncNow()},'连接并同步')}
-function syncPayload(s){
- let checks={};for(const [key,value] of Object.entries(s.checks||{})){let m=key.match(/^(\d+)-(\d{4}-\d{2}-\d{2})-(\d+)$/);if(!m||!s.versions[+m[1]])throw Error('存在无法识别的打卡记录，已停止同步');checks[JSON.stringify([s.versions[+m[1]].name,m[2],+m[3]])]=value}
- return {water:s.water,versions:s.versions,litres:s.litres,ro:s.ro,wcL:s.wcL,salts:s.salts,saltsFrac:s.saltsFrac,checks}
-}
-function syncEqual(a,b){return JSON.stringify(a)===JSON.stringify(b)}
-function mergeSync(local,remote,base){
- function choose(a,z,old,label){if(syncEqual(a,z))return a;if(a===undefined)return z;if(z===undefined)return a;if(syncEqual(a,old))return z;if(syncEqual(z,old))return a;throw Error(label+'在本机和云端均有不同修改；为保护数据已停止同步，请先核对两处数据')}
- function mergeList(field,id){let l=new Map((local[field]||[]).map(v=>[v[id],v])),r=new Map((remote[field]||[]).map(v=>[v[id],v])),b=new Map((base?.[field]||[]).map(v=>[v[id],v])),out=[];for(const k of new Set([...l.keys(),...r.keys(),...b.keys()])){let v=choose(l.get(k),r.get(k),b.get(k),(field==='water'?'水质记录 ':'配方版本 ')+k);if(v!==undefined)out.push(v)}return out}
- let checks={},lc=local.checks||{},rc=remote.checks||{},bc=base?.checks||{};for(const k of new Set([...Object.keys(lc),...Object.keys(rc),...Object.keys(bc)])){let v=choose(lc[k],rc[k],bc[k],'施肥打卡 '+k);if(v!==undefined)checks[k]=v}
- let result={water:mergeList('water','date'),versions:mergeList('versions','name'),litres:choose(local.litres,remote.litres,base?.litres,'实际水体'),ro:choose(local.ro,remote.ro,base?.ro,'RO 原水 TDS'),wcL:choose(local.wcL,remote.wcL,base?.wcL,'每周换水量'),salts:choose(local.salts,remote.salts,base?.salts,'原料库'),saltsFrac:choose(local.saltsFrac,remote.saltsFrac,base?.saltsFrac,'原料含量'),checks};result.water.sort((a,b)=>b.date.localeCompare(a.date));return result
-}
-function applySync(s,data,activeName){let restored={};for(const [k,v] of Object.entries(data.checks||{})){let parts;try{parts=JSON.parse(k)}catch{throw Error('云端打卡格式异常')};if(!Array.isArray(parts)||parts.length!==3)throw Error('云端打卡格式异常');let i=data.versions.findIndex(x=>x.name===parts[0]);if(i<0)throw Error('打卡对应配方版本不存在，已停止同步');restored[[i,parts[1],parts[2]].join('-')]=v}return {...s,water:data.water,versions:data.versions,litres:data.litres,ro:data.ro,wcL:data.wcL??s.wcL,salts:data.salts||s.salts,saltsFrac:data.saltsFrac||s.saltsFrac,checks:restored,active:Math.max(0,data.versions.findIndex(v=>v.name===activeName))}}
-async function syncNow(){if(syncBusy)return;if(!syncToken){syncDialog();return}syncBusy=true;toast('正在同步…');try{
- const headers={'Authorization':'Bearer '+syncToken,'Accept':'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'};
- const stateSnapshot=JSON.stringify(state), snapshot=JSON.stringify(syncPayload(state)), activeName=current().name;
- let response=await fetch(syncURL,{headers,cache:'no-store'}),remote,sha;
- if(response.status===404){let repo=await fetch('https://api.github.com/repos/jy125131/aqua-artisan-data',{headers,cache:'no-store'});if(!repo.ok)throw Error('无法访问私有仓库，请检查令牌权限');remote={water:[],versions:[]}}
- else {if(!response.ok)throw Error('读取失败，请检查令牌权限（'+response.status+'）');let file=await response.json();sha=file.sha;let bytes=Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0));remote=JSON.parse(new TextDecoder().decode(bytes));if(!Array.isArray(remote.water)||!Array.isArray(remote.versions))throw Error('云端数据格式异常，已停止同步')}
- let base;try{base=JSON.parse(localStorage.getItem(syncBaseKey))}catch{};base={...syncDefaults,...(base||{})};
- let merged=mergeSync(JSON.parse(snapshot),remote,base);
- let nextState=applySync(state,merged,activeName);
- if(stateSnapshot!==JSON.stringify(state))throw Error('同步时本机数据发生变化，请重新同步');
- let bytes=new TextEncoder().encode(JSON.stringify(merged)),binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);
- let payload={message:'sync: update aquarium data',content:btoa(binary),branch:'main'};if(sha)payload.sha=sha;
- let put=await fetch(syncURL,{method:'PUT',headers,body:JSON.stringify(payload)});if(put.status===409||put.status===422)throw Error('云端刚刚被其他设备修改，请重新同步');if(!put.ok)throw Error('上传失败（'+put.status+'），本机数据未覆盖');
- if(stateSnapshot!==JSON.stringify(state))throw Error('上传期间本机数据发生变化，请重新同步');
- localStorage.setItem('aqua-artisan-backup-'+Date.now(),JSON.stringify(state));localStorage.setItem(key,JSON.stringify(nextState));state=nextState;if(!state.archiveView)index=Math.min(index,displayBottles(current()).length-1);localStorage.setItem(syncBaseKey,JSON.stringify(merged));render();toast('同步完成');
- }catch(e){alert('同步未完成：'+e.message)}finally{syncBusy=false}}
 function settings(){
 const w=state.water.reduce((a,b)=>!a||b.date>a.date?b:a,null);
 popup('草缸现状',`<section class="readings"><h3>最近检测　${w?esc(w.date):'暂无记录'}</h3>
 ${w?Object.keys(units).filter(k=>w[k]!=null).map(k=>`<div class="row"><span>${k}</span><strong>${esc(w[k])} ${units[k]}</strong></div>`).join(''):''}</section>
-<h3>鱼缸设置</h3><div class="form">${field('lit','实际水体 (L)',state.litres,'number','step="0.1" min="1" max="96" required')}${field('ro','RO 原水 TDS (ppm)',state.ro)}${field('wcl','每周换水量 (L)',state.wcL||30,'number','step="1" min="1" max="96"')}</div><p class="tip">修改水体后，每次投加量按 75 L 的基准等比例调整；矿化液按换水量折算。配方浓度保持不变。</p><div class="row"><button type="button" onclick="library()">原料库</button><button type="button" onclick="assist()">AI 协作</button></div><button type="button" class="wide sp" onclick="box.close();syncDialog()">跨设备同步</button>`,()=>{state.litres=+$('lit').value;state.ro=+$('ro').value;state.wcL=+$('wcl').value||30;save('设置已保存')})}
+<h3>鱼缸设置</h3><div class="form">${field('lit','实际水体 (L)',state.litres,'number','step="0.1" min="1" max="96" required')}${field('ro','RO 原水 TDS (ppm)',state.ro)}${field('wcl','每周换水量 (L)',state.wcL||30,'number','step="1" min="1" max="96"')}</div><p class="tip">修改水体后，每次投加量按 75 L 的基准等比例调整；矿化液按换水量折算。配方浓度保持不变。</p><div class="row"><button type="button" onclick="library()">原料库</button><button type="button" onclick="assist()">AI 协作</button></div>`,()=>{state.litres=+$('lit').value;state.ro=+$('ro').value;state.wcL=+$('wcl').value||30;save('设置已保存')})}
 function reminConc(){
   const v=current();let ca=0,mg=0;
   (v?v.b:[]).forEach(b=>{(b.items||[]).forEach(([id,m])=>{if(id===9)ca=m/100*.2726;if(id===8)mg=m/100*.0986})});
@@ -950,10 +921,10 @@ box.innerHTML=`<div class="thead"><span>照片微调</span><div class="ttools"><
 <div class="trow"><span>羽化</span><input type="range" id="r_pf" min="40" max="100" value="${cfg.pf}"><span id="v_pf">${cfg.pf}%</span></div>
 <div class="tacts"><button type="button" id="tUpload">上传照片</button><button type="button" id="tDefault">恢复原图</button></div><input type="file" id="tFile" accept="image/*" hidden><div class="tacts"><button type="button" id="tReset">重置</button><button type="button" class="ok" id="tCopy">复制参数</button></div></div>`;
 document.body.appendChild(box);
-const themeKey='aqua-artisan-theme';let theme='light';try{theme=localStorage.getItem(themeKey)==='dark'?'dark':'light'}catch{}
+const themeKey='aqua-artisan-graft-demo-theme';let theme='light';try{theme=localStorage.getItem(themeKey)==='dark'?'dark':'light'}catch{}
 function applyTheme(){document.documentElement.dataset.theme=theme;const dark=theme==='dark',btn=$('tTheme');btn.setAttribute('aria-label',dark?'切换浅色模式':'切换深色模式');btn.title=dark?'切换浅色模式':'切换深色模式';btn.innerHTML=dark?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.7A9 9 0 0 1 8.3 4 9 9 0 1 0 20 15.7Z"/></svg>'}
 $('tTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();try{localStorage.setItem(themeKey,theme)}catch{toast('浏览器未能保存显示模式')}};applyTheme();
-const photoKey='aqua-artisan-photo-image';
+const photoKey='aqua-artisan-graft-demo-image';
 function showPhoto(src){document.documentElement.toggleAttribute('data-upload',!!src);if(src)R.setProperty('--tank-photo','url("'+src+'")');else R.removeProperty('--tank-photo')}
 try{showPhoto(localStorage.getItem(photoKey))}catch{}
 $('tUpload').onclick=()=>$('tFile').click();
