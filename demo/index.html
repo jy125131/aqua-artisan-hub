@@ -82,7 +82,10 @@ nav.main button.on{color:var(--ink);background:var(--surface2);font-weight:600}
 .hero{position:relative;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 30%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 55%,var(--bg) 100%)}
-.hero{height:70px}
+.hero{padding:26px 20px 0;text-align:center}
+.brand-mark{color:var(--ink);margin-bottom:18px}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:.34em;margin-top:6px;text-indent:.34em}
+.hero-photo{position:relative;max-width:var(--maxw);margin:0 auto;height:clamp(240px,42vh,460px);border-radius:6px;overflow:hidden}
 .hero-in{display:none}
 :root[data-theme="light"] .hero-in{color:#12241a}
 .hero .kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;opacity:.85}
@@ -194,7 +197,8 @@ nav.bottom{display:none}
   main{padding-bottom:110px}
   .bottle-visual{height:150px}
   .bottle-card{flex-basis:118px}
-  .hero{height:54px}
+  .hero-photo{height:200px}
+  .brand-name{font-size:13px}
   .grid2,.grid3{grid-template-columns:1fr}
   .top-in{padding:10px 14px}
   main{padding-left:14px;padding-right:14px}
