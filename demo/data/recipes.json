@@ -1,0 +1,2105 @@
+{
+ "schemaVersion": 2,
+ "updatedAt": "2026-12-19",
+ "ingredients": [
+  {
+   "id": "ing-kno3",
+   "nameZh": "硝酸钾",
+   "nameEn": "Potassium nitrate",
+   "formula": "KNO3",
+   "hydrate": "无水",
+   "purityPct": 100,
+   "fractions": {
+    "NO3": 0.6133,
+    "N": 0.1385,
+    "K": 0.3867
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "氮源 + 钾源",
+   "restrictions": [],
+   "note": "溶解度 316 g/L @20°C，5°C 约 169 g/L，冬季存放保持 5°C 以上"
+  },
+  {
+   "id": "ing-kh2po4",
+   "nameZh": "磷酸二氢钾",
+   "nameEn": "Monopotassium phosphate",
+   "formula": "KH2PO4",
+   "hydrate": "无水",
+   "purityPct": 100,
+   "fractions": {
+    "PO4": 0.6979,
+    "P": 0.2276,
+    "K": 0.2873
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "磷源 + 钾源",
+   "restrictions": [],
+   "note": "弱酸性磷源，唯一允许的磷源"
+  },
+  {
+   "id": "ing-k2so4",
+   "nameZh": "硫酸钾",
+   "nameEn": "Potassium sulfate",
+   "formula": "K2SO4",
+   "hydrate": "无水",
+   "purityPct": 100,
+   "fractions": {
+    "K": 0.4487
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "钾源",
+   "restrictions": [
+    "no-ca-mix"
+   ],
+   "note": "溶解度 111 g/L @20°C，需温水溶解；严禁与钙盐同瓶"
+  },
+  {
+   "id": "ing-kcl",
+   "nameZh": "氯化钾",
+   "nameEn": "Potassium chloride",
+   "formula": "KCl",
+   "hydrate": "无水",
+   "purityPct": 100,
+   "fractions": {
+    "K": 0.5244,
+    "Cl": 0.4756
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "钾源（备选）",
+   "restrictions": [],
+   "note": "溶解度高；氯离子累积需监控，软水草缸慎用"
+  },
+  {
+   "id": "ing-mgso4-7h2o",
+   "nameZh": "七水硫酸镁",
+   "nameEn": "Magnesium sulfate heptahydrate",
+   "formula": "MgSO4·7H2O",
+   "hydrate": "七水",
+   "purityPct": 100,
+   "fractions": {
+    "Mg": 0.0986
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "镁源 / 矿化",
+   "restrictions": [
+    "no-ca-mix"
+   ],
+   "note": "严禁与钙盐同瓶（硫酸钙沉淀）"
+  },
+  {
+   "id": "ing-cacl2-2h2o",
+   "nameZh": "二水氯化钙",
+   "nameEn": "Calcium chloride dihydrate",
+   "formula": "CaCl2·2H2O",
+   "hydrate": "二水",
+   "purityPct": 100,
+   "fractions": {
+    "Ca": 0.2726,
+    "Cl": 0.4823
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "钙源 / 矿化",
+   "restrictions": [
+    "no-sulfate-mix",
+    "no-citric"
+   ],
+   "note": "严禁与硫酸盐同瓶；浓缩液严禁加柠檬酸"
+  },
+  {
+   "id": "ing-dtpa-fe",
+   "nameZh": "DTPA 螯合铁",
+   "nameEn": "Fe-DTPA",
+   "formula": "DTPA-Fe",
+   "hydrate": "—",
+   "purityPct": 100,
+   "fractions": {
+    "Fe": 0.11
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "铁源（螯合）",
+   "restrictions": [],
+   "note": "按标签含铁量 11% 计；有效 pH 窗口至 7.5。若标签含量不同，在原料库修改含铁分数"
+  },
+  {
+   "id": "ing-idha-fe",
+   "nameZh": "IDHA 螯合铁",
+   "nameEn": "Fe-IDHA",
+   "formula": "IDHA-Fe",
+   "hydrate": "—",
+   "purityPct": 100,
+   "fractions": {
+    "Fe": 0.085
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "铁源（螯合）",
+   "restrictions": [],
+   "note": "按标签含铁量 8.5% 计；可生物降解，有效 pH 上限约 6.5"
+  },
+  {
+   "id": "ing-mnso4-h2o",
+   "nameZh": "一水硫酸锰",
+   "nameEn": "Manganese sulfate monohydrate",
+   "formula": "MnSO4·H2O",
+   "hydrate": "一水",
+   "purityPct": 100,
+   "fractions": {
+    "Mn": 0.325
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "锰源",
+   "restrictions": [],
+   "note": ""
+  },
+  {
+   "id": "ing-znso4-7h2o",
+   "nameZh": "七水硫酸锌",
+   "nameEn": "Zinc sulfate heptahydrate",
+   "formula": "ZnSO4·7H2O",
+   "hydrate": "七水",
+   "purityPct": 100,
+   "fractions": {
+    "Zn": 0.2274
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "锌源",
+   "restrictions": [],
+   "note": ""
+  },
+  {
+   "id": "ing-solubor",
+   "nameZh": "速乐硼",
+   "nameEn": "Solubor",
+   "formula": "Na2B8O13·4H2O",
+   "hydrate": "四水",
+   "purityPct": 100,
+   "fractions": {
+    "B": 0.205
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "硼源",
+   "restrictions": [],
+   "note": "按含硼 20.5% 计（商品标称约 20.5–21%）"
+  },
+  {
+   "id": "ing-na2moo4-2h2o",
+   "nameZh": "二水钼酸钠",
+   "nameEn": "Sodium molybdate dihydrate",
+   "formula": "Na2MoO4·2H2O",
+   "hydrate": "二水",
+   "purityPct": 100,
+   "fractions": {
+    "Mo": 0.3965
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "钼源",
+   "restrictions": [],
+   "note": "用量极小，必须用计量液二次稀释"
+  },
+  {
+   "id": "ing-sorbate",
+   "nameZh": "山梨酸钾",
+   "nameEn": "Potassium sorbate",
+   "formula": "C6H7KO2",
+   "hydrate": "—",
+   "purityPct": 100,
+   "fractions": {},
+   "calculable": true,
+   "unit": "g",
+   "purpose": "防腐剂（E202）",
+   "restrictions": [],
+   "note": "防腐剂，不计营养元素；需酸性环境激活"
+  },
+  {
+   "id": "ing-citric",
+   "nameZh": "柠檬酸",
+   "nameEn": "Citric acid",
+   "formula": "C6H8O7",
+   "hydrate": "无水",
+   "purityPct": 100,
+   "fractions": {},
+   "calculable": true,
+   "unit": "g",
+   "purpose": "酸度调节 / 防腐激活",
+   "restrictions": [
+    "no-ca-mix"
+   ],
+   "note": "严禁加入氯化钙浓缩液（柠檬酸钙沉淀）"
+  },
+  {
+   "id": "ing-bfa",
+   "nameZh": "生化黄腐酸",
+   "nameEn": "Biochemical fulvic acid",
+   "formula": "BFA",
+   "hydrate": "—",
+   "purityPct": 95,
+   "fractions": {},
+   "calculable": false,
+   "unit": "g",
+   "purpose": "生物调理（缸外/试配）",
+   "restrictions": [],
+   "note": "95% 白标原粉；成分复杂无法按元素计算；鱼虾适用性未确认，入缸投加默认关闭"
+  },
+  {
+   "id": "ing-k2hpo4",
+   "nameZh": "磷酸氢二钾",
+   "nameEn": "Dipotassium phosphate",
+   "formula": "K2HPO4",
+   "hydrate": "无水",
+   "purityPct": 100,
+   "fractions": {
+    "PO4": 0.5452,
+    "P": 0.1778,
+    "K": 0.449
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "磷源（禁用）",
+   "restrictions": [
+    "banned-phosphorus"
+   ],
+   "note": "碱性磷源，本缸严禁使用；保留此记录用于导入校验拦截"
+  },
+  {
+   "id": "ing-cuso4-5h2o",
+   "nameZh": "五水硫酸铜",
+   "nameEn": "Copper sulfate pentahydrate",
+   "formula": "CuSO4·5H2O",
+   "hydrate": "五水",
+   "purityPct": 100,
+   "fractions": {
+    "Cu": 0.2545
+   },
+   "calculable": true,
+   "unit": "g",
+   "purpose": "铜源（禁用）",
+   "restrictions": [
+    "banned-shrimp"
+   ],
+   "note": "黑壳虾缸严禁；保留此记录用于导入校验拦截"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "r-v52",
+   "name": "V5.2（84 L 系统瘦肥版）",
+   "versionLabel": "V5.2",
+   "author": "Muse / Aqua Artisan",
+   "createdAt": "2026-12-19",
+   "status": "active",
+   "rationale": "针对本缸实际系统标定：缸净水 75 L + 9 L 滤筒 = 84 L，每周换水 30 L 全 RO（有效换水率 36%），底床为 2020 年老水草泥惰性使用 + 根肥。沿 V4.1 瘦肥架构（氮/磷/钾/微肥分瓶解耦、大量与微量错日、5A/5B 钙镁矿化），原料全部采用 V3.2 现存库存（DTPA 螯合铁替代 IDHA），每 mL 的 ppm 按 84 L 重算；根肥承担根区营养，水体磷走低量。",
+   "changeNotes": "长期运行版（500 mL 定容，原料以现存 V3.2 库存为准，仅二水氯化钙需新购）",
+   "systemVolumeL": 84,
+   "wcVolumeL": 30,
+   "defaultTierId": "v52_lean",
+   "tiers": [
+    {
+     "id": "v52_transition",
+     "name": "过渡档（切换后前 2 周）",
+     "desc": "磷停投让历史残留自然下降；若实测 PO₄ < 2 ppm 可跳过本档直接进瘦肥档",
+     "doses": {
+      "r-v52-b1": {
+       "doseMl": 1.7,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v52-b3": {
+       "doseMl": 9,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v52-b4": {
+       "doseMl": 1.7,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v52-b7": {
+       "doseMl": 5,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v52-b5": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      },
+      "r-v52-b6": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "v52_lean",
+     "name": "瘦肥档（长期默认）",
+     "desc": "根肥供根区、水体瘦肥供全缸；南美叉柱花与黑木蕨修复维护",
+     "doses": {
+      "r-v52-b1": {
+       "doseMl": 1.7,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v52-b2": {
+       "doseMl": 1.7,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v52-b3": {
+       "doseMl": 9,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v52-b4": {
+       "doseMl": 1.7,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v52-b7": {
+       "doseMl": 5,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v52-b5": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      },
+      "r-v52-b6": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "v52_boost",
+     "name": "增量档（茂盛期/绿斑藻预案）",
+     "desc": "NO₃ 残留 <3 ppm 或绿斑藻复发且 CO₂/光照已排查时启用",
+     "doses": {
+      "r-v52-b1": {
+       "doseMl": 2.5,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v52-b2": {
+       "doseMl": 3.4,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v52-b3": {
+       "doseMl": 9.5,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v52-b4": {
+       "doseMl": 2.2,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v52-b7": {
+       "doseMl": 5,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v52-b5": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      },
+      "r-v52-b6": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "bottles": [
+    {
+     "id": "r-v52-b1",
+     "nameZh": "纯氮主肥",
+     "nameEn": "",
+     "color": "#b5afda",
+     "elementMark": "N · K",
+     "labelEn": "NITROGEN",
+     "volumeMl": 500,
+     "doseMl": 1.7,
+     "doseBasisL": 84,
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "与瓶 2 等体积投加锁定 NO₃⁻ : PO₄³⁻ ≈ 10 : 1。",
+     "storage": "室温避光（163 g/L，5°C 以上不结晶）",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v52-b1-i1",
+       "ingredientId": "ing-kno3",
+       "amount": 81.5,
+       "unit": "g",
+       "method": "RO 水定容 500 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v52-b1-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "先溶于 350 mL RO 水"
+      },
+      {
+       "id": "r-v52-b1-i3",
+       "ingredientId": "ing-citric",
+       "amount": 0.15,
+       "unit": "g",
+       "method": "激活山梨酸抑霉"
+      }
+     ]
+    },
+    {
+     "id": "r-v52-b2",
+     "nameZh": "独立磷肥",
+     "nameEn": "",
+     "color": "#8dc5df",
+     "elementMark": "P · K",
+     "labelEn": "PHOSPHATE",
+     "volumeMl": 500,
+     "doseMl": 1.7,
+     "doseBasisL": 84,
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "老泥已不吸磷，磷残留全在水体；绿斑藻复发时先查 CO₂ 与光照，再升量。",
+     "storage": "天然 pH 4.4–4.7，室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v52-b2-i1",
+       "ingredientId": "ing-kh2po4",
+       "amount": 7.16,
+       "unit": "g",
+       "method": "严禁用碱性 K₂HPO₄"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v52-b2-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "若实测 pH >4.8 可补 0.05 g 柠檬酸"
+      }
+     ]
+    },
+    {
+     "id": "r-v52-b3",
+     "nameZh": "纯钾主力",
+     "nameEn": "",
+     "color": "#e7bc82",
+     "elementMark": "K",
+     "labelEn": "POTASSIUM",
+     "volumeMl": 500,
+     "doseMl": 9,
+     "doseBasisL": 84,
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "独立补钾不连带增氮；本缸实测钾不缺，维持量即可，勿用氯化钾替代作主钾源。",
+     "storage": "45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v52-b3-i1",
+       "ingredientId": "ing-k2so4",
+       "amount": 33.43,
+       "unit": "g",
+       "method": "温水完全溶清后冷却定容"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v52-b3-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "防腐"
+      },
+      {
+       "id": "r-v52-b3-i3",
+       "ingredientId": "ing-citric",
+       "amount": 0.15,
+       "unit": "g",
+       "method": "控酸激活防腐"
+      }
+     ]
+    },
+    {
+     "id": "r-v52-b4",
+     "nameZh": "无铜护虾微肥",
+     "nameEn": "",
+     "color": "#e7bc82",
+     "elementMark": "Fe · Mn · Zn",
+     "labelEn": "MINERAL",
+     "volumeMl": 500,
+     "doseMl": 1.7,
+     "doseBasisL": 84,
+     "days": [
+      2,
+      4,
+      6
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。与瓶 2 错日投加，避免磷酸铁沉淀。",
+     "storage": "实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完",
+     "shelfMonths": 6,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v52-b4-i1",
+       "ingredientId": "ing-dtpa-fe",
+       "amount": 9.09,
+       "unit": "g",
+       "method": "单独溶于 200 mL 水作溶液 B（有效 pH 窗口至 7.5）"
+      },
+      {
+       "id": "r-v52-b4-i2",
+       "ingredientId": "ing-mnso4-h2o",
+       "amount": 0.92,
+       "unit": "g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "id": "r-v52-b4-i3",
+       "ingredientId": "ing-solubor",
+       "amount": 0.57,
+       "unit": "g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "id": "r-v52-b4-i4",
+       "ingredientId": "ing-znso4-7h2o",
+       "amount": 0.26,
+       "unit": "g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "id": "r-v52-b4-i5",
+       "ingredientId": "ing-na2moo4-2h2o",
+       "amount": 0.02,
+       "unit": "g",
+       "method": "0.20 g/100 mL 母液吸取 10.0 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v52-b4-i6",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "合并定容后实测 pH 调至 4.5–5.5"
+      },
+      {
+       "id": "r-v52-b4-i7",
+       "ingredientId": "ing-citric",
+       "amount": 0.25,
+       "unit": "g",
+       "method": "合并定容后实测 pH 调至 4.5–5.5"
+      }
+     ]
+    },
+    {
+     "id": "r-v52-b5",
+     "nameZh": "RO 镁矿化液",
+     "nameEn": "",
+     "color": "#abd4bd",
+     "elementMark": "Mg",
+     "labelEn": "MAGNESIUM",
+     "volumeMl": 500,
+     "doseMl": 19,
+     "doseBasisL": 84,
+     "days": [
+      0
+     ],
+     "purpose": "remin",
+     "enabled": true,
+     "prep": "严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。",
+     "storage": "室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v52-b5-i1",
+       "ingredientId": "ing-mgso4-7h2o",
+       "amount": 50.7,
+       "unit": "g",
+       "method": "RO 水定容 500 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v52-b5-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "常规防腐"
+      },
+      {
+       "id": "r-v52-b5-i3",
+       "ingredientId": "ing-citric",
+       "amount": 0.15,
+       "unit": "g",
+       "method": "常规防腐"
+      }
+     ]
+    },
+    {
+     "id": "r-v52-b6",
+     "nameZh": "RO 钙矿化液",
+     "nameEn": "",
+     "color": "#9ac6c6",
+     "elementMark": "Ca",
+     "labelEn": "CALCIUM",
+     "volumeMl": 500,
+     "doseMl": 19,
+     "doseBasisL": 84,
+     "days": [
+      0
+     ],
+     "purpose": "remin",
+     "enabled": true,
+     "prep": "与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。",
+     "storage": "常温纯水溶解（微放热），室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v52-b6-i1",
+       "ingredientId": "ing-cacl2-2h2o",
+       "amount": 55.02,
+       "unit": "g",
+       "method": "严禁加柠檬酸！（此原料需新购，V3.2 库存无钙盐）"
+      }
+     ],
+     "additives": []
+    },
+    {
+     "id": "r-v52-b7",
+     "nameZh": "生物调理液",
+     "nameEn": "",
+     "color": "#a54c12",
+     "elementMark": "BFA",
+     "labelEn": "FULVIC",
+     "volumeMl": 1000,
+     "doseMl": 5,
+     "doseBasisL": 84,
+     "days": [
+      2,
+      4,
+      6
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "每周 3 次、每次 5 mL，与微肥同日投加；水色微黄属正常。",
+     "storage": "室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v52-b7-i1",
+       "ingredientId": "ing-bfa",
+       "amount": 25,
+       "unit": "g",
+       "method": "RO 水定容 1000 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v52-b7-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 1,
+       "unit": "g",
+       "method": "防腐"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-v53",
+   "name": "V5.3（84 L 系统瘦肥版 · 审核修订候选）",
+   "versionLabel": "V5.3",
+   "author": "Muse / Aqua Artisan",
+   "createdAt": "2026-12-19",
+   "status": "candidate",
+   "rationale": "针对本缸实际系统标定：缸净水 75 L + 9 L 滤筒 = 84 L，每周换水 30 L 全 RO（有效换水率 36%），底床为 2020 年老水草泥惰性使用 + 根肥。沿 V4.1 瘦肥架构（氮/磷/钾/微肥分瓶解耦、大量与微量错日、5A/5B 钙镁矿化），原料全部采用 V3.2 现存库存（DTPA 螯合铁替代 IDHA），每 mL 的 ppm 按 84 L 重算；根肥承担根区营养，水体磷走低量。",
+   "changeNotes": "候选修订（待确认）：微肥改 100 mL 定容匹配保存期限；氮/磷瓶改 250 mL；黄腐酸入缸投加默认关闭；GH 首次补齐改差值公式；磷停投改为按实测 PO₄ 条件触发。营养配比与 V5.2 相同。",
+   "systemVolumeL": 84,
+   "wcVolumeL": 30,
+   "defaultTierId": "v52_lean",
+   "tiers": [
+    {
+     "id": "v52_transition",
+     "name": "过渡档（切换后前 2 周）",
+     "desc": "条件触发：实测 PO₄ >3 ppm 时磷停投/减半；PO₄ <2 ppm 直接进入瘦肥档。底床吸附能力以实测残留判定，不以年限推断。",
+     "doses": {
+      "r-v53-b1": {
+       "doseMl": 1.7,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v53-b3": {
+       "doseMl": 9,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v53-b4": {
+       "doseMl": 1.7,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v53-b7": {
+       "doseMl": 5,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v53-b5": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      },
+      "r-v53-b6": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "v52_lean",
+     "name": "瘦肥档（长期默认）",
+     "desc": "根肥供根区、水体瘦肥供全缸；南美叉柱花与黑木蕨修复维护",
+     "doses": {
+      "r-v53-b1": {
+       "doseMl": 1.7,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v53-b2": {
+       "doseMl": 1.7,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v53-b3": {
+       "doseMl": 9,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v53-b4": {
+       "doseMl": 1.7,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v53-b7": {
+       "doseMl": 5,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v53-b5": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      },
+      "r-v53-b6": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "v52_boost",
+     "name": "增量档（茂盛期/绿斑藻预案）",
+     "desc": "NO₃ 残留 <3 ppm 或绿斑藻复发且 CO₂/光照已排查时启用",
+     "doses": {
+      "r-v53-b1": {
+       "doseMl": 2.5,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v53-b2": {
+       "doseMl": 3.4,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v53-b3": {
+       "doseMl": 9.5,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v53-b4": {
+       "doseMl": 2.2,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v53-b7": {
+       "doseMl": 5,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v53-b5": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      },
+      "r-v53-b6": {
+       "doseMl": 19,
+       "days": [
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "bottles": [
+    {
+     "id": "r-v53-b1",
+     "nameZh": "纯氮主肥",
+     "nameEn": "",
+     "color": "#b5afda",
+     "elementMark": "N · K",
+     "labelEn": "NITROGEN",
+     "volumeMl": 250,
+     "doseMl": 1.7,
+     "doseBasisL": 84,
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "与瓶 2 等体积投加锁定 NO₃⁻ : PO₄³⁻ ≈ 10 : 1。",
+     "storage": "室温避光（163 g/L，5°C 以上不结晶）",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v53-b1-i1",
+       "ingredientId": "ing-kno3",
+       "amount": 40.75,
+       "unit": "g",
+       "method": "RO 水定容 500 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v53-b1-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.1,
+       "unit": "g",
+       "method": "先溶于 350 mL RO 水"
+      },
+      {
+       "id": "r-v53-b1-i3",
+       "ingredientId": "ing-citric",
+       "amount": 0.075,
+       "unit": "g",
+       "method": "激活山梨酸抑霉"
+      }
+     ]
+    },
+    {
+     "id": "r-v53-b2",
+     "nameZh": "独立磷肥",
+     "nameEn": "",
+     "color": "#8dc5df",
+     "elementMark": "P · K",
+     "labelEn": "PHOSPHATE",
+     "volumeMl": 250,
+     "doseMl": 1.7,
+     "doseBasisL": 84,
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "老泥已不吸磷，磷残留全在水体；绿斑藻复发时先查 CO₂ 与光照，再升量。",
+     "storage": "天然 pH 4.4–4.7，室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v53-b2-i1",
+       "ingredientId": "ing-kh2po4",
+       "amount": 3.58,
+       "unit": "g",
+       "method": "严禁用碱性 K₂HPO₄"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v53-b2-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.1,
+       "unit": "g",
+       "method": "若实测 pH >4.8 可补 0.05 g 柠檬酸"
+      }
+     ]
+    },
+    {
+     "id": "r-v53-b3",
+     "nameZh": "纯钾主力",
+     "nameEn": "",
+     "color": "#e7bc82",
+     "elementMark": "K",
+     "labelEn": "POTASSIUM",
+     "volumeMl": 500,
+     "doseMl": 9,
+     "doseBasisL": 84,
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "独立补钾不连带增氮；本缸实测钾不缺，维持量即可，勿用氯化钾替代作主钾源。",
+     "storage": "45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v53-b3-i1",
+       "ingredientId": "ing-k2so4",
+       "amount": 33.43,
+       "unit": "g",
+       "method": "温水完全溶清后冷却定容"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v53-b3-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "防腐"
+      },
+      {
+       "id": "r-v53-b3-i3",
+       "ingredientId": "ing-citric",
+       "amount": 0.15,
+       "unit": "g",
+       "method": "控酸激活防腐"
+      }
+     ]
+    },
+    {
+     "id": "r-v53-b4",
+     "nameZh": "无铜护虾微肥",
+     "nameEn": "",
+     "color": "#e7bc82",
+     "elementMark": "Fe · Mn · Zn",
+     "labelEn": "MINERAL",
+     "volumeMl": 100,
+     "doseMl": 1.7,
+     "doseBasisL": 84,
+     "days": [
+      2,
+      4,
+      6
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。与瓶 2 错日投加，避免磷酸铁沉淀。 100 mL 定容约可用 19.6 周，与 3–6 个月保存期匹配。",
+     "storage": "实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完",
+     "shelfMonths": 6,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v53-b4-i1",
+       "ingredientId": "ing-dtpa-fe",
+       "amount": 1.818,
+       "unit": "g",
+       "method": "单独溶于 200 mL 水作溶液 B（有效 pH 窗口至 7.5）"
+      },
+      {
+       "id": "r-v53-b4-i2",
+       "ingredientId": "ing-mnso4-h2o",
+       "amount": 0.184,
+       "unit": "g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "id": "r-v53-b4-i3",
+       "ingredientId": "ing-solubor",
+       "amount": 0.114,
+       "unit": "g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "id": "r-v53-b4-i4",
+       "ingredientId": "ing-znso4-7h2o",
+       "amount": 0.052,
+       "unit": "g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "id": "r-v53-b4-i5",
+       "ingredientId": "ing-na2moo4-2h2o",
+       "amount": 0.004,
+       "unit": "g",
+       "method": "0.20 g/100 mL 母液吸取 10.0 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v53-b4-i6",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.04,
+       "unit": "g",
+       "method": "合并定容后实测 pH 调至 4.5–5.5"
+      },
+      {
+       "id": "r-v53-b4-i7",
+       "ingredientId": "ing-citric",
+       "amount": 0.05,
+       "unit": "g",
+       "method": "合并定容后实测 pH 调至 4.5–5.5"
+      }
+     ]
+    },
+    {
+     "id": "r-v53-b5",
+     "nameZh": "RO 镁矿化液",
+     "nameEn": "",
+     "color": "#abd4bd",
+     "elementMark": "Mg",
+     "labelEn": "MAGNESIUM",
+     "volumeMl": 500,
+     "doseMl": 19,
+     "doseBasisL": 84,
+     "days": [
+      0
+     ],
+     "purpose": "remin",
+     "enabled": true,
+     "prep": "严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。",
+     "storage": "室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v53-b5-i1",
+       "ingredientId": "ing-mgso4-7h2o",
+       "amount": 50.7,
+       "unit": "g",
+       "method": "RO 水定容 500 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v53-b5-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "常规防腐"
+      },
+      {
+       "id": "r-v53-b5-i3",
+       "ingredientId": "ing-citric",
+       "amount": 0.15,
+       "unit": "g",
+       "method": "常规防腐"
+      }
+     ]
+    },
+    {
+     "id": "r-v53-b6",
+     "nameZh": "RO 钙矿化液",
+     "nameEn": "",
+     "color": "#9ac6c6",
+     "elementMark": "Ca",
+     "labelEn": "CALCIUM",
+     "volumeMl": 500,
+     "doseMl": 19,
+     "doseBasisL": 84,
+     "days": [
+      0
+     ],
+     "purpose": "remin",
+     "enabled": true,
+     "prep": "与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。",
+     "storage": "常温纯水溶解（微放热），室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v53-b6-i1",
+       "ingredientId": "ing-cacl2-2h2o",
+       "amount": 55.02,
+       "unit": "g",
+       "method": "严禁加柠檬酸！（此原料需新购，V3.2 库存无钙盐）"
+      }
+     ],
+     "additives": []
+    },
+    {
+     "id": "r-v53-b7",
+     "nameZh": "生物调理液",
+     "nameEn": "",
+     "color": "#a54c12",
+     "elementMark": "BFA",
+     "labelEn": "FULVIC",
+     "volumeMl": 1000,
+     "doseMl": 5,
+     "doseBasisL": 84,
+     "days": [
+      2,
+      4,
+      6
+     ],
+     "purpose": "trial",
+     "enabled": false,
+     "prep": "每周 3 次、每次 5 mL，与微肥同日投加；水色微黄属正常。",
+     "storage": "室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v53-b7-i1",
+       "ingredientId": "ing-bfa",
+       "amount": 25,
+       "unit": "g",
+       "method": "RO 水定容 1000 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v53-b7-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 1,
+       "unit": "g",
+       "method": "防腐"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-v51",
+   "name": "V5.1（Codex 75 L 试配版）",
+   "versionLabel": "V5.1",
+   "author": "Codex / GPT",
+   "createdAt": "2026-12-14",
+   "status": "archived",
+   "rationale": "基于可能存在历史硝酸盐累积的保守假设，常规仅投加钾+硼钼（A瓶）、磷（B瓶）与铁锰锌（C瓶），氮肥（D瓶）作检测后备用；采用四份 1 mg/mL 计量液解决 0.01 g 家用秤称量精度问题。",
+   "changeNotes": "小批量试配（100 mL 定容，无防腐剂，暂不常规加氮）",
+   "systemVolumeL": 75,
+   "wcVolumeL": 25,
+   "defaultTierId": "v5_w12",
+   "tiers": [
+    {
+     "id": "v5_w12",
+     "name": "前两周试配起步档",
+     "desc": "低剂量安全试水，观察黑壳虾、宝莲灯与南美叉柱花新叶反应",
+     "doses": {
+      "r-v51-b1": {
+       "doseMl": 10,
+       "days": [
+        1,
+        4
+       ]
+      },
+      "r-v51-b2": {
+       "doseMl": 5,
+       "days": [
+        1,
+        4
+       ]
+      },
+      "r-v51-b3": {
+       "doseMl": 5,
+       "days": [
+        2,
+        5
+       ]
+      }
+     }
+    },
+    {
+     "id": "v5_ref",
+     "name": "后续参考增量档",
+     "desc": "仅在观察与水质测试确认需要提量后逐步切换",
+     "doses": {
+      "r-v51-b1": {
+       "doseMl": 10,
+       "days": [
+        1,
+        4
+       ]
+      },
+      "r-v51-b2": {
+       "doseMl": 10,
+       "days": [
+        1,
+        4
+       ]
+      },
+      "r-v51-b3": {
+       "doseMl": 10,
+       "days": [
+        2,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "bottles": [
+    {
+     "id": "r-v51-b1",
+     "nameZh": "钾肥",
+     "nameEn": "",
+     "color": "#71cda9",
+     "elementMark": "K · B · Mo",
+     "labelEn": "POTASSIUM",
+     "volumeMl": 100,
+     "doseMl": 10,
+     "doseBasisL": 75,
+     "days": [
+      1,
+      4
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "计量液体积计入最终 100 mL 定容体积。",
+     "storage": "洁净避光容器，室温保存",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v51-b1-i1",
+       "ingredientId": "ing-k2so4",
+       "amount": 5,
+       "unit": "g",
+       "method": "温水溶解，冷却后定容"
+      },
+      {
+       "id": "r-v51-b1-i2",
+       "ingredientId": "ing-solubor",
+       "amount": 7.5,
+       "unit": "mg",
+       "method": "取 1 mg/mL 计量液 7.50 mL"
+      },
+      {
+       "id": "r-v51-b1-i3",
+       "ingredientId": "ing-na2moo4-2h2o",
+       "amount": 0.5,
+       "unit": "mg",
+       "method": "取 1 mg/mL 计量液 0.50 mL"
+      }
+     ],
+     "additives": []
+    },
+    {
+     "id": "r-v51-b2",
+     "nameZh": "磷肥",
+     "nameEn": "",
+     "color": "#8dc5df",
+     "elementMark": "P · K",
+     "labelEn": "PHOSPHATE",
+     "volumeMl": 100,
+     "doseMl": 5,
+     "doseBasisL": 75,
+     "days": [
+      1,
+      4
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "与 C 瓶错日投加，避免高浓度磷铁结合。",
+     "storage": "洁净避光容器，室温保存",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v51-b2-i1",
+       "ingredientId": "ing-kh2po4",
+       "amount": 0.32,
+       "unit": "g",
+       "method": "RO 水溶解定容至 100 mL"
+      }
+     ],
+     "additives": []
+    },
+    {
+     "id": "r-v51-b3",
+     "nameZh": "无铜微肥",
+     "nameEn": "",
+     "color": "#e7bc82",
+     "elementMark": "Fe · Mn · Zn",
+     "labelEn": "MINERAL",
+     "volumeMl": 100,
+     "doseMl": 5,
+     "doseBasisL": 75,
+     "days": [
+      2,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "无防腐剂版本，需密切观察是否出现絮状物或浑浊。",
+     "storage": "低温避光保存（4°C 冷藏）",
+     "shelfMonths": 6,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v51-b3-i1",
+       "ingredientId": "ing-idha-fe",
+       "amount": 0.26,
+       "unit": "g",
+       "method": "RO 水先溶主料"
+      },
+      {
+       "id": "r-v51-b3-i2",
+       "ingredientId": "ing-mnso4-h2o",
+       "amount": 20,
+       "unit": "mg",
+       "method": "取 1 mg/mL 计量液 20.00 mL"
+      },
+      {
+       "id": "r-v51-b3-i3",
+       "ingredientId": "ing-znso4-7h2o",
+       "amount": 2.5,
+       "unit": "mg",
+       "method": "取 1 mg/mL 计量液 2.50 mL"
+      }
+     ],
+     "additives": []
+    },
+    {
+     "id": "r-v51-b4",
+     "nameZh": "备用氮肥",
+     "nameEn": "",
+     "color": "#b5afda",
+     "elementMark": "N · K",
+     "labelEn": "NITROGEN",
+     "volumeMl": 100,
+     "doseMl": 0,
+     "doseBasisL": 75,
+     "days": [],
+     "purpose": "reserve",
+     "enabled": false,
+     "prep": "每 5 mL 对 75 L 理论增 NO₃⁻ 约 1.00 mg/L、K 约 0.63 mg/L。先实测当前 NO₃ 再决定启用。",
+     "storage": "测得低 NO₃ 后按需现配",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v51-b4-i1",
+       "ingredientId": "ing-kno3",
+       "amount": 2.45,
+       "unit": "g",
+       "method": "RO 水溶解定容至 100 mL"
+      }
+     ],
+     "additives": []
+    },
+    {
+     "id": "r-v51-bfa",
+     "nameZh": "生物调理液",
+     "nameEn": "Bio-conditioner",
+     "color": "#a54c12",
+     "elementMark": "BFA",
+     "labelEn": "FULVIC",
+     "volumeMl": 1000,
+     "doseMl": 5,
+     "doseBasisL": 75,
+     "days": [
+      2,
+      4,
+      6
+     ],
+     "purpose": "trial",
+     "enabled": false,
+     "prep": "生化黄腐酸原粉溶于 RO 水定容。白标产品鱼虾适用性未确认，入缸投加默认关闭。",
+     "storage": "避光保存",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v51-bfa-i1",
+       "ingredientId": "ing-bfa",
+       "amount": 25,
+       "unit": "g",
+       "method": "RO 水定容 1000 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v51-bfa-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 1,
+       "unit": "g",
+       "method": "防腐"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-v41",
+   "name": "V4.1 正式版（方案 B 独立分瓶体系）",
+   "versionLabel": "V4.1",
+   "author": "Gemini / Aqua Artisan",
+   "createdAt": "2026-12-14",
+   "status": "archived",
+   "rationale": "N / P / K / 微肥四瓶完全解耦 + 独立 5A/5B 液态钙镁矿化，按「每 100 L 加 1 mL = 规整 ppm」标定；高钾保护南美叉柱花与阴性草老叶，内置 EC/TDS 漂移换水闭环与后期 4 头滴定泵无缝接入。",
+   "changeNotes": "长期运行定稿（500 mL 定容，含山梨酸钾 pH 激活防腐 + 滴定泵兼容）",
+   "systemVolumeL": 75,
+   "wcVolumeL": 25,
+   "defaultTierId": "v4_lean",
+   "tiers": [
+    {
+     "id": "v4_lean",
+     "name": "档位 1：瘦肥修复档（起步默认）",
+     "desc": "水草泥仍有底肥 + 重点修复南美叉柱花与稳态抑藻",
+     "doses": {
+      "r-v41-b1": {
+       "doseMl": 1.5,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v41-b2": {
+       "doseMl": 1.5,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v41-b3": {
+       "doseMl": 8,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v41-b4": {
+       "doseMl": 1.5,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v41-b5": {
+       "doseMl": 16,
+       "days": [
+        0
+       ]
+      },
+      "r-v41-b6": {
+       "doseMl": 16,
+       "days": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "v4_balanced",
+     "name": "档位 2：均衡稳产档",
+     "desc": "老泥肥力衰减或牛毛/南美叉柱花成片茂盛暴长期",
+     "doses": {
+      "r-v41-b1": {
+       "doseMl": 2.5,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v41-b2": {
+       "doseMl": 2.5,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v41-b3": {
+       "doseMl": 8,
+       "days": [
+        1,
+        3,
+        5
+       ]
+      },
+      "r-v41-b4": {
+       "doseMl": 2,
+       "days": [
+        2,
+        4,
+        6
+       ]
+      },
+      "r-v41-b5": {
+       "doseMl": 16,
+       "days": [
+        0
+       ]
+      },
+      "r-v41-b6": {
+       "doseMl": 16,
+       "days": [
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "v4_doser",
+     "name": "4 头滴定泵日滴定（档位 1 / 档位 2）",
+     "desc": "开灯前 30 分钟滴大量元素；开灯后 2 小时错峰滴微肥",
+     "doses": {
+      "r-v41-b5": {
+       "doseMl": 16,
+       "days": [
+        0
+       ]
+      },
+      "r-v41-b6": {
+       "doseMl": 16,
+       "days": [
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "bottles": [
+    {
+     "id": "r-v41-b1",
+     "nameZh": "纯氮主肥",
+     "nameEn": "",
+     "color": "#b5afda",
+     "elementMark": "N · K",
+     "labelEn": "NITROGEN",
+     "volumeMl": 500,
+     "doseMl": 1.5,
+     "doseBasisL": 75,
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "与瓶 2 等体积投加天然锁定 NO₃⁻ : PO₄³⁻ = 10 : 1。",
+     "storage": "pH 3.5–4.5，室温避光（163 g/L，5°C 以上不结晶）",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v41-b1-i1",
+       "ingredientId": "ing-kno3",
+       "amount": 81.5,
+       "unit": "g",
+       "method": "RO 水定容 500 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v41-b1-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "先溶于 350 mL RO 水"
+      },
+      {
+       "id": "r-v41-b1-i3",
+       "ingredientId": "ing-citric",
+       "amount": 0.15,
+       "unit": "g",
+       "method": "激活山梨酸抑霉"
+      }
+     ]
+    },
+    {
+     "id": "r-v41-b2",
+     "nameZh": "独立磷肥",
+     "nameEn": "",
+     "color": "#8dc5df",
+     "elementMark": "P · K",
+     "labelEn": "PHOSPHATE",
+     "volumeMl": 500,
+     "doseMl": 1.5,
+     "doseBasisL": 75,
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "专用于单独点射抑制绿斑藻（GSA）。",
+     "storage": "天然 pH 4.4–4.7，室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v41-b2-i1",
+       "ingredientId": "ing-kh2po4",
+       "amount": 7.16,
+       "unit": "g",
+       "method": "严禁用碱性 K₂HPO₄"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v41-b2-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "若实测 pH >4.8 可补 0.05 g 柠檬酸"
+      }
+     ]
+    },
+    {
+     "id": "r-v41-b3",
+     "nameZh": "纯钾主力",
+     "nameEn": "",
+     "color": "#e7bc82",
+     "elementMark": "K",
+     "labelEn": "POTASSIUM",
+     "volumeMl": 500,
+     "doseMl": 8,
+     "doseBasisL": 75,
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "南美叉柱花与阴性草老叶护航核心瓶，独立补钾不连带增氮。",
+     "storage": "45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v41-b3-i1",
+       "ingredientId": "ing-k2so4",
+       "amount": 33.43,
+       "unit": "g",
+       "method": "温水完全溶清后冷却定容"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v41-b3-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "防腐"
+      },
+      {
+       "id": "r-v41-b3-i3",
+       "ingredientId": "ing-citric",
+       "amount": 0.15,
+       "unit": "g",
+       "method": "控酸激活防腐"
+      }
+     ]
+    },
+    {
+     "id": "r-v41-b4",
+     "nameZh": "无铜护虾微肥",
+     "nameEn": "",
+     "color": "#e7bc82",
+     "elementMark": "Fe · Mn · Zn",
+     "labelEn": "MINERAL",
+     "volumeMl": 500,
+     "doseMl": 1.5,
+     "doseBasisL": 75,
+     "days": [
+      2,
+      4,
+      6
+     ],
+     "purpose": "tank",
+     "enabled": true,
+     "prep": "元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。",
+     "storage": "实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完",
+     "shelfMonths": 6,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v41-b4-i1",
+       "ingredientId": "ing-idha-fe",
+       "amount": 11.76,
+       "unit": "g",
+       "method": "单独溶于 200 mL 水作溶液 B"
+      },
+      {
+       "id": "r-v41-b4-i2",
+       "ingredientId": "ing-mnso4-h2o",
+       "amount": 0.92,
+       "unit": "g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "id": "r-v41-b4-i3",
+       "ingredientId": "ing-solubor",
+       "amount": 0.57,
+       "unit": "g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "id": "r-v41-b4-i4",
+       "ingredientId": "ing-znso4-7h2o",
+       "amount": 0.26,
+       "unit": "g",
+       "method": "顺序溶于溶液 A"
+      },
+      {
+       "id": "r-v41-b4-i5",
+       "ingredientId": "ing-na2moo4-2h2o",
+       "amount": 0.02,
+       "unit": "g",
+       "method": "0.20 g/100 mL 母液吸取 10.0 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v41-b4-i6",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "合并定容后实测 pH 调至 4.5–5.5"
+      },
+      {
+       "id": "r-v41-b4-i7",
+       "ingredientId": "ing-citric",
+       "amount": 0.25,
+       "unit": "g",
+       "method": "合并定容后实测 pH 调至 4.5–5.5",
+       "note": "0.15–0.25 g，取上限"
+      }
+     ]
+    },
+    {
+     "id": "r-v41-b5",
+     "nameZh": "RO 镁矿化液",
+     "nameEn": "",
+     "color": "#abd4bd",
+     "elementMark": "Mg",
+     "labelEn": "MAGNESIUM",
+     "volumeMl": 500,
+     "doseMl": 16,
+     "doseBasisL": 75,
+     "days": [
+      0
+     ],
+     "purpose": "remin",
+     "enabled": true,
+     "prep": "严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。",
+     "storage": "室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v41-b5-i1",
+       "ingredientId": "ing-mgso4-7h2o",
+       "amount": 50.7,
+       "unit": "g",
+       "method": "RO 水定容 500 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v41-b5-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 0.2,
+       "unit": "g",
+       "method": "常规防腐"
+      },
+      {
+       "id": "r-v41-b5-i3",
+       "ingredientId": "ing-citric",
+       "amount": 0.15,
+       "unit": "g",
+       "method": "常规防腐"
+      }
+     ]
+    },
+    {
+     "id": "r-v41-b6",
+     "nameZh": "RO 钙矿化液",
+     "nameEn": "",
+     "color": "#9ac6c6",
+     "elementMark": "Ca",
+     "labelEn": "CALCIUM",
+     "volumeMl": 500,
+     "doseMl": 16,
+     "doseBasisL": 75,
+     "days": [
+      0
+     ],
+     "purpose": "remin",
+     "enabled": true,
+     "prep": "与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。",
+     "storage": "常温纯水溶解（微放热），室温避光",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v41-b6-i1",
+       "ingredientId": "ing-cacl2-2h2o",
+       "amount": 55.02,
+       "unit": "g",
+       "method": "严禁加柠檬酸！"
+      }
+     ],
+     "additives": []
+    },
+    {
+     "id": "r-v41-bfa",
+     "nameZh": "生物调理液",
+     "nameEn": "Bio-conditioner",
+     "color": "#a54c12",
+     "elementMark": "BFA",
+     "labelEn": "FULVIC",
+     "volumeMl": 1000,
+     "doseMl": 5,
+     "doseBasisL": 75,
+     "days": [
+      2,
+      4,
+      6
+     ],
+     "purpose": "trial",
+     "enabled": false,
+     "prep": "生化黄腐酸原粉溶于 RO 水定容。白标产品鱼虾适用性未确认，入缸投加默认关闭。",
+     "storage": "避光保存",
+     "shelfMonths": 12,
+     "shelfVerified": false,
+     "items": [
+      {
+       "id": "r-v41-bfa-i1",
+       "ingredientId": "ing-bfa",
+       "amount": 25,
+       "unit": "g",
+       "method": "RO 水定容 1000 mL"
+      }
+     ],
+     "additives": [
+      {
+       "id": "r-v41-bfa-i2",
+       "ingredientId": "ing-sorbate",
+       "amount": 1,
+       "unit": "g",
+       "method": "防腐"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tank": {
+  "name": "60×40×40 RO 慢生绿草缸",
+  "lengthCm": 60,
+  "widthCm": 40,
+  "heightCm": 40,
+  "netVolumeL": 75,
+  "filterNominalL": 9,
+  "filterWaterL": 9,
+  "wcVolumeL": 30,
+  "waterSource": "100% RO 纯水",
+  "roTdsPpm": 15,
+  "lighting": "中等光照",
+  "co2": "稳定供应 CO₂",
+  "substrate": "水草泥（2020 年开缸未更换，根肥补充）",
+  "fauna": [
+   "黑壳虾",
+   "宝莲灯"
+  ],
+  "targetGh": 4.2,
+  "caMgRatio": 3
+ },
+ "rules": {
+  "safety": [
+   "严禁将钙盐（CaCl₂·2H₂O）与硫酸盐（MgSO₄·7H₂O / K₂SO₄）配入同一浓缩瓶，防止生成硫酸钙（CaSO₄）沉淀。",
+   "瓶 5B（CaCl₂·2H₂O）严禁添加柠檬酸，防止生成难溶柠檬酸钙沉淀。",
+   "磷肥严禁使用碱性磷酸氢二钾（K₂HPO₄），仅使用弱酸性磷酸二氢钾（KH₂PO₄）。",
+   "微量元素（铁/锰/锌）与磷肥必须物理分瓶，建议错日投加，避免局部高浓度生成磷酸铁沉淀。",
+   "观赏虾缸（黑壳虾）坚持无铜配方；微量盐（<0.1 g）严禁在 0.01 g 电子秤上直称，必须使用母液二次稀释法。",
+   "蒸发补水一律使用 100% 纯 RO 水；仅在换水时按新水量矿化钙镁。"
+  ],
+  "ecTds": [
+   {
+    "level": "normal",
+    "label": "正常吸收区",
+    "ecRange": "+0 ~ +40 μS/cm",
+    "tdsRange": "+0 ~ +20 ppm",
+    "status": "养分吸收与投加动态平衡，无多余盐分堆积",
+    "action": "维持当前档位，每周常规换水 1/3（25 L）并矿化。"
+   },
+   {
+    "level": "warn",
+    "label": "轻度累积预警",
+    "ecRange": "+40 ~ +80 μS/cm",
+    "tdsRange": "+20 ~ +40 ppm",
+    "status": "慢生阴性草吸收偏缓，或底床仍持续释肥",
+    "action": "正常执行每周换水；观察绿尘/丝藻苗头，必要时下调 N/P 15%–20%。"
+   },
+   {
+    "level": "danger",
+    "label": "强制换水红线",
+    "ecRange": "> +100 μS/cm",
+    "tdsRange": "> +50 ~ +60 ppm",
+    "status": "游离无机盐显著过剩（核心换水阈值）",
+    "action": "立即执行 40%–50%（30–37.5 L）换水重置并矿化；下周大量元素下调 20%–30%。"
+   },
+   {
+    "level": "drop",
+    "label": "反向跌落异常",
+    "ecRange": "< -30 μS/cm",
+    "tdsRange": "< -15 ppm",
+    "status": "水草泥 CEC 强力吸附钙镁，或误补纯 RO 未矿化",
+    "action": "立即实测 GH；若 GH < 3.0，用钙镁盐/5A+5B 补回 4.0–4.5 dGH。"
+   }
+  ]
+ }
+}
