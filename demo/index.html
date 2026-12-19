@@ -81,11 +81,11 @@ header .actions{position:static;gap:4px}
 header .actions button{color:#f3fbf8;padding:6px 8px;min-height:36px}
 @media(min-width:891px){nav{bottom:0;height:100%;left:50%;transform:translateX(-50%);gap:35px}nav button{height:100%;color:#cfdfda}nav button.active{border-color:#aee4ca;background:none}nav button:hover{background:#ffffff09}}
 /* Gallery */
-.habitat{position:relative;background:linear-gradient(160deg,#d3dad7,#e4e8e6 78%,#e9edea)}
+.habitat{--shelf:linear-gradient(160deg,#d3dad7,#e4e8e6 78%,#e9edea);position:relative;background:linear-gradient(to top,var(--bg),transparent 32%),var(--shelf)}
 :root[data-theme=dark] .habitat .bottle.sel:after{background:#a8f1d1}
-:root[data-theme=dark] .habitat{background:linear-gradient(150deg,#25342e,#131b18)}
-.water{container-type:size;background:#020705;pointer-events:none;overflow:hidden}
-.water:before{--photo-h:calc(var(--ps)*.64);content:"";position:absolute;inset:0;background:var(--tank-photo) var(--px) var(--py) / auto var(--photo-h) no-repeat;mask-image:linear-gradient(90deg,black var(--pf),#000c)}
+:root[data-theme=dark] .habitat{--shelf:linear-gradient(150deg,#25342e,#131b18)}
+.water{container-type:size;background:#020705;pointer-events:none;overflow:hidden;--fade:linear-gradient(var(--direction,180deg),#000 calc(55% + var(--pf)*.25),#000e calc(65% + var(--pf)*.2),#0007 calc(80% + var(--pf)*.1),#0001 94%,transparent 98%);mask-image:var(--fade)}
+.water:before{--photo-h:calc(var(--ps)*.64);content:"";position:absolute;inset:0;background:var(--tank-photo) var(--px) var(--py) / auto var(--photo-h) no-repeat}
 :root:not([data-upload]) .water:before{background-position-y:min(var(--py),calc(-.26 * var(--photo-h)))}
 .habitat .bottles{display:flex;justify-content:center;flex-wrap:wrap;margin:0;padding:0 3%;gap:0}
 .habitat .bottles:before{display:none}
@@ -105,7 +105,7 @@ main:has(.habitat){width:auto}
 header{position:sticky;top:0}html{scroll-padding-block:76px}
 header>div{width:93%}header .brand svg{height:22px}header .actions{gap:7px}nav button{font-size:14px}nav{gap:48px}
 .habitat{display:grid;grid-template-columns:clamp(20%,var(--panel-vw),100% - 650px) minmax(0,1fr)}
-.water{position:relative}
+.water{position:relative;--direction:90deg;mask-image:var(--fade),linear-gradient(to top,transparent,#000b 11%,#000 27%);mask-composite:intersect}
 .water:before{--photo-h:calc(max(180cqh,130cqw)*var(--zoom,1))}
 .work .ingredients th:first-child{width:25%}
 .work .ingredients th:nth-child(2){width:29%}
