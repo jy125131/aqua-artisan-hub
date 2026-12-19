@@ -72,7 +72,7 @@ em{font:normal 14px Arial;letter-spacing:1px;color:#367664;margin-right:14px;ver
 .pickrow{padding:0 15px;min-height:86px}.pickrow label,.comparetools label{display:flex;align-items:center;gap:14px;cursor:pointer;color:#22342e;min-height:48px}.pickrow label{flex:1;padding:14px 0}.pickrow b{font-size:17px}.pickrow .desc,.matrix small{display:block;margin-top:4px}.pickrow.picked,.matrix .changed{background:#e5eee9}.basis:after{content:'基准';margin-left:8px;font-size:12px;color:#276957;font-weight:400}.pickrow input,.comparetools input{margin:0;width:19px;height:19px;min-height:0;flex:none;accent-color:#185a47;cursor:pointer}.pickbar{border-bottom:1px solid var(--line);padding-bottom:18px}.pickbar button:disabled{background:#dfe3df;color:#626c68;cursor:default}.comparetools select{width:auto;max-width:180px;margin:0}.comparetools{flex-wrap:wrap;padding-bottom:8px}.matrix{overflow:auto;max-height:68dvh;margin:16px 0;overscroll-behavior-x:contain}.matrix table{border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:calc(184px + var(--cols)*195px)}.matrix th,.matrix td{padding:14px;text-align:left;overflow-wrap:anywhere;vertical-align:top}.matrix th{font-size:15px;color:#1f3530;background:#f2f3f1}.matrix th:first-child:not([colspan]){position:sticky;left:0;width:184px;z-index:1}.matrix thead th{position:sticky;top:0;background:#233832;color:white;z-index:2}.matrix thead th:first-child:not([colspan]){z-index:3}.matrix thead small{display:inline;color:#bce5d5;margin-left:8px}.matrix .group th{padding:9px 0;background:#d9dfdc;color:#384c44;font-size:13px}.group span{position:sticky;left:12px}.delta{color:#17634d;font-weight:600}.matrix b{font-size:16px;font-weight:500}.gauge{height:4px;margin-top:8px;background:#cdd8d3}.gauge i{display:block;background:#348269;height:100%}.matrix td:nth-child(2) .gauge i{background:#748b84}
 @media(max-width:890px){.matrix{max-height:59dvh}.matrix table{min-width:calc(98px + var(--cols)*109px)}.matrix th:first-child:not([colspan]){width:98px}.matrix td,.matrix th{font-size:13px;padding:11px 7px}.matrix small{font-size:12px}.pickrow{padding:0 6px}.comparetools label{gap:6px}.comparetools select{max-width:110px;padding:4px}.pickbar .sub{font-size:12px}.matrix thead small{display:block;margin:2px 0 0}.pickrow label{gap:9px}}
 /* 替换下方 --tank-photo 即可更换水景照片 */
-:root{--bg:#edf2ef;--depth:#071d1c;--head:56px;--tank-photo:url("https://m.media-amazon.com/images/I/81SG2Q4VDcL._SL1500_.jpg");--px:0%;--py:56%;--ps:212cqh;--pw:38%;--pf:84%}
+:root{--bg:#edf2ef;--depth:#071d1c;--head:56px;--tank-photo:url("https://m.media-amazon.com/images/I/81SG2Q4VDcL._SL1500_.jpg");--px:0%;--py:56%;--ps:212cqh;--panel-vw:40vw;--pf:84%}
 header{position:relative;z-index:2;color:#fff;background:#000;border-bottom:0}
 header>div{position:relative;height:var(--head);align-items:center;justify-content:space-between}
 header .brand{padding:0;gap:3px;font-size:9px;line-height:1.1;letter-spacing:2.6px;font-weight:600}
@@ -80,38 +80,41 @@ header .brand svg{height:18px;width:auto}
 header .actions{position:static;gap:4px}
 header .actions button{color:#f3fbf8;padding:6px 8px;min-height:36px}
 @media(min-width:891px){nav{bottom:0;height:100%;left:50%;transform:translateX(-50%);gap:35px}nav button{height:100%;color:#cfdfda}nav button.active{border-color:#aee4ca;background:none}nav button:hover{background:#ffffff09}}
-/* Aquascape and product shelf */
-.habitat{position:relative;isolation:isolate;display:grid;grid-template-columns:29% minmax(0,1fr);align-items:end;color:#f3f6f4;margin-bottom:36px}
-.water{position:absolute;inset:0 calc(50% - 50cqw);z-index:-1;overflow:hidden;container-type:size;pointer-events:none;background:radial-gradient(ellipse 52% 94% at 72% 35%,#17322e,#071614 65%,#030907)}
-.water:before,.water:after{content:"";position:absolute;inset:0}
-.water:before{width:var(--pw);background:var(--tank-photo) var(--px) var(--py) / auto var(--ps) no-repeat;mask-image:linear-gradient(90deg,#000 var(--pf),transparent);filter:saturate(.82)}
-.water:after{background:linear-gradient(0deg,#020907ed,transparent 58%,#0002)}
-.habitat .title{align-self:end;position:relative;padding:0 0 36px;margin:0;border:0}
-.habitat .title>div:first-child{display:block}
-.habitat .title h1{font-size:30px;letter-spacing:.12em;font-weight:400;color:white}
-.habitat .title p{display:block;color:#dae7e0;letter-spacing:.14em;font-size:12px;padding:0;margin:10px 0 0;border:0}
-.habitat .bottles{display:flex;justify-content:center;flex-wrap:wrap;padding:0;margin:0 -2%;gap:0}
+/* Gallery */
+.habitat{position:relative;background:linear-gradient(160deg,#d3dad7,#e4e8e6 78%,#e9edea)}
+:root[data-theme=dark] .habitat .bottle.sel:after{background:#a8f1d1}
+:root[data-theme=dark] .habitat{background:linear-gradient(150deg,#25342e,#131b18)}
+.water{container-type:size;background:#020705;pointer-events:none;overflow:hidden}
+.water:before{content:"";position:absolute;inset:0;background:var(--tank-photo) var(--px) var(--py) / auto calc(var(--ps)*.64) no-repeat;mask-image:linear-gradient(90deg,black var(--pf),#000c)}
+.habitat .bottles{display:flex;justify-content:center;flex-wrap:wrap;margin:0;padding:0 3%;gap:0}
 .habitat .bottles:before{display:none}
-.habitat .bottle{flex:1 1 0;max-width:22%;min-width:0;color:#d2ded9;background:none;padding:44px 0 30px;cursor:grab}
+.habitat .bottle{flex:1 1 0;max-width:22%;min-width:0;background:none;padding:clamp(28px,5vh,60px) 0 22px;cursor:grab;color:#3b4642}
 .habitat .bottle:active{cursor:grabbing}
-.habitat .bottle.sel:after{background:#a4debf;width:42px;left:calc(50% - 21px);height:2px}
-.habitat .bottle.sel b{color:#a4debf}
-.habitat .bottle:focus-visible{outline:1px solid #fff;outline-offset:-3px}
+.habitat .bottle.sel:after{background:var(--green);width:42px;left:calc(50% - 21px);height:2px}
+.habitat .bottle.sel,.habitat .bottle.sel b{color:var(--green)}
+.habitat .bottle:focus-visible{outline:1px solid currentColor;outline-offset:-3px}
 .bottle-wrap{display:flex;align-items:center;justify-content:center;width:100%}
-.bottle-canvas{height:100%;width:auto;aspect-ratio:360/680;display:block;touch-action:pan-y;filter:drop-shadow(0 7px 7px #0005)}
-.habitat :is(.bottle-wrap,.glass){height:clamp(145px,min(14vw,21vh),202px);margin-bottom:13px;transition:transform .25s ease}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.habitat .bottle:hover .bottle-wrap{transform:translateY(-4px)}}
-@media(min-width:891px){:root{--head:68px}header .brand svg{height:22px}header .actions{gap:7px}nav button{font-size:14px}nav{gap:48px}}
-@media(max-width:1000px){.habitat{grid-template-columns:24% minmax(0,1fr)}.habitat .title h1{font-size:23px}}
-@media(max-width:890px){:root{--head:56px}.habitat{display:block;margin-bottom:18px}.habitat .title{padding:20px 0 8px}.habitat .title>div:first-child{display:flex;gap:18px}.habitat .title p{margin:0}.habitat .title h1{font-size:19px}.water:after{background:linear-gradient(0deg,#06100f 15%,#06100fba 55%,#02090844)}.habitat .bottle{padding:8px 0 14px}.habitat :is(.bottle-wrap,.glass){height:124px;margin-bottom:4px}}
+.bottle-canvas{height:100%;width:auto;aspect-ratio:360/680;display:block;touch-action:pan-y;filter:drop-shadow(1px 2px 2px #132d242b) drop-shadow(3px 7px 6px #132d241a)}
+.habitat :is(.bottle-wrap,.glass){height:clamp(122px,min(13vw,22vh),202px);margin-bottom:12px;transition:transform .25s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.habitat .bottle:hover .bottle-wrap{transform:translateY(-4px) scale(1.045)}}
+main:has(.habitat){width:auto}
+.work{width:min(90%,1024px);margin:30px auto 0}
+@media(min-width:891px){
+:root{--head:64px}
+header{position:sticky;top:0}html{scroll-padding-block:76px}main:has(.habitat) .credit:before{width:calc(100vw - clamp(20vw,var(--panel-vw),100vw - 650px));clip-path:inset(-16px 0 0)}
+header>div{width:93%}header .brand svg{height:22px}header .actions{gap:7px}nav button{font-size:14px}nav{gap:48px}
+main:has(.habitat){--panel:clamp(20vw,var(--panel-vw),100vw - 650px);margin-left:var(--panel)}
+.water{position:fixed;left:0;top:var(--head);bottom:0;width:var(--panel)}
+}
+@media(max-width:890px){
+.water{position:relative;height:clamp(132px,calc(var(--panel-vw)*.8),265px)}
+.water:before{background-size:auto calc(var(--ps)*1.48)}
+.habitat .bottle{padding:18px 0 14px}
+.work{margin-top:16px;width:92%}
+}
 @media(max-width:660px){
-header .brand{font-size:8px;letter-spacing:2px}header .actions{gap:0}
-.habitat .bottles{margin:0 -1%}.habitat .bottle{flex:0 0 25%;max-width:25%}
-.habitat :is(.bottle-wrap,.glass){height:clamp(82px,23vw,106px);margin-bottom:2px}
-.habitat .bottle.sel:after{bottom:3px}
-.habitat .title{padding:24px 0 18px}
-.water:before{width:calc(var(--pw) * 2.4);height:55%;background-size:auto calc(var(--ps) * .65)}
-.water:after{background:linear-gradient(#05110c4a,#05110c66 16%,#071411 52%,#040c0a)}
+.habitat .bottle{flex:0 0 25%;max-width:25%;padding:10px 0}
+.habitat :is(.bottle-wrap,.glass){height:clamp(80px,23vw,112px);margin-bottom:2px}
 }
 /* [PHOTO-TUNER] 水景照片微调小控件（默认收起，点击展开） */
 #tuner{position:fixed;right:16px;bottom:var(--dock);z-index:20;width:248px;background:#0e1715eb;color:#e6f2ee;border:1px solid #ffffff22;border-radius:8px;padding:12px 14px;font-size:12px;box-shadow:0 12px 32px #0006;backdrop-filter:blur(8px);transition:opacity .2s}
@@ -259,13 +262,36 @@ dialog button,.title button{white-space:normal}
 #weekly .task .flex{gap:8px}
 #weekly .task .circle{flex-shrink:0}
 #weekly .task.done{color:var(--green)}
+.measures{display:grid;grid-template-columns:auto minmax(175px,1fr) auto;align-items:center;margin:16px 0 20px;gap:3%;border-block:1px solid var(--line);padding:14px 0}
+.measures .volume{padding:0;gap:12px}
+.measures .volume input,.measures .dose .flex input{width:78px;font-size:22px}
+.measures .volume strong{color:var(--dim);letter-spacing:.04em;font-size:13px}
+.measures .seg{grid-area:1/2;margin:0;border:0}
+.measures .seg button{font-size:13px}
+#doseNote{grid-column:1/-1;text-align:right;margin:8px 0 0}
+#doseNote:empty{display:none}
+.work .foldx+.foldx{margin:0}
+dialog:has(#lit){margin:0 0 0 auto;width:min(100%,440px);height:100dvh;max-height:100dvh;max-width:100%;border-radius:0;padding:30px}
+.readings{margin:24px 0;border-block:1px solid var(--line);padding:20px 0}
+.readings h3{margin-bottom:10px;color:var(--dim)}
+.readings .row{padding:6px 0;font-size:14px}
+@media(max-width:1170px){
+.measures{grid-template-columns:1fr 1fr;gap:10px 6%}
+.measures .seg{grid-area:2/1/3/-1}
+.measures .volume input,.measures .dose .flex input{width:80px}
+}
+@media(max-width:600px){
+.measures .volume input,.measures .dose .flex input{width:calc(100% - 52px);font-size:19px}
+.measures{margin:8px 0 0;padding:10px 0 0}
+.work .row:has(.recipe-actions){flex-wrap:wrap}
+}
 </style>
-<header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="鱼缸设置" title="鱼缸设置" onclick="settings()"></button></div></div></header>
+<header><div><div class="brand"><svg width="68" height="30" viewBox="0 0 76 32" aria-hidden="true"><path d="M2 30 21 3l19 27M35 30 54 3l19 27M13 21h16m17 0h16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Aqua Artisan</div><nav id="nav"></nav><div class="actions"><button class="bare" type="button" id="recipeSwitch" onclick="switchAI()"></button><button class="ai" aria-label="AI 助手" title="AI 助手" onclick="assist()" id="ai"></button><button class="bare" id="gear" aria-label="草缸现状与设置" title="草缸现状与设置" onclick="settings()"></button></div></div></header>
 <main><div id="app"></div><footer><div>数据保存在本机，可通过设置同步至私有仓库</div></footer><div class="credit" id="credit" aria-live="polite"></div></main>
 <dialog id="box"></dialog><div id="toast" hidden role="status"></div>
 <script>
 const raw={"litres":75,"ro":15,"tds":130,"base":{"name":"V5.1","note":"仓库试配版","b":[{"name":"钾肥","role":"K · B · Mo","d":10,"days":[1,4],"vol":40,"items":[[0,5000],[1,7.5],[2,0.5]]},{"name":"磷肥","role":"P · K","d":5,"days":[1,4],"vol":20,"items":[[3,320]]},{"name":"微量元素","role":"Fe · Mn · Zn","d":5,"days":[2,5],"vol":20,"items":[[4,260],[5,20],[6,2.5]]},{"name":"备用氮肥","role":"N · K","d":0,"days":[],"vol":100,"items":[[7,2450]]}]},"v52":{"name":"V5.2","note":"84 L 系统瘦肥版（V3.2 现存原料）","b":[{"name":"纯氮主肥","role":"N · K","d":1.51785714,"days":[1,3,5],"vol":500,"items":[[7,16300]],"add":[["山梨酸钾","C₆H₇KO₂",40],["柠檬酸","C₆H₈O₇",30]]},{"name":"独立磷肥","role":"P · K","d":1.51785714,"days":[1,3,5],"vol":500,"items":[[3,1432]],"add":[["山梨酸钾","C₆H₇KO₂",40]]},{"name":"纯钾主力","role":"K","d":8.03571429,"days":[1,3,5],"vol":500,"items":[[0,6686]],"add":[["山梨酸钾","C₆H₇KO₂",40],["柠檬酸","C₆H₈O₇",30]]},{"name":"无铜护虾微肥","role":"Fe · Mn · Zn","d":1.51785714,"days":[2,4,6],"vol":500,"items":[[10,1818],[5,184],[1,114],[6,52],[2,4]],"add":[["山梨酸钾","C₆H₇KO₂",40],["柠檬酸","C₆H₈O₇",50]]},{"name":"RO 镁矿化液","role":"Mg","d":16.96428571,"days":[0],"vol":500,"items":[[8,10140]],"add":[["山梨酸钾","C₆H₇KO₂",40],["柠檬酸","C₆H₈O₇",30]]},{"name":"RO 钙矿化液","role":"Ca","d":16.96428571,"days":[0],"vol":500,"items":[[9,11004]],"add":[]}],"author":"Muse"},"salts":[["硫酸钾","K₂SO₄","K"],["速乐硼","B 20.5%","B"],["二水钼酸钠","Na₂MoO₄·2H₂O","Mo"],["磷酸二氢钾","KH₂PO₄","P"],["IDHA 螯合铁","IDHA-Fe 8.5%","Fe"],["一水硫酸锰","MnSO₄·H₂O","Mn"],["七水硫酸锌","ZnSO₄·7H₂O","Zn"],["硝酸钾","KNO₃","N"],["七水硫酸镁","MgSO₄·7H₂O","Mg"],["二水氯化钙","CaCl₂·2H₂O","Ca"],["DTPA 螯合铁","DTPA-Fe 11%","Fe"]],"archive":[{"code":"瓶 1 (N-Pro)","name":"纯氮主肥","role":"NO₃⁻ +1.33 / K +0.84 ppm (per mL @75L)","volumeMl":500,"storage":"pH 3.5–4.5，室温避光（163 g/L，5°C 以上不结晶）","ingredients":[{"name":"硝酸钾","formula":"KNO₃","amount":"81.50 g","method":"RO 水定容 500 mL"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"先溶于 350 mL RO 水"},{"name":"柠檬酸","formula":"C₆H₈O₇","amount":"0.15 g","method":"激活山梨酸抑霉"}],"notes":"与瓶 2 等体积投加天然锁定 NO₃⁻ : PO₄³⁻ = 10 : 1。"},{"code":"瓶 2 (P-Control)","name":"独立磷肥","role":"PO₄³⁻ +0.133 / K +0.055 ppm (per mL @75L)","volumeMl":500,"storage":"天然 pH 4.4–4.7，室温避光","ingredients":[{"name":"磷酸二氢钾","formula":"KH₂PO₄","amount":"7.16 g","method":"严禁用碱性 K₂HPO₄"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"若实测 pH >4.8 可补 0.05 g 柠檬酸"}],"notes":"专用于单独点射抑制绿斑藻（GSA）。"},{"code":"瓶 3 (K-Boost)","name":"纯钾主力","role":"K +0.40 ppm (per mL @75L)","volumeMl":500,"storage":"45–55°C 温纯水溶解，室温避光（66.86 g/L，0°C 不析出）","ingredients":[{"name":"硫酸钾","formula":"K₂SO₄","amount":"33.43 g","method":"温水完全溶清后冷却定容"},{"name":"山梨酸钾","formula":"E202","amount":"0.20 g","method":"防腐"},{"name":"柠檬酸","formula":"C₆H₈O₇","amount":"0.15 g","method":"控酸激活防腐"}],"notes":"南美叉柱花与阴性草老叶护航核心瓶，独立补钾不连带增氮。"},{"code":"瓶 4 (Trace-V4.1)","name":"无铜护虾微肥","role":"Fe +0.027 / Mn +0.0080 ppm (per mL @75L)","volumeMl":500,"storage":"实测终液 pH 4.5–5.5；棕色瓶 4°C 冷藏，3–6 个月用完","ingredients":[{"name":"IDHA 螯合铁（8.5%）","formula":"IDHA-Fe","amount":"11.76 g","method":"单独溶于 200 mL 水作溶液 B"},{"name":"一水硫酸锰","formula":"MnSO₄·H₂O","amount":"0.92 g","method":"顺序溶于溶液 A"},{"name":"速乐硼","formula":"Solubor (~21% B)","amount":"0.57 g","method":"顺序溶于溶液 A"},{"name":"七水硫酸锌","formula":"ZnSO₄·7H₂O","amount":"0.26 g","method":"顺序溶于溶液 A"},{"name":"二水钼酸钠","formula":"Na₂MoO₄·2H₂O","amount":"0.020 g","method":"0.20 g/100 mL 母液吸取 10.0 mL"},{"name":"山梨酸钾 + 柠檬酸","formula":"E202 + C₆H₈O₇","amount":"0.20 g + 0.15–0.25 g","method":"合并定容后实测 pH 调至 4.5–5.5"}],"notes":"元素质量比 Fe:Mn:B:Zn:Mo = 100:30:12:6:0.8，零铜添加。"},{"code":"瓶 5A (Mg-Only)","name":"RO 镁矿化液","role":"Mg +0.10 ppm / 100L (每 10 mL 升 0.23 dGH)","volumeMl":500,"storage":"室温避光","ingredients":[{"name":"七水硫酸镁","formula":"MgSO₄·7H₂O","amount":"50.70 g","method":"RO 水定容 500 mL"},{"name":"山梨酸钾 + 柠檬酸","formula":"E202 + C₆H₈O₇","amount":"0.20 g + 0.15 g","method":"常规防腐"}],"notes":"严禁与瓶 5B 混装，按换水新水量与 5B 等体积投加。"},{"code":"瓶 5B (Ca-Only)","name":"RO 钙矿化液","role":"Ca +0.30 ppm / 100L (每 10 mL 升 0.42 dGH)","volumeMl":500,"storage":"常温纯水溶解（微放热），室温避光","ingredients":[{"name":"二水氯化钙","formula":"CaCl₂·2H₂O","amount":"55.02 g","method":"严禁加柠檬酸！"}],"notes":"与 5A 等体积投加锁定 Ca : Mg = 3 : 1；直投缸内需与 5A 间隔 5 分钟。"}]};
-const icons={flask:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',drop:'M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13ZM8 15q0 3 3 3',cal:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',time:'M3 12a9 9 0 1 0 2-6L3 9M3 4v5h5M12 7v5l4 2',swap:'M3 10a9 9 0 0 1 15-4l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 4l-3-3m0 5v-5h5',ai:'M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4ZM12 7q.6 4.4 5 5-4.4.6-5 5-.6-4.4-5-5 4.4-.6 5-5Z',gear:'M2 7h4m6 0h10M2 17h10m6 0h4M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',x:'M5 5l14 14M5 19L19 5'};
+const icons={flask:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',drop:'M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13ZM8 15q0 3 3 3',cal:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',time:'M3 12a9 9 0 1 0 2-6L3 9M3 4v5h5M12 7v5l4 2',swap:'M3 10a9 9 0 0 1 15-4l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 4l-3-3m0 5v-5h5',ai:'M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4ZM12 7q.6 4.4 5 5-4.4.6-5 5-.6-4.4-5-5 4.4-.6 5-5Z',gear:'M2 5v14h20V5M2 9q4-2 10 0t10 0M13 19q0-5-4-6 0 4 4 5m0-2q1-4 4-4-1 4-4 4',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',x:'M5 5l14 14M5 19L19 5'};
 const ic=(key,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
 const colors=['#71cda9','#8dc5df','#e7bc82','#b5afda','#abd4bd','#9ac6c6'];
 function glass(i,c,b){
@@ -352,12 +378,11 @@ $('nav').innerHTML=pages.map((p,i)=>i===2?'':`<button class="${i===page?'active'
 let old=state.archiveView,t=current(),list=displayBottles(old?null:t),item=list[index],fa=item===fulvic;
 let color=i=>list[i]===fulvic?'#a54c12':colors[i%6];
 if(page!==3)updateCredit([selectedId()]);
-$('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${page?pages[page]:'液肥配方'}</h1></div><p>${state.litres} L · RO</p></div><div class="actions">${page===0?'':page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':`<button class="primary" onclick="edit(true)">${state.archiveView?"基于 "+esc(current().name)+" 新建":"新建版本"}</button><button onclick="editBlank()">空白新建</button><button onclick="library()">原料库</button>`}</div></div>`;
-if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div>${$('app').innerHTML}<div class="bottles">${list.map((b,i)=>`<button aria-label="${esc(b.name)} · ${esc(b.role)}" aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" onclick="index=${i};render();document.querySelector('.bottle.sel')?.focus({preventScroll:true})" title="拖动摇晃">${glass(i,color(i),b)}<span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
-</div><div class="grid work"><section class="card"><h2>配制用量</h2>
-<div class="volume row"><strong>母液容量</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
+$('app').innerHTML=`<div class="row title"><div><div class="flex"><h1>${pages[page]}</h1></div></div><div class="actions">${page===0?'':page===1?`<button class="primary" onclick="record()">${ic('plus')}记水质</button>`:page===2?'<button onclick="mineral()">换水矿化</button>':`<button class="primary" onclick="edit(true)">${state.archiveView?"基于 "+esc(current().name)+" 新建":"新建版本"}</button><button onclick="editBlank()">空白新建</button><button onclick="library()">原料库</button>`}</div></div>`;
+if(page===0){$('app').innerHTML=`<div class="habitat"><div class="water" aria-hidden="true"></div><div class="bottles">${list.map((b,i)=>`<button aria-label="${esc(b.name)} · ${esc(b.role)}" aria-pressed="${i===index}" class="bottle ${i===index?'sel':''}" style="--c:${color(i)}" onclick="index=${i};render();document.querySelector('.bottle.sel')?.focus({preventScroll:true})" title="拖动摇晃">${glass(i,color(i),b)}<span><b>${esc(b.name)}</b></span></button>`).join('')}</div>
+</div><section class="work"><div class="row"><h2>${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">配制说明</button><button class="tablink" onclick="edit()">编辑配方</button>'}</div></div><div class="measures"><div class="volume row"><strong>母液容量</strong><div class="flex"><input type="number" aria-label="母液体积" min="1" max="5000" step="any" id="volume" value="${item.vol}" oninput="scale()" onchange="keepVolume()">mL</div></div>
 ${fa?'<div class="volume dose row"><strong>入缸投加</strong><b>0 mL · 停用</b></div>':old?`<div class="volume dose row"><strong>${index>=4?'每 25 L 新水':'单次参考'}</strong><b>${index>=4?archivePlan[index][0]:dose({d:archivePlan[index][0]})} mL</b></div>`:`<div class="volume dose row"><strong>单次投加</strong><div class="flex"><input type="number" aria-label="当前鱼缸每次投加量" min="0" max="1000" step="any" id="doseInput" value="${dose(bottle())}" oninput="changeDose(this.value)" onchange="keepDose()">mL / 次</div></div>`}
-<div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p>${old?'':`<details class="foldx" id="weekly"><summary>本周计划</summary><div id="weekTasks">${weekPlan()}</div></details>`}</section><section class="card"><div class="row"><h2>${esc(item.name)}</h2><div class="flex recipe-actions">${fa?'':old?`<button class="tablink" onclick="archive()">${index===2?'原方与氯化钾升级':'原方说明'}</button>`:'<button class="tablink" onclick="guide()">配制说明</button><button class="tablink" onclick="edit()">编辑配方</button>'}</div></div><div id="weights" aria-live="polite"></div>${!old&&!fa?'<details class="foldx"><summary>营养增量与用量估算</summary><div id="calcBox"></div></details>':''}</section></div>`;scale()}
+<div class="seg" id="sizes">${(fa?[50,100,250,500,1000]:[20,40,100,250,500]).map(n=>`<button onclick="$('volume').value=${n};scale();keepVolume()">${n}</button>`).join('')}</div><p class="sub" id="doseNote"></p></div><div id="weights" aria-live="polite"></div>${!old&&!fa?'<details class="foldx"><summary>营养增量与用量估算</summary><div id="calcBox"></div></details>':''}${old?'':`<details class="foldx" id="weekly"><summary>本周计划</summary><div id="weekTasks">${weekPlan()}</div></details>`}</section>`;scale()}
 if(page===1)$('app').innerHTML= $('app').innerHTML+`<div class="grid"><div>${waterCard(true)}<div class="card"><h2>检测记录</h2>${state.water.map((w,i)=>`<div class="list"><div class="row"><strong>${w.date} <small>${esc(w.ver||'')}</small></strong><button class="link" onclick="record(${i})">修改</button></div>${Object.keys(units).filter(k=>w[k]!=null).map(k=>k+' '+w[k]+' '+units[k]).join('　')}</div>`).join('')||'<p class="sp muted">暂无记录</p>'}</div></div><aside class="card"><h2>RO 换水</h2><p class="sp">原水 TDS　${state.ro} ppm</p><p class="tip">按新水实测 GH 补矿，勿以 TDS 推算。</p><button class="link" onclick="mineral()">矿化计算 ${ic('right')}</button></aside></div>`;
 if(page===2)$('app').innerHTML+=`<div class="grid"><div class="card"><h2>本周计划</h2><p class="sub">${esc(t.name)}</p>${weekPlan()}</div><aside>${waterCard()}</aside></div>`;
 if(page===3){$('app').innerHTML+=historyRows();selection()}
@@ -367,7 +392,7 @@ function changeDose(value){let n=Number(value);if(!Number.isFinite(n)||n<0)retur
 function keepDose(){if($('weekTasks'))$('weekTasks').innerHTML=weekPlan();try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('仅本次有效')}}
 let fmt=n=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:8,useGrouping:false}).format(n);
 function scaleArchive(b,v){
-$('doseNote').textContent=index>=4?'按换水量计算，钙、镁矿化液分开配制。':'V4.1 起步档 · 按 '+state.litres+' L 折算';
+$('doseNote').textContent=index>=4?'按换水量计算，钙、镁矿化液分开配制。':'V4.1 起步档';
 let rows=b.ingredients.flatMap(r=>{
 let names=r.name.split(' + '),formulas=r.formula.split(' + ');
 return r.amount.split(' + ').map((amount,i)=>{
@@ -381,7 +406,7 @@ $('weights').innerHTML=`<table class="ingredients"><thead><tr><th>原料</th><th
 function scale(){
 let b=displayBottles(state.archiveView?null:current())[index],v=$('volume').valueAsNumber,ok=v>=1&&v<=5000;
 document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',+x.textContent===v));
-$('doseNote').textContent=b===fulvic?'Bio-Conditioner · 缸外试配':isRemin(b)?'按 '+(state.wcL||30)+' L 换水量折算':b.d?'按 '+state.litres+' L 折算':'按需备用';
+$('doseNote').textContent=b===fulvic?'Bio-Conditioner · 缸外试配':isRemin(b)?'按换水量折算':b.d?'':'按需备用';
 if(!ok){if($('calcBox'))$('calcBox').textContent='请先填写有效容量';$('weights').innerHTML='<p class="sp err">请输入 1 至 5000 mL。</p>';return}
 b.vol=v;
 if(b===fulvic){
@@ -610,7 +635,11 @@ async function syncNow(){if(syncBusy)return;if(!syncToken){syncDialog();return}s
  if(stateSnapshot!==JSON.stringify(state))throw Error('上传期间本机数据发生变化，请重新同步');
  localStorage.setItem('aqua-artisan-backup-'+Date.now(),JSON.stringify(state));localStorage.setItem(key,JSON.stringify(nextState));state=nextState;if(!state.archiveView)index=Math.min(index,displayBottles(current()).length-1);localStorage.setItem(syncBaseKey,JSON.stringify(merged));render();toast('同步完成');
  }catch(e){alert('同步未完成：'+e.message)}finally{syncBusy=false}}
-function settings(){popup('鱼缸设置',`<div class="form">${field('lit','实际水体 (L)',state.litres,'number','step="0.1" min="1" max="96" required')}${field('ro','RO 原水 TDS (ppm)',state.ro)}${field('wcl','每周换水量 (L)',state.wcL||30,'number','step="1" min="1" max="96"')}</div><p class="tip">修改水体后，每次投加量按 75 L 的基准等比例调整；矿化液按换水量折算。配方浓度保持不变。</p><div class="row"><button type="button" onclick="library()">原料库</button><button type="button" onclick="assist()">AI 协作</button></div><button type="button" class="wide sp" onclick="box.close();syncDialog()">跨设备同步</button>`,()=>{state.litres=+$('lit').value;state.ro=+$('ro').value;state.wcL=+$('wcl').value||30;save('设置已保存')})}
+function settings(){
+const w=state.water.reduce((a,b)=>!a||b.date>a.date?b:a,null);
+popup('草缸现状',`<section class="readings"><h3>最近检测　${w?esc(w.date):'暂无记录'}</h3>
+${w?Object.keys(units).filter(k=>w[k]!=null).map(k=>`<div class="row"><span>${k}</span><strong>${esc(w[k])} ${units[k]}</strong></div>`).join(''):''}</section>
+<h3>鱼缸设置</h3><div class="form">${field('lit','实际水体 (L)',state.litres,'number','step="0.1" min="1" max="96" required')}${field('ro','RO 原水 TDS (ppm)',state.ro)}${field('wcl','每周换水量 (L)',state.wcL||30,'number','step="1" min="1" max="96"')}</div><p class="tip">修改水体后，每次投加量按 75 L 的基准等比例调整；矿化液按换水量折算。配方浓度保持不变。</p><div class="row"><button type="button" onclick="library()">原料库</button><button type="button" onclick="assist()">AI 协作</button></div><button type="button" class="wide sp" onclick="box.close();syncDialog()">跨设备同步</button>`,()=>{state.litres=+$('lit').value;state.ro=+$('ro').value;state.wcL=+$('wcl').value||30;save('设置已保存')})}
 function reminConc(){
   const v=current();let ca=0,mg=0;
   (v?v.b:[]).forEach(b=>{(b.items||[]).forEach(([id,m])=>{if(id===9)ca=m/100*.2726;if(id===8)mg=m/100*.0986})});
@@ -782,7 +811,7 @@ try{showPhoto(localStorage.getItem(photoKey))}catch{}
 $('tUpload').onclick=()=>$('tFile').click();
 $('tFile').onchange=()=>{let file=$('tFile').files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('请选择图片文件');return}if(file.size>2*1024*1024){toast('图片请小于 2 MB');return}let reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(photoKey,reader.result);showPhoto(reader.result);toast('照片已保存在本设备')}catch{toast('存储空间不足，照片未保存')}};reader.onerror=()=>toast('图片读取失败');reader.readAsDataURL(file);$('tFile').value=''};
 $('tDefault').onclick=()=>{try{localStorage.removeItem(photoKey);showPhoto(null);toast('已恢复原图')}catch{toast('恢复失败，请重试')}};
-function apply(persist){R.setProperty('--ps',cfg.ps+'cqh');R.setProperty('--px',cfg.px+'%');R.setProperty('--py',cfg.py+'%');R.setProperty('--pw',cfg.pw+'%');R.setProperty('--pf',cfg.pf+'%');for(let k in cfg){$('r_'+k).value=cfg[k];$('v_'+k).textContent=cfg[k]+'%'}if(persist)try{localStorage.setItem(pkey,JSON.stringify(cfg))}catch{}}
+function apply(persist){R.setProperty('--ps',cfg.ps+'cqh');R.setProperty('--px',cfg.px+'%');R.setProperty('--py',cfg.py+'%');R.setProperty('--panel-vw',cfg.pw+'vw');R.setProperty('--pf',cfg.pf+'%');for(let k in cfg){$('r_'+k).value=cfg[k];$('v_'+k).textContent=cfg[k]+'%'}if(persist)try{localStorage.setItem(pkey,JSON.stringify(cfg))}catch{}}
 for(let k in cfg)$('r_'+k).oninput=e=>{cfg[k]=+e.target.value;apply(true)};
 $('tReset').onclick=()=>{Object.assign(cfg,def);apply(true);toast('已恢复默认构图')};
 $('tMin').onclick=()=>{const m=box.classList.toggle('min');$('tMin').innerHTML=m?icon:'收起'};
@@ -793,13 +822,13 @@ apply(false)
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const OFF_W = 360;
     const OFF_H = 680;
-    const BODY_W = 0.705;
+    const BODY_W = 0.812;
     const BODY_H = 2.42;
     const BASE_H = 0.17;
-    const INNER_W = 0.620;
+    const INNER_W = 0.727;
     const INNER_R = 0.059;
     const Y_BOTTOM = BASE_H;
-    const Y_REST = Y_BOTTOM + 1.91;
+    const Y_REST = Y_BOTTOM + 2.04;
     const Y_MAX = BODY_H - 0.06;
     const CORNER_R = 0.097;
     const DEFAULT_ROT_Y = -0.16;
@@ -1323,7 +1352,7 @@ const OFF_W = 360;
       shoulderRim.renderOrder = 6;
       bottleRig.add(shoulderRim);
 
-      // 7. Proportional ADA Pump Assembly (matched to +10% wider W = 0.705)
+      // 7. Proportional ADA Pump Assembly
       const pump = new THREE.Group();
       pump.position.y = BODY_H;
       bottleRig.add(pump);
@@ -1345,7 +1374,7 @@ const OFF_W = 360;
         clearcoatRoughness: 0.18
       });
 
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.212, 0.27, 44), collarMat);
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.217, 0.22, 0.27, 44), collarMat);
       collar.position.y = 0.135;
       pump.add(collar);
 
@@ -1355,74 +1384,35 @@ const OFF_W = 360;
       pump.add(stepRing);
 
       // Slender cylindrical pump neck / stem
-      const pumpStem = new THREE.Mesh(new THREE.CylinderGeometry(0.104, 0.104, 0.34, 32), whiteMat);
-      pumpStem.position.y = 0.505;
+      const pumpStem = new THREE.Mesh(new THREE.CylinderGeometry(0.096, 0.096, 0.215, 32), whiteMat);
+      pumpStem.position.y = 0.442;
       pump.add(pumpStem);
 
-      // Right-side transparent C-clip safety lock & vertical pull tab
-      const clipMat = new THREE.MeshPhysicalMaterial({
-        color: 0xf4fffd,
-        transparent: true,
-        opacity: 0.44,
-        roughness: 0.08,
-        metalness: 0.0,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.04,
-        side: THREE.DoubleSide,
-        depthWrite: false
-      });
-
-      const clipShape = new THREE.Shape();
-      const cOuter = 0.138;
-      const cInner = 0.107;
-      clipShape.absarc(0, 0, cOuter, -Math.PI * 0.68, Math.PI * 0.68, false);
-      clipShape.absarc(0, 0, cInner, Math.PI * 0.68, -Math.PI * 0.68, true);
-      clipShape.closePath();
-
-      const clipGeo = new THREE.ExtrudeGeometry(clipShape, {
-        depth: 0.26,
-        bevelEnabled: true,
-        bevelThickness: 0.006,
-        bevelSize: 0.005,
-        bevelSegments: 2,
-        curveSegments: 20
-      });
-      clipGeo.rotateX(-Math.PI / 2);
-      const clipC = new THREE.Mesh(clipGeo, clipMat);
-      clipC.position.y = 0.345;
-      clipC.renderOrder = 8;
-      pump.add(clipC);
-
-      const clipTab = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.32, 0.03), clipMat);
-      clipTab.position.set(0.168, 0.50, 0);
-      clipTab.renderOrder = 8;
-      pump.add(clipTab);
-
       // Actuator press cap + chamfered top
-      const headCap = new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.125, 0.22, 36), whiteMat);
-      headCap.position.y = 0.785;
+      const headCap = new THREE.Mesh(new THREE.CylinderGeometry(0.127, 0.133, 0.296, 36), whiteMat);
+      headCap.position.y = 0.694;
       pump.add(headCap);
 
-      const headTop = new THREE.Mesh(new THREE.CylinderGeometry(0.106, 0.122, 0.024, 36), whiteMat);
-      headTop.position.y = 0.907;
+      const headTop = new THREE.Mesh(new THREE.CylinderGeometry(0.106, 0.127, 0.026, 36), whiteMat);
+      headTop.position.y = 0.855;
       pump.add(headTop);
 
       // Left-curving slender tapered ADA pump spout
       const spoutCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-0.04, 0.842, 0),
-        new THREE.Vector3(-0.22, 0.854, 0),
-        new THREE.Vector3(-0.40, 0.842, 0),
-        new THREE.Vector3(-0.54, 0.800, 0),
-        new THREE.Vector3(-0.62, 0.748, 0)
+        new THREE.Vector3(-0.07, 0.769, 0),
+        new THREE.Vector3(-0.21, 0.786, 0),
+        new THREE.Vector3(-0.34, 0.786, 0),
+        new THREE.Vector3(-0.403, 0.77, 0),
+        new THREE.Vector3(-0.433, 0.744, 0)
       ]);
-      const spoutMesh = new THREE.Mesh(makeTaperedSpout(spoutCurve, 26, 16, 0.056, 0.030), whiteMat);
+      const spoutMesh = new THREE.Mesh(makeTaperedSpout(spoutCurve, 26, 16, 0.055, 0.038), whiteMat);
       pump.add(spoutMesh);
 
       const nozzleBore = new THREE.Mesh(
         new THREE.CylinderGeometry(0.017, 0.017, 0.012, 14),
         new THREE.MeshBasicMaterial({ color: 0x263230 })
       );
-      nozzleBore.position.set(-0.622, 0.746, 0);
+      nozzleBore.position.set(-0.435, 0.742, 0);
       nozzleBore.rotation.z = -Math.PI * 0.32;
       pump.add(nozzleBore);
 
